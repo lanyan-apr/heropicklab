@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "中路研选 API",
-    "version": "1.0.0",
+    "version": "2.0.0",
     "description": "私有测试站点；本地与Worker共享实现。默认资料问答，不需要模型密钥。"
   },
   "servers": [
@@ -190,7 +190,7 @@
     "/recommend": {
       "post": {
         "operationId": "recommend",
-        "summary": "按当前阵容推荐全部可用中路",
+        "summary": "只返回有明确推荐依据或风险的中路英雄",
         "responses": {
           "200": {
             "description": "成功",
@@ -480,6 +480,104 @@
           }
         }
       }
+    },
+    "/analysis": {
+      "post": {
+        "operationId": "analysis",
+        "summary": "根据全部敌方技能分析阵容与选人变化",
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Analysis"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "输入无效",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "跨源访问拒绝",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "未找到",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "405": {
+            "description": "方法错误",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "超过32KiB",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "415": {
+            "description": "内容类型错误",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "内部错误",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AnalysisRequest"
+              }
+            }
+          }
+        }
+      }
     }
   },
   "components": {
@@ -519,6 +617,22 @@
             "type": "integer",
             "minimum": 0,
             "maximum": 9007199254740991
+          },
+          "previous_enemy_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "uniqueItems": true,
+            "maxItems": 5
+          },
+          "previous_excluded_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "uniqueItems": true,
+            "maxItems": 133
           }
         }
       },
@@ -866,13 +980,16 @@
               "state",
               "enemy_count",
               "candidates",
-              "excluded"
+              "excluded",
+              "hidden_count",
+              "changes"
             ],
             "properties": {
               "state": {
                 "enum": [
                   "ready",
-                  "awaiting_enemies"
+                  "awaiting_enemies",
+                  "no_evidence"
                 ]
               },
               "enemy_count": {
@@ -900,6 +1017,13 @@
                     }
                   }
                 }
+              },
+              "hidden_count": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "changes": {
+                "$ref": "#/components/schemas/Changes"
               }
             }
           }
@@ -1055,7 +1179,8 @@
               "answer",
               "mode",
               "sources",
-              "suggestions"
+              "suggestions",
+              "answer_version"
             ],
             "properties": {
               "answer": {
@@ -1082,6 +1207,158 @@
               },
               "fallback_reason": {
                 "type": "string"
+              },
+              "details": {
+                "type": "string"
+              },
+              "answer_version": {
+                "const": 2
+              }
+            }
+          }
+        ]
+      },
+      "Changes": {
+        "type": [
+          "object",
+          "null"
+        ],
+        "properties": {
+          "summary": {
+            "type": "string"
+          },
+          "added": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "removed": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "entered": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            }
+          },
+          "left": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            }
+          },
+          "movements": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            }
+          },
+          "old_leaders": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "new_leaders": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "AnalysisRequest": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/Context"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "hero_id": {
+                "type": "string"
+              }
+            }
+          }
+        ]
+      },
+      "Analysis": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/Meta"
+          },
+          {
+            "type": "object",
+            "required": [
+              "answer",
+              "mode",
+              "sources",
+              "team",
+              "changes",
+              "answer_version"
+            ],
+            "properties": {
+              "answer": {
+                "type": "string"
+              },
+              "mode": {
+                "enum": [
+                  "knowledge",
+                  "model",
+                  "knowledge_fallback"
+                ]
+              },
+              "sources": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/Source"
+                }
+              },
+              "fallback_reason": {
+                "type": "string"
+              },
+              "details": {
+                "type": "string"
+              },
+              "answer_version": {
+                "const": 2
+              },
+              "team": {
+                "type": "object",
+                "required": [
+                  "enemies",
+                  "concerns",
+                  "coverage",
+                  "total"
+                ],
+                "properties": {
+                  "enemies": {
+                    "type": "array",
+                    "maxItems": 5,
+                    "items": {
+                      "type": "object"
+                    }
+                  },
+                  "concerns": {
+                    "type": "array",
+                    "items": {
+                      "type": "object"
+                    }
+                  },
+                  "coverage": {
+                    "type": "integer"
+                  },
+                  "total": {
+                    "type": "integer"
+                  }
+                }
+              },
+              "changes": {
+                "$ref": "#/components/schemas/Changes"
               }
             }
           }

@@ -21,9 +21,10 @@ lane只接受中路。enemy_ids最多5个、excluded_ids最多133个，不得含
 | --- | --- | --- |
 | GET `/health` | 健康与问答模式 | status、qa_mode、hero_count、mid_count |
 | GET `/catalog` | 加载完整英雄目录和候选范围 | heroes、mid_ids、metadata |
-| POST `/recommend` | 计算全部可用候选 | candidates、excluded、enemy_count、state |
+| POST `/recommend` | 计算有明确依据或风险的候选 | candidates、excluded、hidden_count、enemy_count、state、changes |
 | POST `/guide` | 查询已查看或已选英雄的资料 | hero、builds、tactics、assessment、sources |
-| POST `/ask` | 当前英雄与阵容下问答 | answer、mode、sources、suggestions |
+| POST `/ask` | 当前英雄与阵容下问答 | answer、details、mode、sources、suggestions、answer_version |
+| POST `/analysis` | 整套阵容分析，可不选己方英雄 | answer、details、mode、sources、team、changes、answer_version |
 
 recommend在enemy_ids为空时返回 `state=awaiting_enemies`、空candidates；界面显示输入引导。excluded列出被排除的候选及原因。
 
@@ -59,3 +60,13 @@ ask在guide请求上增加question，长度1至800字符；可选history最多6�
 | 500 | 未预期的内部错误，不回传堆栈或密钥 |
 
 客户端收到新输入即淘汰旧revision响应，包括回答与英雄详情。HTTP成功并不代表资料经过独立实战验证；元数据保留快照日期与版本标注。
+
+## 第二版接口补充
+
+- `/recommend`只返回`positive_count > 0 || risk_count > 0`的候选，`hidden_count`为可用但未命中明确关系的人数。`state=no_evidence`表示敌方非空但无合格结果，不补零分候选。待核关系不算明确依据；有正负关系但净分为0仍展示。
+- `/recommend`和`/analysis`可接受`previous_enemy_ids`（最多5人）与`previous_excluded_ids`（最多133人，默认空数组）；按同样的人数、去重、已知英雄及集合冲突规则校验。无上一轮或集合未变化时`changes=null`。
+- `changes`包含`summary`、新增/移除英雄名字、`entered`、`left`、`movements`、`old_leaders`和`new_leaders`。排名变化由规则引擎计算，风险项不会被称为优先推荐。
+- `/analysis`使用公共请求，`hero_id`可选；提供时必须是当前可选中路。`team`包含`enemies`、`concerns`、`coverage`、`total`和说明。每名敌人附技能、关键词索引、官网来源及快照日期。
+- `/ask`按问题中的英雄名和别名提取相关资料；结果列表没有的英雄也可被查询。`details`为可选补充文字，前端默认折叠。`answer_version=2`标记新的回答格式。
+- AI回答与阵容分析仍使用`knowledge / model / knowledge_fallback`三个模式。模型失败不改变HTTP成功响应，前端按实际mode标注。正文不展示英雄编号、来源ID或检索术语。
+- 用户已选英雄未上榜时仍可使用`/guide`与`/ask`，但敌方占用/排除的英雄不能被选为己方。

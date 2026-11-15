@@ -9,3 +9,21 @@
 #rank-list{max-height:785px;overflow-y:auto;scrollbar-width:thin;scrollbar-color:#dae3d5 transparent}
 .rank-row{min-height:90px}.result-toolbar{min-height:44px}
 @media(max-width:700px){#rank-list{max-height:660px}.intro p{font-size:12px}.rank-row{min-height:88px}}
+.analysis-panel{margin-bottom:16px;background:linear-gradient(145deg,#f4f8ee,#fff 70%)}
+.analysis-panel .panel-heading{padding-bottom:12px}.analysis-panel h2{color:var(--teal)}
+#analysis-content{padding:0 19px 17px;font-size:12px;line-height:1.85;color:#435a42}
+.answer-copy{white-space:pre-wrap;line-height:1.9;overflow-wrap:anywhere}
+.answer-details{margin-top:12px;padding-top:9px;border-top:1px solid #dfe7d7;color:#6b7e5f;white-space:normal;font-size:11px}
+.answer-details summary{color:var(--teal)}.answer-details p{white-space:pre-wrap;margin-bottom:0}
+.analysis-footnote{font-size:10px;color:#849276;margin:12px 0 10px}.analysis-wait{color:#8a987d}
+.draft-change{margin:0 18px 14px;padding:11px 13px;border-left:3px solid #93b579;background:#eaf2df;border-radius:0 8px 8px 0;font-size:11px;line-height:1.8;color:#5c744a}
+.draft-change strong{font-size:11px}.draft-change p{margin:3px 0}.draft-change summary{margin-top:7px;color:var(--teal)}
+.team-facts{border-top:1px solid var(--line);font-size:11px;padding:10px 0;color:#708361}
+.team-facts section{padding:9px 0;border-bottom:1px solid var(--line)}.team-facts section>strong{display:block;color:#465e3d}.team-facts section>span{display:block;font-size:10px;margin:3px 0 6px}
+.team-facts p{font-size:11px;margin:7px 0}.team-facts b{color:#566e49}
+.evidence-filter-note{font-size:10px;line-height:1.7;color:#829174;margin:0;padding:11px 18px;border-bottom:1px solid var(--line)}
+.manual-picker{padding:13px 19px;border-bottom:1px solid var(--line);font-size:11px;color:var(--teal)}
+.manual-picker p{font-size:10px;color:#85947a}.manual-picker .exclude-pool{max-height:160px}
+.score-box summary{margin-bottom:7px}.chat-message{white-space:normal}.chat-message .answer-copy{font-size:13px}
+@media(max-width:1230px){.detail-panel:has(.detail-placeholder){display:block}}
+@media(max-width:700px){.result-panel .panel-heading{align-items:flex-start;flex-wrap:wrap}.count-pill{font-size:10px}.analysis-panel .answer-copy{font-size:13px}.analysis-panel{margin-bottom:17px}}
