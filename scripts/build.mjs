@@ -5,7 +5,7 @@ const read=p=>readFile(new URL(p,root),'utf8');
 const assets={};
 for(const [file,type] of [['index.html','text/html; charset=utf-8'],['styles.css','text/css; charset=utf-8'],['app.js','text/javascript; charset=utf-8']])assets['/'+file]={body:await read('public/'+file),type};
 const engine=(await read('src/engine.js')).replaceAll('export class ','class ').replaceAll('export function ','function ');
-const router=await read('src/router.js');
+const router=(await read('src/search.js'))+'\n'+(await read('src/router.js'));
 const output=`const DATA=${await read('data/catalog.json')};\nconst ASSETS=${JSON.stringify(assets)};\n${engine}\n${router}`;
 await mkdir(new URL('worker/',root),{recursive:true});
 await writeFile(new URL('worker/index.js',root),output);

@@ -27,3 +27,5 @@
 .score-box summary{margin-bottom:7px}.chat-message{white-space:normal}.chat-message .answer-copy{font-size:13px}
 @media(max-width:1230px){.detail-panel:has(.detail-placeholder){display:block}}
 @media(max-width:700px){.result-panel .panel-heading{align-items:flex-start;flex-wrap:wrap}.count-pill{font-size:10px}.analysis-panel .answer-copy{font-size:13px}.analysis-panel{margin-bottom:17px}}
+
+.answer-notice{font-size:11px;padding:7px 9px;background:#fff8e9;border-left:2px solid #c1a062;line-height:1.7;color:#86683d}.source-list small{display:block;color:#89937e;font-size:10px;margin:3px 0}.inline-citation{font-size:10px;margin:0 2px;color:#236850;text-decoration:underline}

@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "中路研选 API",
-    "version": "2.0.0",
+    "version": "3.0.0",
     "description": "私有测试站点；本地与Worker共享实现。默认资料问答，不需要模型密钥。"
   },
   "servers": [
@@ -718,6 +718,15 @@
           },
           "kind": {
             "type": "string"
+          },
+          "published_at": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "retrieved_at": {
+            "type": "string"
           }
         }
       },
@@ -1190,7 +1199,8 @@
                 "enum": [
                   "knowledge",
                   "model",
-                  "knowledge_fallback"
+                  "knowledge_fallback",
+                  "out_of_scope"
                 ]
               },
               "sources": {
@@ -1212,7 +1222,43 @@
                 "type": "string"
               },
               "answer_version": {
-                "const": 2
+                "type": "integer",
+                "enum": [
+                  2,
+                  3
+                ]
+              },
+              "research": {
+                "type": "object",
+                "properties": {
+                  "status": {
+                    "enum": [
+                      "not_needed",
+                      "unavailable",
+                      "failed",
+                      "empty",
+                      "unreadable",
+                      "partial",
+                      "success"
+                    ]
+                  },
+                  "message": {
+                    "type": "string"
+                  }
+                }
+              },
+              "fallback_code": {
+                "enum": [
+                  "timeout",
+                  "provider",
+                  "validation"
+                ]
+              },
+              "citation_map": {
+                "type": "object",
+                "additionalProperties": {
+                  "$ref": "#/components/schemas/Source"
+                }
               }
             }
           }
@@ -1325,7 +1371,11 @@
                 "type": "string"
               },
               "answer_version": {
-                "const": 2
+                "type": "integer",
+                "enum": [
+                  2,
+                  3
+                ]
               },
               "team": {
                 "type": "object",

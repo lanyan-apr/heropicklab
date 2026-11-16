@@ -70,3 +70,15 @@ ask在guide请求上增加question，长度1至800字符；可选history最多6�
 - `/ask`按问题中的英雄名和别名提取相关资料；结果列表没有的英雄也可被查询。`details`为可选补充文字，前端默认折叠。`answer_version=2`标记新的回答格式。
 - AI回答与阵容分析仍使用`knowledge / model / knowledge_fallback`三个模式。模型失败不改变HTTP成功响应，前端按实际mode标注。正文不展示英雄编号、来源ID或检索术语。
 - 用户已选英雄未上榜时仍可使用`/guide`与`/ask`，但敌方占用/排除的英雄不能被选为己方。
+
+## 第三版：联网问答
+
+`/ask`新增`mode=out_of_scope`，正文固定“该问题我无法解答”，sources为空，不调用模型或搜索。话题判定结合英雄别名、游戏词与近期用户对话；属于规则路由，复杂歧义仍可能误判。
+
+配置DeepSeek后，对具体场景、版本及超出本地覆盖的问题触发Search/Fetch，本轮排序解释不联网。沿用`LLM_API_KEY`，`WEB_SEARCH_ENABLED=false`可关闭联网。后台每题最多2次搜索、3篇正文，搜索与读取共10秒预算，模型20秒；默认非思考模式。
+
+返回`research.status`：not_needed / unavailable / failed / empty / unreadable / partial / success。联网失败不是没有官方答案；只有可读取的相关正文才交给模型。已知超过366天的攻略被过滤，未提供日期的保留但标明未知；这并不保证与当前游戏版本一致。
+
+网页source新增kind（official_web或community_web）、published_at与retrieved_at。模型使用[S1]等正文引用，`citation_map`映射到真实标题、URL、来源类型和日期；前端渲染链接。details仍可折叠，关键来源可在来源区查看。引用校验只保证链接属于本次材料，并不能证明所有语义判断都正确。
+
+模型失败返回`fallback_code=timeout/provider/validation`及可见的fallback_reason，服务端只记录原因类别，不记录问题正文、密钥或网页内容。出装困难回退使用原因分支与必要追问，不重复默认六件装。

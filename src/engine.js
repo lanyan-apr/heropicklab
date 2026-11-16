@@ -193,7 +193,10 @@ export function createEngine(data) {
     const evidence=retrieval(input),team=teamAnalysis(input);
     let answer='';
     const assessmentText=c=>c.positive_count||c.risk_count?c.reason:'未命中已收录的推荐或风险关系，所以不在结果列表中；不代表不能选';
-    if(resolved.comparison) {
+    if(/打不动|刮痧|伤害不够|被秒/.test(q)) {
+      const target=resolved.mentioned.map(id=>heroes.get(id).name).join('、')||'对方';
+      answer=`针对${target}，先区分是伤害不足，还是输出前就被控制或击败。\n• 若对方主要堆法术防御，核对当前方案里的法术穿透装备；若自己无法持续命中，单纯增加法强不一定解决问题。\n• 先用安全距离消耗并配合队友控制，不把当前六件基础装直接当作解决方案。\n你现在已有哪几件装备？对方主要出了什么防御装？`;
+    } else if(resolved.comparison) {
       const choices=evidence.related_heroes;
       answer=choices.map(c=>`${c.name}：${c.available?assessmentText(c.assessment):'当前不可选'}。`).join('\n');
       const usable=choices.filter(c=>c.available),positive=usable.filter(c=>c.assessment.positive_count>0).sort((a,b)=>a.assessment.group-b.assessment.group||b.assessment.score-a.assessment.score);

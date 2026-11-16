@@ -7,7 +7,7 @@
 需要 Node.js 20.11 或更新版本。项目没有外部运行依赖，无需npm install。
 
 ```sh
-cd "/Users/sean/Documents/ChatGPT/游戏助手/midlane-assistant"
+cd "/Users/sean/Documents/03_April's/project3游戏助手/midlane-assistant"
 npm run build
 npm run dev
 ```
@@ -73,3 +73,9 @@ npm run validate
 - 提问涉及谁就查谁，包括未上榜的英雄；比较不会改变已选英雄。
 - 问答先给简短结论，额外说明可展开，公式移到排序详情。
 - 排序仍来自官方直接关系；技能分析是辅助判断，不自动创造克制关系。
+
+## 第三版联网问答
+
+沿用现有DeepSeek服务端密钥，不需新增搜索密钥。具体局势和时效问题会按需搜索官网及互联网，读取可用正文；推荐原因仍优先本地资料。用`WEB_SEARCH_ENABLED=false`关闭联网。联网和模型失败会在答案中分别说明，无关问题回复“该问题我无法解答”。
+
+运行 `node --env-file=.env.local scripts/llm-v3-smoke.mjs --live` 可显式执行真实联网验收，会产生搜索及模型API调用。普通`npm test`使用模拟服务，不调用外部API。
