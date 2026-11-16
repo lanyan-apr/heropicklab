@@ -25,3 +25,32 @@ test('invalid inline citations are rejected with observable fallback reason',asy
 
 test('clearly outdated articles are excluded even when official',async()=>{const native=globalThis.fetch;globalThis.fetch=async()=>json({results:[{...result,url:'https://pvp.qq.com/news/201510/123.shtml',date:null}]});try{const r=await box.webResearch(route('最新版本'),env);assert.equal(r.documents.length,0);}finally{globalThis.fetch=native;}});
 test('malformed provider response is a failure, not evidence of no answer',async()=>{const native=globalThis.fetch;globalThis.fetch=async()=>json({unexpected:true});try{assert.equal((await box.webResearch(route('最新版本'),env)).status,'failed');}finally{globalThis.fetch=native;}});
+
+for(const fault of ['missing','unknown','unlisted','local-only'])test('citation fault is repaired once: '+fault,async()=>{
+  const native=globalThis.fetch;let calls=0,searches=0;const signals=[];
+  globalThis.fetch=async(u,opts)=>{
+    if(String(u).endsWith('/search')){searches++;return json({results:[result]});}
+    calls++;signals.push(opts.signal);const messages=JSON.parse(opts.body).messages,payload=JSON.parse(messages[1].content),web=payload.sources.find(s=>s.kind==='community_web'),local=payload.sources.find(s=>s.kind!=='community_web');
+    if(calls===1){const answer=fault==='missing'?{answer:'社区建议：结合防御条件调整。',source_ids:[web.id]}:fault==='unknown'?{answer:'社区建议[S999]',source_ids:['S999']}:fault==='unlisted'?{answer:'社区建议['+web.id+']',source_ids:[local.id]}:{answer:'本地建议['+local.id+']',source_ids:[local.id]};return json({choices:[{message:{content:JSON.stringify(answer)}}]});}
+    assert.equal(messages.length,4);assert.match(messages[3].content,/不能随意补编号/);assert.ok(payload.evidence.web_documents[0].content);
+    return json({choices:[{message:{content:JSON.stringify({answer:'社区建议：结合防御条件调整。['+web.id+']',source_ids:[web.id]})}}]});
+  };
+  try{const r=await(await worker.fetch(request('后期夏洛特打不动'),env)).json();assert.equal(r.mode,'model');assert.equal(calls,2);assert.equal(searches,2);assert.equal(signals[0],signals[1]);assert.equal(r.fallback_reason,undefined);assert.ok(Object.values(r.citation_map).some(s=>s.url===result.url));}finally{globalThis.fetch=native;}
+});
+for(const failure of ['missing','invented','internal','provider','timeout'])test('failed citation repair stays bounded and does not display unsafe answer: '+failure,async()=>{
+  const native=globalThis.fetch;let calls=0;
+  globalThis.fetch=async(u,opts)=>{
+    if(String(u).endsWith('/search'))return json({results:[result]});
+    calls++;const payload=JSON.parse(JSON.parse(opts.body).messages[1].content),id=payload.sources.find(s=>s.kind==='community_web').id;
+    if(calls===2&&failure==='provider')return new Response('',{status:503});
+    if(calls===2&&failure==='timeout')throw new DOMException('timed out','TimeoutError');
+    const answer=calls===1||failure==='missing'?{answer:'未标注的网络回答',source_ids:[id]}:failure==='invented'?{answer:'错误来源[S999]',source_ids:['S999']}:{answer:'source_ids 内部术语['+id+']',source_ids:[id]};
+    return json({choices:[{message:{content:JSON.stringify(answer)}}]});
+  };
+  try{const r=await(await worker.fetch(request('后期夏洛特打不动'),env)).json();assert.equal(calls,2);assert.equal(r.mode,'knowledge_fallback');assert.doesNotMatch(r.answer,/未标注的网络回答|错误来源|source_ids/);assert.equal(r.citation_map,undefined);assert.match(r.fallback_reason,failure==='timeout'?/超时/:failure==='provider'?/服务暂时不可用/:failure==='internal'?/完整性/:/来源标注/);assert.equal(r.research.message,r.fallback_reason);}finally{globalThis.fetch=native;}
+});
+test('valid first answer incurs no repair call',async()=>{
+  const native=globalThis.fetch;let calls=0;
+  globalThis.fetch=async(u,opts)=>{if(String(u).endsWith('/search'))return json({results:[result]});calls++;const id=JSON.parse(JSON.parse(opts.body).messages[1].content).sources.find(s=>s.kind==='community_web').id;return json({choices:[{message:{content:JSON.stringify({answer:'社区建议['+id+']',source_ids:[id]})}}]});};
+  try{assert.equal((await(await worker.fetch(request('后期夏洛特打不动'),env)).json()).mode,'model');assert.equal(calls,1);}finally{globalThis.fetch=native;}
+});

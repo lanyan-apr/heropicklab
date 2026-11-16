@@ -48,25 +48,55 @@ async function answerWithModel(input, env, baseline, purpose='ask') {
 9. 只有提供了相关网页正文才能总结网络观点。不得编造搜索行为或把检索失败说成没有官方答案。没有直接官方结论但确有社区正文支持时，说“本次查到的官方资料未提供这个具体场景的直接建议，以下结合社区攻略供参考”。source_ids必须包含实际使用的网页来源；各条重要观点以[S1]等形式标注对应来源编号，不能仅把所有链接放末尾。
 10. “后期打不动某英雄”需要分析具体原因和调整条件，不得重复默认六件装。优先解释对方防御、减伤或自身输出条件的不同可能性，不猜测已经发生的局势；提出1个必要的追问帮助区分。
 11. 区分官方技能事实与项目推导的打法建议。只引用sources中相关的来源，不把历史回答当新事实。缺少关键资料时用一句具体说明即可。
-输出JSON：{"answer":"简短结论\\n• 理由或动作\\n• 理由或动作","details":"必要的补充条件，不超过200字；无需补充时为空字符串","source_ids":["S1","S2"]}。answer必须非空，source_ids选择实际支持回答的1至6条来源，不引用无关资料。`;
-    const response=await fetch(endpoint,{method:'POST',signal:AbortSignal.timeout(20000),headers:{'content-type':'application/json','authorization':`Bearer ${env.LLM_API_KEY}`},body:JSON.stringify({model:env.LLM_MODEL,...(endpoint.hostname==='api.deepseek.com'?{thinking:{type:'disabled'}}:{}),temperature:0.2,max_tokens:2000,response_format:{type:'json_object'},messages:[
-      {role:'system',content:system},
+输出JSON：{"answer":"简短结论[S1]\\n• 理由或动作[S2]\\n• 理由或动作","details":"必要的补充条件，不超过200字；无需补充时为空字符串","source_ids":["S1","S2"]}。answer必须非空，source_ids选择实际支持回答的1至6条来源，不引用无关资料。`;
+    const messages=[{role:'system',content:system},
       {role:'user',content:JSON.stringify({question:purpose==='analysis'?'用简短的本局分析帮助玩家选中路：主要威胁、选人重点、如已选定则给打法取舍。变化已有独立卡片，不重复长篇说明。':input.question,history:input.history||[],current_hero:DATA.heroes.find(h=>h.hero_id===input.hero_id)?.name||null,evidence:modelEvidence,locked_builds:input.hero_id?engine.guide(input).builds.map(b=>({name:b.label,items:b.items.map(i=>i.name)})):[],reference_answer:baseline.answer,sources:modelSources})}
-    ]})});
-    if(!response.ok) throw new Error('provider');
-    const result=await response.json();const content=result.choices?.[0]?.message?.content;
-    const answer=JSON.parse(content),validIds=new Set(modelSources.map(s=>s.id));
-    if(typeof answer.answer!=='string'||!answer.answer.trim()||answer.answer.length>650||!Array.isArray(answer.source_ids)||!answer.source_ids.length||answer.source_ids.some(id=>!validIds.has(id))||('details' in answer&&(typeof answer.details!=='string'||answer.details.length>1000)))throw new Error('invalid answer');
-    const citations=[...(answer.answer+' '+(answer.details||'')).matchAll(/\[(S\d+)\]/g)].map(m=>m[1]);
-    if(citations.some(id=>!validIds.has(id)||!answer.source_ids.includes(id)))throw new Error('invalid inline citation');
-    if(research.documents.length&&!citations.length)throw new Error('missing inline citation');
-    const allText=(answer.answer+' '+(answer.details||'')).replace(/\[S\d+\]/g,'');
-    if(/(?:skills_|hero_|relation_)\w+|source_ids|\b(?:ID|JSON|S\d+)\b/i.test(allText))throw new Error('internal output');
-    if(input.hero_id){const builds=engine.guide(input).builds;for(const m of allText.matchAll(/方案([一二12])(?:中|里)?(?:有|包含|采用|是|：)([^。\n；]{1,65})/g)){const build=builds.find(b=>b.option===((m[1]==='一'||m[1]==='1')?1:2));if(!/不含|没有|换成|替换/.test(m[2])&&DATA.items.some(i=>m[2].includes(i.name)&&!build.items.some(j=>j.name===i.name)))throw new Error('build mismatch');}}
-    const numericIds=DATA.heroes.map(h=>h.hero_id).join('|');
-    if(new RegExp('(?:[（(]|英雄\\s*)(?:'+numericIds+')[）)]').test(allText)||/\b\d{3}\s*[、,，]\s*\d{3}\b/.test(allText))throw new Error('internal hero identifier');
+    ];
+    const validIds=new Set(modelSources.map(s=>s.id));
+    const webIds=new Set(modelSources.filter(s=>s.kind==='official_web'||s.kind==='community_web').map(s=>s.id));
+    const citationErrors=new Set(['invalid source ids','invalid inline citation','missing inline citation','missing web citation']);
+    // A repair shares the original model time budget and never repeats the web search.
+    const signal=AbortSignal.timeout(20000);
+    const validate=answer=>{
+      if(!answer||typeof answer.answer!=='string'||!answer.answer.trim()||answer.answer.length>650||!Array.isArray(answer.source_ids)||('details' in answer&&(typeof answer.details!=='string'||answer.details.length>1000)))throw new Error('invalid answer');
+      if(!answer.source_ids.length||answer.source_ids.some(id=>!validIds.has(id)))throw new Error('invalid source ids');
+      const citations=[...(answer.answer+' '+(answer.details||'')).matchAll(/\[(S\d+)\]/g)].map(m=>m[1]);
+      if(citations.some(id=>!validIds.has(id)||!answer.source_ids.includes(id)))throw new Error('invalid inline citation');
+      if(research.documents.length&&!citations.length)throw new Error('missing inline citation');
+      if(research.documents.length&&!citations.some(id=>webIds.has(id)))throw new Error('missing web citation');
+      const allText=(answer.answer+' '+(answer.details||'')).replace(/\[S\d+\]/g,'');
+      if(/(?:skills_|hero_|relation_)\w+|source_ids|\b(?:ID|JSON|S\d+)\b/i.test(allText))throw new Error('internal output');
+      if(input.hero_id){const builds=engine.guide(input).builds;for(const m of allText.matchAll(/方案([一二12])(?:中|里)?(?:有|包含|采用|是|：)([^。\n；]{1,65})/g)){const build=builds.find(b=>b.option===((m[1]==='一'||m[1]==='1')?1:2));if(!/不含|没有|换成|替换/.test(m[2])&&DATA.items.some(i=>m[2].includes(i.name)&&!build.items.some(j=>j.name===i.name)))throw new Error('build mismatch');}}
+      const numericIds=DATA.heroes.map(h=>h.hero_id).join('|');
+      if(new RegExp('(?:[（(]|英雄\\s*)(?:'+numericIds+')[）)]').test(allText)||/\b\d{3}\s*[、,，]\s*\d{3}\b/.test(allText))throw new Error('internal hero identifier');
+    };
+    let answer;
+    for(let attempt=0;attempt<2;attempt++) {
+      signal.throwIfAborted();
+      const response=await fetch(endpoint,{method:'POST',signal,headers:{'content-type':'application/json','authorization':`Bearer ${env.LLM_API_KEY}`},body:JSON.stringify({model:env.LLM_MODEL,...(endpoint.hostname==='api.deepseek.com'?{thinking:{type:'disabled'}}:{}),temperature:0.2,max_tokens:2000,response_format:{type:'json_object'},messages})});
+      if(!response.ok)throw new Error('provider');
+      const result=await response.json(),content=result.choices?.[0]?.message?.content;
+      answer=JSON.parse(content);
+      try {validate(answer);}
+      catch(error) {
+        if(attempt!==0||!citationErrors.has(error.message))throw error;
+        console.warn(JSON.stringify({event:'model_citation_repair',diagnostic:error.message}));
+        messages.push({role:'assistant',content},{role:'user',content:'上一份回答未通过引用校验：'+error.message+'。请依据上方已提供的资料正文修复，并返回完整的同格式JSON。为有依据的重要观点在句末添加实际支持该观点的[S编号]，同步列入source_ids；只能使用sources中的编号。有网页正文时，至少一条相关网络观点须引用对应网页来源。不能随意补编号、伪造来源或添加新事实；无资料支持的论断请删除或明确资料不足。保留原问题和已确认装备方案的约束。'});
+        continue;
+      }
+      if(attempt)console.info(JSON.stringify({event:'model_citation_repaired'}));
+      break;
+    }
     return {...baseline,answer:playerText(answer.answer.trim()),details:playerText(answer.details?.trim()||''),mode:'model',citation_map:Object.fromEntries(modelSources.filter(s=>answer.source_ids.includes(s.id)).map(s=>[s.id,{title:s.title,url:s.url,kind:s.kind,published_at:s.published_at}])),sources:sources.filter(s=>answer.source_ids.includes(handles.get(s.id)))};
-  } catch(e) {const reason=e.name==='TimeoutError'?'timeout':e.message==='provider'?'provider':'validation';console.warn(JSON.stringify({event:'model_fallback',reason,diagnostic:['invalid answer','invalid inline citation','missing inline citation','internal output','internal hero identifier'].includes(e.message)?e.message:e.name}));return {...baseline,mode:'knowledge_fallback',research:{...baseline.research,message:research.documents.length?'已查到网络资料，但 AI 总结未完成；以下仅为本地资料参考。':baseline.research.message},fallback_code:reason,fallback_reason:reason==='timeout'?'AI 回答超时，以下为本地资料参考。':'AI 回答暂不可用，以下为本地资料参考。'};}
+  } catch(e) {
+    const reason=e.name==='TimeoutError'?'timeout':e.message==='provider'?'provider':'validation';
+    const citationFailure=['invalid source ids','invalid inline citation','missing inline citation','missing web citation'].includes(e.message);
+    const known=['invalid answer','invalid source ids','invalid inline citation','missing inline citation','missing web citation','internal output','internal hero identifier','build mismatch'];
+    console.warn(JSON.stringify({event:'model_fallback',reason,diagnostic:known.includes(e.message)?e.message:e.name}));
+    const problem=reason==='timeout'?'AI 回答超时':citationFailure?'AI 回答的来源标注未通过检查':reason==='provider'?'AI 服务暂时不可用':'AI 回答未通过完整性检查';
+    const fallback_reason=(research.documents.length?'已找到网络资料，但':'')+problem+'；以下为本地资料参考，请稍后重试。';
+    return {...baseline,mode:'knowledge_fallback',research:{...baseline.research,message:fallback_reason},fallback_code:reason,fallback_reason};
+  }
 }
 
 export async function handleRequest(request, env={}) {

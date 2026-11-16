@@ -82,3 +82,7 @@ ask在guide请求上增加question，长度1至800字符；可选history最多6�
 网页source新增kind（official_web或community_web）、published_at与retrieved_at。模型使用[S1]等正文引用，`citation_map`映射到真实标题、URL、来源类型和日期；前端渲染链接。details仍可折叠，关键来源可在来源区查看。引用校验只保证链接属于本次材料，并不能证明所有语义判断都正确。
 
 模型失败返回`fallback_code=timeout/provider/validation`及可见的fallback_reason，服务端只记录原因类别，不记录问题正文、密钥或网页内容。出装困难回退使用原因分支与必要追问，不重复默认六件装。
+
+### 引用自动修复
+
+模型回答中的引用缺失、来源编号无效或正文引用与source_ids不一致时，服务端最多追加一次修复调用，复用已有搜索正文；两次模型调用共享20秒超时预算。修复成功仍返回`mode: model`，无需前端额外请求。失败仍返回`knowledge_fallback`；`fallback_code`保留`validation | timeout | provider`，`fallback_reason`给出用户可读的具体原因。客户端优先显示`fallback_reason`，仅在其为空时显示`research.message`，避免重复提示。
