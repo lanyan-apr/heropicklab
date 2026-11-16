@@ -1,8 +1,8 @@
 {
   "openapi": "3.1.0",
   "info": {
-    "title": "中路研选 API",
-    "version": "3.0.0",
+    "title": "峡谷研选 API",
+    "version": "4.0.0",
     "description": "私有测试站点；本地与Worker共享实现。默认资料问答，不需要模型密钥。"
   },
   "servers": [
@@ -585,7 +585,6 @@
       "Context": {
         "type": "object",
         "required": [
-          "lane",
           "enemy_ids",
           "excluded_ids",
           "revision"
@@ -594,8 +593,13 @@
           "lane": {
             "type": "string",
             "enum": [
-              "中路"
-            ]
+              "对抗路",
+              "打野",
+              "中路",
+              "发育路",
+              "游走"
+            ],
+            "deprecated": true
           },
           "enemy_ids": {
             "type": "array",
@@ -633,8 +637,52 @@
             },
             "uniqueItems": true,
             "maxItems": 133
+          },
+          "lanes": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "对抗路",
+                "打野",
+                "中路",
+                "发育路",
+                "游走"
+              ]
+            },
+            "uniqueItems": true,
+            "minItems": 1,
+            "maxItems": 5
+          },
+          "previous_lanes": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "对抗路",
+                "打野",
+                "中路",
+                "发育路",
+                "游走"
+              ]
+            },
+            "uniqueItems": true,
+            "minItems": 1,
+            "maxItems": 5
           }
-        }
+        },
+        "anyOf": [
+          {
+            "required": [
+              "lanes"
+            ]
+          },
+          {
+            "required": [
+              "lane"
+            ]
+          }
+        ]
       },
       "GuideRequest": {
         "allOf": [
@@ -649,6 +697,16 @@
             "properties": {
               "hero_id": {
                 "type": "string"
+              },
+              "hero_lane": {
+                "type": "string",
+                "enum": [
+                  "对抗路",
+                  "打野",
+                  "中路",
+                  "发育路",
+                  "游走"
+                ]
               }
             }
           }
@@ -766,6 +824,25 @@
           },
           "is_mid": {
             "type": "boolean"
+          },
+          "lanes": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "对抗路",
+                "打野",
+                "中路",
+                "发育路",
+                "游走"
+              ]
+            },
+            "uniqueItems": true,
+            "minItems": 1,
+            "maxItems": 5
+          },
+          "lane_review_status": {
+            "type": "string"
           }
         }
       },
@@ -869,6 +946,22 @@
             "items": {
               "$ref": "#/components/schemas/Evidence"
             }
+          },
+          "lanes": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "对抗路",
+                "打野",
+                "中路",
+                "发育路",
+                "游走"
+              ]
+            },
+            "uniqueItems": true,
+            "minItems": 1,
+            "maxItems": 5
           }
         }
       },
@@ -945,6 +1038,9 @@
               },
               "mid_count": {
                 "type": "integer"
+              },
+              "lane_count": {
+                "type": "integer"
               }
             }
           }
@@ -973,6 +1069,31 @@
               },
               "metadata": {
                 "$ref": "#/components/schemas/Meta"
+              },
+              "lanes": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "enum": [
+                    "对抗路",
+                    "打野",
+                    "中路",
+                    "发育路",
+                    "游走"
+                  ]
+                },
+                "uniqueItems": true,
+                "minItems": 1,
+                "maxItems": 5
+              },
+              "lane_hero_ids": {
+                "type": "object",
+                "additionalProperties": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
               }
             }
           }
@@ -1033,6 +1154,25 @@
               },
               "changes": {
                 "$ref": "#/components/schemas/Changes"
+              },
+              "lanes": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "enum": [
+                    "对抗路",
+                    "打野",
+                    "中路",
+                    "发育路",
+                    "游走"
+                  ]
+                },
+                "uniqueItems": true,
+                "minItems": 1,
+                "maxItems": 5
+              },
+              "pool_count": {
+                "type": "integer"
               }
             }
           }
@@ -1079,6 +1219,13 @@
                 }
               }
             }
+          },
+          "source_kind": {
+            "type": "string",
+            "enum": [
+              "official",
+              "project_reference"
+            ]
           }
         }
       },
@@ -1169,6 +1316,49 @@
                     },
                     "automatic": {
                       "const": false
+                    }
+                  }
+                }
+              },
+              "active_lane": {
+                "type": "string",
+                "enum": [
+                  "对抗路",
+                  "打野",
+                  "中路",
+                  "发育路",
+                  "游走"
+                ]
+              },
+              "available_lanes": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "enum": [
+                    "对抗路",
+                    "打野",
+                    "中路",
+                    "发育路",
+                    "游走"
+                  ]
+                },
+                "uniqueItems": true,
+                "minItems": 1,
+                "maxItems": 5
+              },
+              "review_note": {
+                "type": "string"
+              },
+              "skills": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "name": {
+                      "type": "string"
+                    },
+                    "description": {
+                      "type": "string"
                     }
                   }
                 }
@@ -1314,6 +1504,41 @@
             "items": {
               "type": "string"
             }
+          },
+          "lanes": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "对抗路",
+                "打野",
+                "中路",
+                "发育路",
+                "游走"
+              ]
+            },
+            "uniqueItems": true,
+            "minItems": 1,
+            "maxItems": 5
+          },
+          "previous_lanes": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "对抗路",
+                "打野",
+                "中路",
+                "发育路",
+                "游走"
+              ]
+            },
+            "uniqueItems": true,
+            "minItems": 1,
+            "maxItems": 5
+          },
+          "lanes_changed": {
+            "type": "boolean"
           }
         }
       },
@@ -1327,6 +1552,16 @@
             "properties": {
               "hero_id": {
                 "type": "string"
+              },
+              "hero_lane": {
+                "type": "string",
+                "enum": [
+                  "对抗路",
+                  "打野",
+                  "中路",
+                  "发育路",
+                  "游走"
+                ]
               }
             }
           }

@@ -1,3 +1,5 @@
+> v4多分路接口见 [all-lanes-api.md](all-lanes-api.md)，机器可读规范为openapi.json；以下为历史版本记录。
+
 # 中路英雄选择助手接口规范
 
 接口前缀为 `/api/v1`，请求与响应使用UTF-8 JSON。所有ID为字符串。下列接口在本地与部署环境使用相同实现；响应返回data_version、rule_version和revision用于核对上下文。机器可读定义见 `openapi.json`。

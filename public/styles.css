@@ -29,3 +29,10 @@
 @media(max-width:700px){.result-panel .panel-heading{align-items:flex-start;flex-wrap:wrap}.count-pill{font-size:10px}.analysis-panel .answer-copy{font-size:13px}.analysis-panel{margin-bottom:17px}}
 
 .answer-notice{font-size:11px;padding:7px 9px;background:#fff8e9;border-left:2px solid #c1a062;line-height:1.7;color:#86683d}.source-list small{display:block;color:#89937e;font-size:10px;margin:3px 0}.inline-citation{font-size:10px;margin:0 2px;color:#236850;text-decoration:underline}
+
+/* Multi-lane draft scope and actual hero position. */
+.lane-panel{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:22px 28px;margin:0 0 26px;border:1px solid var(--line,#dce3d1);border-radius:18px;background:#f5f8ee}
+.lane-panel h2{font-size:18px;margin:0 0 8px}.lane-panel p{margin:0;color:#6f7c66;font-size:13px;line-height:1.6}
+.lane-buttons{display:flex;gap:8px;flex-wrap:wrap}.lane-button{border:1px solid #d7dfcb;border-radius:12px;background:#fff;padding:12px 18px;color:#526245;font:inherit;cursor:pointer;min-width:83px}.lane-button small{display:block;font-size:11px;margin-top:5px;color:#7e8a73}.lane-button.active{background:#526c3f;color:#fff;border-color:#526c3f}.lane-button.active small{color:#e0eaca}.lane-button:focus-visible,.hero-lane-picker button:focus-visible{outline:3px solid #9db473;outline-offset:3px}
+.lane-tags{display:block;font-size:11px;color:#6c8057;margin:3px 0}.hero-lane-picker{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:12px 0}.hero-lane-picker span{font-size:12px;color:#768368;margin-right:5px}.hero-lane-picker button{font:inherit;font-size:12px;padding:7px 10px;border:1px solid #d7dfcb;border-radius:8px;background:#fff;color:#60754f;cursor:pointer}.hero-lane-picker button.active{background:#e4ecd9;border-color:#90a47b}.review-note{font-size:12px;color:#7c805f;line-height:1.7;padding:10px 12px;background:#f6f5e9;border-radius:8px}
+@media(max-width:850px){.lane-panel{align-items:flex-start;flex-direction:column;gap:14px;padding:18px}.lane-buttons{width:100%;gap:6px}.lane-button{flex:1;min-width:70px;padding:10px}.intro{padding-bottom:20px}}

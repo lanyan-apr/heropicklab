@@ -4,7 +4,11 @@ export class ApiError extends Error {
 
 export function createEngine(data) {
   const heroes = new Map(data.heroes.map(h => [h.hero_id, h]));
-  const mids = new Set(data.mid_ids);
+  const lanes=data.lanes||['中路'];
+  const heroLanes=id=>heroes.get(id)?.lanes||(data.mid_ids.includes(id)?['中路']:[]);
+  const selectedLanes=input=>input.lanes===undefined?[input.lane]:input.lanes;
+  const pool=input=>data.heroes.filter(h=>heroLanes(h.hero_id).some(l=>selectedLanes(input).includes(l))).map(h=>h.hero_id);
+  const activeLane=(input,id)=>input.hero_lane||heroLanes(id).find(l=>selectedLanes(input).includes(l));
   const guides = new Map(data.guides.map(g => [g.hero_id, g]));
   const items = new Map(data.items.map(i => [i.item_id, i]));
   const profiles = new Map((data.profiles || []).map(p => [p.hero_id, p]));
@@ -21,7 +25,8 @@ export function createEngine(data) {
 
   function validate(input, requireHero = false) {
     if (!input || typeof input !== 'object' || Array.isArray(input)) throw new ApiError('请输入有效的请求对象。');
-    if (input.lane !== '中路') throw new ApiError('当前试点仅支持中路。');
+    const chosen=selectedLanes(input);
+    if(!Array.isArray(chosen)||!chosen.length||chosen.length>lanes.length||new Set(chosen).size!==chosen.length||chosen.some(l=>!lanes.includes(l)))throw new ApiError('请选择1至5个不重复的有效分路。');
     if (!Number.isSafeInteger(input.revision) || input.revision < 0) throw new ApiError('本轮阵容版本无效，请刷新后重试。');
     for (const [key,max] of [['enemy_ids',5],['excluded_ids',133]]) {
       if (!Array.isArray(input[key]) || input[key].length > max) throw new ApiError(key === 'enemy_ids' ? '敌方最多选择5名英雄。' : '不可选列表格式有误。');
@@ -30,7 +35,8 @@ export function createEngine(data) {
     }
     if (input.enemy_ids.some(id => input.excluded_ids.includes(id))) throw new ApiError('敌方与不可选列表不能重复。');
     if (requireHero) {
-      if (!mids.has(input.hero_id)) throw new ApiError('请选择首批30名中路英雄之一。');
+      if (!pool(input).includes(input.hero_id)) throw new ApiError('请选择当前分路范围内的英雄。');
+      if(input.hero_lane!==undefined&&(!chosen.includes(input.hero_lane)||!heroLanes(input.hero_id).includes(input.hero_lane)))throw new ApiError('英雄实际分路与当前选择不匹配。');
       if (input.enemy_ids.includes(input.hero_id) || input.excluded_ids.includes(input.hero_id)) throw new ApiError('该英雄已被占用或标记为不可选。');
     }
     return input;
@@ -59,10 +65,12 @@ export function createEngine(data) {
 
   function recommend(input) {
     validate(input);
-    const excluded=data.mid_ids.filter(id=>input.enemy_ids.includes(id)||input.excluded_ids.includes(id)).map(id=>({hero_id:id,name:heroes.get(id).name,reason:input.enemy_ids.includes(id)?'敌方已选':'已标记不可选'}));
-    if (!input.enemy_ids.length) return {...meta(input.revision),state:'awaiting_enemies',enemy_count:0,candidates:[],excluded,hidden_count:0};
+    const ids=pool(input),chosen=selectedLanes(input);
+    const scope={lanes:chosen,pool_count:ids.length};
+    const excluded=ids.filter(id=>input.enemy_ids.includes(id)||input.excluded_ids.includes(id)).map(id=>({hero_id:id,name:heroes.get(id).name,reason:input.enemy_ids.includes(id)?'敌方已选':'已标记不可选'}));
+    if (!input.enemy_ids.length) return {...meta(input.revision),...scope,state:'awaiting_enemies',enemy_count:0,candidates:[],excluded,hidden_count:0};
     const omitted=new Set(excluded.map(h=>h.hero_id));
-    const all=data.mid_ids.filter(id=>!omitted.has(id)).map(id=>assessment(id,input.enemy_ids));
+    const all=ids.filter(id=>!omitted.has(id)).map(id=>({...assessment(id,input.enemy_ids),lanes:heroLanes(id).filter(l=>chosen.includes(l))}));
     // Only confirmed direct evidence qualifies for the visible list. A score of
     // zero is not an exclusion rule: mixed advantages/risks may cancel out.
     const list=all.filter(c=>c.positive_count>0 || c.risk_count>0);
@@ -72,23 +80,25 @@ export function createEngine(data) {
       list[i].rank=i && tieKey(list[i])===tieKey(list[i-1]) ? list[i-1].rank : i+1;
       list[i].tied=(i>0 && tieKey(list[i])===tieKey(list[i-1])) || (i+1<list.length && tieKey(list[i])===tieKey(list[i+1]));
     }
-    return {...meta(input.revision),state:list.length?'ready':'no_evidence',enemy_count:input.enemy_ids.length,candidates:list,excluded,hidden_count:all.length-list.length};
+    return {...meta(input.revision),...scope,state:list.length?'ready':'no_evidence',enemy_count:input.enemy_ids.length,candidates:list,excluded,hidden_count:all.length-list.length};
   }
 
   function guide(input) {
     validate(input,true);
-    return guideFor(input.hero_id,input.enemy_ids,input.revision);
+    return {...guideFor(input.hero_id,input.enemy_ids,input.revision,activeLane(input,input.hero_id)),available_lanes:heroLanes(input.hero_id).filter(l=>selectedLanes(input).includes(l))};
   }
-  function guideFor(id,enemies,revision) {
+  function guideFor(id,enemies,revision,lane=heroLanes(id)[0]) {
     const input={hero_id:id,enemy_ids:enemies,revision};
-    const g=guides.get(input.hero_id);
+    const base=guides.get(input.hero_id);
+    const g=base?{...base,...base.lane_variants?.[lane]}:null;
     if (!g) throw new ApiError('该英雄攻略尚未提供。',404,'GUIDE_NOT_FOUND');
-    const builds=(g.build_options || g.official_build_options).map(b=>({option:b.option,label:b.option===1?'方案一':'方案二',items:b.item_ids.map(id=>({item_id:id,name:items.get(id).name,summary:items.get(id).passive_summary})),source_note:b.added_items?.length?'官网基础方案，含已确认补充':'官网基础方案'}));
+    const builds=(g.build_options || g.official_build_options).map(b=>({option:b.option,label:b.option===1?'方案一':'方案二',items:b.item_ids.map(id=>({item_id:id,name:items.get(id).name,summary:items.get(id).passive_summary})),source_kind:b.source_kind||'official',source_note:b.source_note||(b.added_items?.length?'官网基础方案，含已确认补充':'官网基础方案')}));
     const sources=g.sources.map(s=>({id:s.source_id,title:s.title,url:s.url || null,kind:s.source_type || 'official'}));
-    return {...meta(input.revision),hero:heroes.get(input.hero_id),positioning:g.positioning,recommended_option:g.selected_build_option || g.selected_official_build || 1,builds,tactics:g.tactics,assessment:assessment(input.hero_id,input.enemy_ids),sources,
+    if(g.review_note)sources.push({id:'project_guide_'+id+'_'+lane,title:heroes.get(id).name+'·'+lane+'项目基础参考（待校核）',url:null,kind:'project_reference'});
+    return {...meta(input.revision),hero:heroes.get(input.hero_id),active_lane:lane,available_lanes:heroLanes(id),review_note:g.review_note||'',skills:profiles.get(id)?.skills||[],positioning:g.positioning,recommended_option:g.selected_build_option || g.selected_official_build || 1,builds,tactics:g.tactics,assessment:assessment(input.hero_id,input.enemy_ids),sources,
       notes:['出装为对局前参考；当前未输入经济与敌方实时装备。','方案顺序供参考，按对局情况调整购买时机。'],
       conditional_advice:g.adjustments.map(a=>({condition:a.when.reviewed_enemy_tags_any.join('、'),item_name:items.get(a.replace_with)?.name,tradeoff:a.tradeoff,automatic:false})),
-      build_selection_note:'先参考已确认的基础方案；结合本局主要威胁调整，不代表这套装备对整套阵容最优。'};
+      build_selection_note:builds.some(b=>b.source_kind==='project_reference')?'这是待校核的分路基础参考，不是官方最优出装；结合实际技能和对局调整。':'先参考基础方案；结合本局主要威胁调整，不代表对整套阵容最优。'};
   }
 
   function uniqueSources(sources) {
@@ -110,7 +120,7 @@ export function createEngine(data) {
       const previous=[...(input.history||[])].reverse().find(m=>m.role==='user'&&mentionedHeroes(m.content).length);
       if(previous)mentioned=mentionedHeroes(previous.content);
     }
-    const others=mentioned.filter(id=>mids.has(id)&&id!==input.hero_id);
+    const others=mentioned.filter(id=>heroes.has(id)&&id!==input.hero_id&&!input.enemy_ids.includes(id));
     const comparison=others.length>0 && /对比|比较|选谁|选哪个|谁更|怎么选|哪个更|区别|为什么.*选|为啥.*选|不选|不推荐|能选|可以选|换成|换小|还是|呢[？?]?$/.test(input.question);
     const focus=!comparison&&others.length===1?others[0]:input.hero_id;
     return {mentioned,comparison,focus};
@@ -129,13 +139,14 @@ export function createEngine(data) {
   }
   function changes(input) {
     if(input.previous_enemy_ids===undefined)return null;
-    const before={lane:'中路',enemy_ids:input.previous_enemy_ids,excluded_ids:input.previous_excluded_ids??[],revision:input.revision};
+    const before={lanes:input.previous_lanes??selectedLanes(input),enemy_ids:input.previous_enemy_ids,excluded_ids:input.previous_excluded_ids??[],revision:input.revision};
     validate(before);
     const previous=recommend(before),next=recommend(input);
     const added=input.enemy_ids.filter(id=>!before.enemy_ids.includes(id));
     const removed=before.enemy_ids.filter(id=>!input.enemy_ids.includes(id));
+    const lanesChanged=JSON.stringify([...selectedLanes(before)].sort())!==JSON.stringify([...selectedLanes(input)].sort());
     const availableChanged=JSON.stringify([...before.excluded_ids].sort())!==JSON.stringify([...input.excluded_ids].sort());
-    if(!added.length&&!removed.length&&!availableChanged)return null;
+    if(!added.length&&!removed.length&&!availableChanged&&!lanesChanged)return null;
     const previousIds=new Set(previous.candidates.map(c=>c.hero_id)), nextIds=new Set(next.candidates.map(c=>c.hero_id));
     const entered=next.candidates.filter(c=>!previousIds.has(c.hero_id));
     const left=previous.candidates.filter(c=>!nextIds.has(c.hero_id));
@@ -146,15 +157,15 @@ export function createEngine(data) {
     });
     const leaders=r=>r.candidates.filter(c=>c.rank===1&&c.positive_count>0).map(c=>c.name);
     const oldLeaders=leaders(previous),newLeaders=leaders(next);
-    const intro=[added.length?'新增'+names(added).join('、'):'',removed.length?'移除'+names(removed).join('、'):'',availableChanged?'可选范围已调整':''].filter(Boolean).join('；');
+    const intro=[added.length?'新增'+names(added).join('、'):'',removed.length?'移除'+names(removed).join('、'):'',availableChanged?'可选范围已调整':'',lanesChanged?'分路改为'+selectedLanes(input).join('、'):''].filter(Boolean).join('；');
     const changedLeader=JSON.stringify(oldLeaders)!==JSON.stringify(newLeaders);
     let summary=intro+'。';
     if(changedLeader)summary+=newLeaders.length?'当前优先参考：'+newLeaders.join('、')+'。':'当前没有命中明确的推荐依据。';
     else summary+=newLeaders.length?'优先参考的英雄未变。':'目前仍未命中明确的推荐依据。';
-    if(entered.length)summary+=`${entered.length} 位英雄新增了推荐依据或风险提示。`;
-    if(left.length)summary+=`${left.length} 位英雄因关系消失或不可选而移出列表。`;
-    if(!entered.length&&!left.length&&!movements.length)summary+='推荐列表未变化，仍需留意新增敌人的技能特点。';
-    return {summary,added:names(added),removed:names(removed),entered:entered.map(c=>({name:c.name,reason:c.reason})),left:left.map(c=>({name:c.name,reason:input.enemy_ids.includes(c.hero_id)||input.excluded_ids.includes(c.hero_id)?'当前不可选':'本轮没有已确认的直接关系'})),movements,old_leaders:oldLeaders,new_leaders:newLeaders};
+    if(entered.length)summary+=`${entered.length} 位英雄进入当前范围内的推荐或风险列表。`;
+    if(left.length)summary+=`${left.length} 位英雄因分路、关系或可选范围变化移出列表。`;
+    if(!entered.length&&!left.length&&!movements.length)summary+='推荐列表未变化。';
+    return {summary,previous_lanes:selectedLanes(before),lanes:selectedLanes(input),lanes_changed:lanesChanged,added:names(added),removed:names(removed),entered:entered.map(c=>({name:c.name,reason:c.reason})),left:left.map(c=>({name:c.name,reason:!pool(input).includes(c.hero_id)?'不在当前所选分路':input.enemy_ids.includes(c.hero_id)||input.excluded_ids.includes(c.hero_id)?'当前不可选':'本轮没有已确认的直接关系'})),movements,old_leaders:oldLeaders,new_leaders:newLeaders};
   }
   function analysis(input) {
     validate(input,!!input.hero_id);
@@ -177,25 +188,25 @@ export function createEngine(data) {
     const relevant=[...new Set([input.hero_id,...resolved.mentioned].filter(Boolean))];
     const ranked=recommend(input),team=teamAnalysis(input);
     const candidates=ranked.candidates;
-    const comparisons=relevant.filter(id=>mids.has(id)).map(id=>{
-      const a=assessment(id,input.enemy_ids),g=guides.has(id)?guideFor(id,input.enemy_ids,input.revision):null;
-      return {name:heroes.get(id).name,available:!input.enemy_ids.includes(id)&&!input.excluded_ids.includes(id),listed:candidates.some(c=>c.hero_id===id),rank:candidates.find(c=>c.hero_id===id)?.rank??null,assessment:a,guide:g,profile:profile(id)};
+    const comparisons=relevant.filter(id=>heroes.has(id)).map(id=>{
+      const a=assessment(id,input.enemy_ids),g=guides.has(id)?guideFor(id,input.enemy_ids,input.revision,heroLanes(id).includes(input.hero_lane)?input.hero_lane:heroLanes(id).find(l=>selectedLanes(input).includes(l))||heroLanes(id)[0]):null;
+      return {name:heroes.get(id).name,available:pool(input).includes(id)&&!input.enemy_ids.includes(id)&&!input.excluded_ids.includes(id),listed:candidates.some(c=>c.hero_id===id),rank:candidates.find(c=>c.hero_id===id)?.rank??null,assessment:a,guide:g,profile:profile(id)};
     });
     const facts=uniqueSources([...team.enemies.map(p=>p.source),...relevant.map(id=>profile(id).source),...comparisons.flatMap(c=>[...(c.guide?.sources||[]),...relationSources([...c.assessment.advantages,...c.assessment.risks])]),...relationSources(candidates.slice(0,5).flatMap(c=>[...c.advantages,...c.risks]))]);
     const previous=changes(input);
-    return {intent:resolved.comparison?'hero_comparison':purpose,focus:heroes.get(resolved.focus)?.name||null,enemies:team.enemies,team_concerns:team.concerns,related_heroes:comparisons,mentioned_non_mid:relevant.filter(id=>!mids.has(id)).map(profile),ranking:candidates.map(c=>({name:c.name,rank:c.rank,reason:c.reason,advantages:c.advantages,risks:c.risks})),changes:previous,sources:facts};
+    return {selected_lanes:selectedLanes(input),active_lane:input.hero_id?activeLane(input,input.hero_id):null,intent:resolved.comparison?'hero_comparison':purpose,focus:heroes.get(resolved.focus)?.name||null,enemies:team.enemies,team_concerns:team.concerns,related_heroes:comparisons,mentioned_outside_lanes:relevant.filter(id=>!pool(input).includes(id)).map(profile),ranking:candidates.map(c=>({name:c.name,rank:c.rank,reason:c.reason,advantages:c.advantages,risks:c.risks})),changes:previous,sources:facts};
   }
   function ask(input) {
     validate(input,true);
     if (typeof input.question!=='string' || !input.question.trim() || input.question.length>800) throw new ApiError('问题需为1至800个字符。');
     if (input.history !== undefined && (!Array.isArray(input.history)||input.history.length>6||input.history.some(m=>!m||!['user','assistant'].includes(m.role)||typeof m.content!=='string'||m.content.length>1500))) throw new ApiError('历史消息格式有误。');
-    const q=input.question.trim(), resolved=resolveQuestion(input), g=guideFor(resolved.focus,input.enemy_ids,input.revision),a=g.assessment,name=g.hero.name;
+    const q=input.question.trim(), resolved=resolveQuestion(input), g=guideFor(resolved.focus,input.enemy_ids,input.revision,heroLanes(resolved.focus).includes(input.hero_lane)?input.hero_lane:heroLanes(resolved.focus).find(l=>selectedLanes(input).includes(l))||heroLanes(resolved.focus)[0]),a=g.assessment,name=g.hero.name;
     const evidence=retrieval(input),team=teamAnalysis(input);
     let answer='';
     const assessmentText=c=>c.positive_count||c.risk_count?c.reason:'未命中已收录的推荐或风险关系，所以不在结果列表中；不代表不能选';
     if(/打不动|刮痧|伤害不够|被秒/.test(q)) {
       const target=resolved.mentioned.map(id=>heroes.get(id).name).join('、')||'对方';
-      answer=`针对${target}，先区分是伤害不足，还是输出前就被控制或击败。\n• 若对方主要堆法术防御，核对当前方案里的法术穿透装备；若自己无法持续命中，单纯增加法强不一定解决问题。\n• 先用安全距离消耗并配合队友控制，不把当前六件基础装直接当作解决方案。\n你现在已有哪几件装备？对方主要出了什么防御装？`;
+      answer=`针对${target}，先区分是伤害不足，还是输出前就被控制或击败。\n• 先确认对方防御类型、减伤与自己的主要伤害类型，再考虑对应穿透或调整输出时机；不要只堆攻击属性。\n• 先用安全距离消耗并配合队友控制，不把当前六件基础装直接当作解决方案。\n你现在已有哪几件装备？对方主要出了什么防御装？`;
     } else if(resolved.comparison) {
       const choices=evidence.related_heroes;
       answer=choices.map(c=>`${c.name}：${c.available?assessmentText(c.assessment):'当前不可选'}。`).join('\n');
@@ -205,10 +216,11 @@ export function createEngine(data) {
     } else if (/出装|装备|方案|买什么|怎么出|先出|法杖|天书|辉月|鞋|圣杯|面具|帽子|梦魇|冷静|回响|噬神/.test(q)) {
       const matched=[...items.values()].find(i=>[i.name,...(i.aliases||[])].some(n=>q.includes(n)));
       const one=g.builds[0],two=g.builds[1];
-      const only=b=>b.items.filter(i=>!g.builds.find(x=>x.option!==b.option).items.some(j=>j.item_id===i.item_id));
-      if(/两套|区别|对比|比较/.test(q))answer=`两套方案的主要差异：\n方案一独有：${only(one).map(i=>i.name+'（'+i.summary+'）').join('、')||'无'}。\n方案二独有：${only(two).map(i=>i.name+'（'+i.summary+'）').join('、')||'无'}。`;
+      const only=b=>(b?.items||[]).filter(i=>!(g.builds.find(x=>x.option!==b.option)?.items||[]).some(j=>j.item_id===i.item_id));
+      if(/两套|区别|对比|比较/.test(q)&&!two)answer='当前仅有一套可用于'+g.active_lane+'的基础参考，尚无第二套可比较。';
+      else if(/两套|区别|对比|比较/.test(q))answer=`两套方案的主要差异：\n方案一独有：${only(one).map(i=>i.name+'（'+i.summary+'）').join('、')||'无'}。\n方案二独有：${only(two).map(i=>i.name+'（'+i.summary+'）').join('、')||'无'}。`;
       else if(matched)answer=`${matched.name}：${matched.passive_summary}\n结合主要威胁与这两套基础方案取舍，不根据英雄名单猜测敌方已经购买的装备。`;
-      else {const b=g.builds.find(b=>b.option===g.recommended_option)||one;answer=`先参考方案${b.option===1?'一':'二'}：${b.items.map(i=>i.name).join(' → ')}。\n这是基础方案；另一套的主要变化是${only(g.builds.find(x=>x.option!==b.option)).map(i=>i.name).join('、')||'装备组合'}。`;if(team.concerns[0])answer+='\n本局留意'+team.concerns[0].heroes.map(h=>h.name).join('、')+'的'+team.concerns[0].title.replace('留意','')+'，结合装备提供的防护、输出与续航取舍。';}
+      else {const b=g.builds.find(b=>b.option===g.recommended_option)||one;answer=`先参考方案${b.option===1?'一':'二'}：${b.items.map(i=>i.name).join(' → ')}。\n${b.source_note}。${two?'另一套的主要变化是'+(only(g.builds.find(x=>x.option!==b.option)).map(i=>i.name).join('、')||'装备组合')+'。':'当前仅提供这一套参考。'}`;if(team.concerns[0])answer+='\n本局留意'+team.concerns[0].heroes.map(h=>h.name).join('、')+'的'+team.concerns[0].title.replace('留意','')+'，结合装备提供的防护、输出与续航取舍。';}
       if(/现在|金币|经济|下一件|先买/.test(q))answer+='\n若要决定此刻先买哪件，请补充已有装备、金币和当前主要威胁。';
     } else if (/团战|进场|站位|走位|打团|切入/.test(q)) {
       answer=`${name}的站位重点：${g.tactics.teamfight[0]}\n`+team.concerns.slice(0,2).map(c=>`面对${c.heroes.map(h=>h.name).join('、')}：${c.advice}`).join('\n');
@@ -224,5 +236,5 @@ export function createEngine(data) {
     else answer='现有资料还不足以回答这个问题。可以继续问英雄比较、阵容威胁、出装或打法。';
     return {...meta(input.revision),answer:answer.trim(),mode:'knowledge',sources:evidence.sources,answer_version:2,suggestions:['为什么推荐这个英雄？','针对敌方阵容，我该怎么走位？','面对本局阵容，应该选哪套出装？']};
   }
-  return {validate,recommend,guide,ask,assessment,analysis,retrieval,changes,catalog:()=>({ ...data.metadata,heroes:data.heroes,mid_ids:data.mid_ids,metadata:data.metadata })};
+  return {validate,recommend,guide,ask,assessment,analysis,retrieval,changes,catalog:()=>({ ...data.metadata,heroes:data.heroes,lanes,lane_hero_ids:data.lane_hero_ids,mid_ids:data.mid_ids,metadata:data.metadata })};
 }

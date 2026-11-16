@@ -3,16 +3,17 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="description" content="输入敌方阵容，比较30名中路英雄的针对依据，查看出装、打法与资料问答。">
-  <title>中路研选 · 英雄选择助手</title>
+  <meta name="description" content="多选你的分路，输入敌方阵容，比较英雄针对依据，查看出装、打法与AI问答。">
+  <title>峡谷研选 · 英雄选择助手</title>
   <link rel="stylesheet" href="/styles.css">
   <script src="/app.js" type="module"></script>
 </head>
 <body>
   <a class="skip-link" href="#results">跳到推荐结果</a>
-  <header class="site-header"><div class="brand"><span class="brand-mark" aria-hidden="true">◈</span><span>中路研选<small>MIDLANE LAB</small></span></div><div class="header-meta"><span class="live-dot"></span>中路试点 <span class="divider">/</span> 30 位英雄</div><button id="reset" class="text-button">↻ 新的一局</button></header>
+  <header class="site-header"><div class="brand"><span class="brand-mark" aria-hidden="true">◈</span><span>峡谷研选<small>DRAFT LAB</small></span></div><div class="header-meta"><span class="live-dot"></span><span id="roster-label">五分路 · 133 位英雄</span></div><button id="reset" class="text-button">↻ 新的一局</button></header>
   <main>
-    <section class="intro"><div><div class="eyebrow">阵容先行 · 选择有据</div><h1>为这局，找到合适的中路。</h1><p>输入敌方已选英雄，比较针对依据，再选你愿意上场的那一位。</p></div><div class="intro-note"><span class="compass" aria-hidden="true">⌖</span><div>你的分路<strong>中路 <span>已锁定</span></strong></div></div></section>
+    <section class="intro"><div><div class="eyebrow">阵容先行 · 选择有据</div><h1>为这局，找到合适的英雄。</h1><p>选择你愿意玩的分路，输入敌方阵容，再选你愿意上场的那一位。</p></div></section>
+    <section class="lane-panel" aria-labelledby="lane-title"><div><h2 id="lane-title">你想玩哪些分路？</h2><p id="lane-summary">可多选，合并推荐，同一英雄只出现一次。</p></div><div id="lane-buttons" class="lane-buttons" role="group" aria-label="选择分路，可多选"></div></section>
     <div id="boot-error" class="error-banner" hidden></div>
     <div class="workspace">
       <aside class="panel draft-panel" aria-label="阵容输入">
@@ -21,7 +22,7 @@
         <div class="picker-header"><label class="search-box"><span aria-hidden="true">⌕</span><input id="enemy-search" autocomplete="off" placeholder="搜索英雄名字或拼音" aria-label="搜索敌方英雄"><kbd>/</kbd></label><div class="picker-caption"><span>点击添加，已选头像可移除</span><span id="pool-count">133</span></div></div>
         <div id="hero-pool" class="hero-pool" aria-label="敌方英雄目录"></div>
         <button id="demo" class="secondary-button demo-button"><span aria-hidden="true">✧</span> 试一组示例阵容 <span>→</span></button>
-        <details class="exclude-box"><summary>禁用或暂不考虑的英雄 <span id="exclude-count">0</span></summary><p>只影响本轮候选范围，不影响克制关系。</p><label class="search-box"><input id="exclude-search" placeholder="搜索要排除的中路英雄" aria-label="搜索不可选英雄"></label><div id="excluded-chips" class="chips"></div><div id="exclude-pool" class="exclude-pool"></div></details>
+        <details class="exclude-box"><summary>禁用或暂不考虑的英雄 <span id="exclude-count">0</span></summary><p>只影响本轮候选范围，不影响克制关系。</p><label class="search-box"><input id="exclude-search" placeholder="搜索要排除的英雄" aria-label="搜索不可选英雄"></label><div id="excluded-chips" class="chips"></div><div id="exclude-pool" class="exclude-pool"></div></details>
         <div class="input-note"><span aria-hidden="true">ⓘ</span> 可随选人进度补齐敌方。只有已知阵容参与本轮分析。</div>
       </aside>
       <section class="results-column" id="results" aria-label="英雄推荐">
@@ -29,9 +30,9 @@
         <div class="panel result-panel"><div class="panel-heading"><h2><span class="step">02</span>推荐与风险</h2><span id="result-count" class="count-pill">等待敌方选择</span></div><div class="result-toolbar"><div id="rank-status" role="status" aria-live="polite">等待敌方首个选择</div><label class="result-search"><span aria-hidden="true">⌕</span><input id="result-search" placeholder="搜索结果中的英雄" aria-label="搜索推荐英雄"></label></div><p id="evidence-filter-note" class="evidence-filter-note">仅展示有明确推荐依据或风险的英雄。</p><div id="rank-error" class="inline-error" hidden></div><div id="rank-list"></div></div>
         <details class="method-note"><summary>这份推荐如何产生？ <span>↗</span></summary><p>仅展示“有针对依据、优劣并存、有明确风险”的英雄。没有已确认关系的英雄不会进入结果列表，只有待核关系的也不展示；不代表这些英雄不能选。</p><p>排序先比较上述分组，再按优势 × 2 − 风险 × 3 排序。同档同分显示并列。分数不是胜率，也不包含熟练度。技能分析不改变官方关系排序。</p><p id="data-label"></p></details>
       </section>
-      <aside class="panel detail-panel" id="detail-panel" aria-label="英雄详情"><div class="panel-heading"><h2><span class="step">03</span>我的选择</h2><span id="detail-state" class="small-label">尚未选定</span></div><details class="manual-picker"><summary>我想看看其他中路英雄</summary><p>这里是英雄目录，不是推荐结果。未上榜的英雄仍可查看、选择和追问。</p><label class="search-box"><input id="manual-search" placeholder="输入英雄名字" aria-label="搜索己方英雄"></label><div id="manual-pool" class="exclude-pool"></div></details><div id="detail-content"></div></aside>
+      <aside class="panel detail-panel" id="detail-panel" aria-label="英雄详情"><div class="panel-heading"><h2><span class="step">03</span>我的选择</h2><span id="detail-state" class="small-label">尚未选定</span></div><details class="manual-picker"><summary>查看所选分路的其他英雄</summary><p>这里是英雄目录，不是推荐结果。未上榜的英雄仍可查看、选择和追问。</p><label class="search-box"><input id="manual-search" placeholder="输入英雄名字" aria-label="搜索己方英雄"></label><div id="manual-pool" class="exclude-pool"></div></details><div id="detail-content"></div></aside>
     </div>
-    <footer><span>中路研选 · 测试版</span><span>官方关系 + 已确认攻略 · 由你做最后选择</span><span id="qa-status">资料问答</span></footer>
+    <footer><span>峡谷研选 · 测试版</span><span>官方关系 + 基础攻略参考 · 由你做最后选择</span><span id="qa-status">资料问答</span></footer>
   </main>
   <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
 </body>
