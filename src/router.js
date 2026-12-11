@@ -107,9 +107,10 @@ export async function handleRequest(request, env={}) {
   try {
     if (path.startsWith('/api/v1/')) {
       if (request.headers.get('origin') && request.headers.get('origin')!==url.origin) throw new ApiError('不支持跨站请求。',403,'ORIGIN_NOT_ALLOWED');
-      if (['/api/v1/health','/api/v1/catalog'].includes(path)) {
+      if (['/api/v1/health','/api/v1/catalog','/api/v1/hero-stats'].includes(path)) {
         if(request.method!=='GET') throw new ApiError('请使用GET。',405,'METHOD_NOT_ALLOWED');
         if(path.endsWith('health'))return jsonResponse({status:'ok',qa_mode:configured(env)?'model':'knowledge',hero_count:DATA.heroes.length,mid_count:DATA.mid_ids.length,lane_count:DATA.lanes.length,...DATA.metadata});
+        if(path.endsWith('/hero-stats'))return jsonResponse(DATA.hero_stats ?? null);
         return jsonResponse(engine.catalog());
       }
       if (!['/api/v1/recommend','/api/v1/guide','/api/v1/ask','/api/v1/analysis'].includes(path))throw new ApiError('接口不存在。',404,'NOT_FOUND');

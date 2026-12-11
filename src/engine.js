@@ -28,7 +28,7 @@ export function createEngine(data) {
     const chosen=selectedLanes(input);
     if(!Array.isArray(chosen)||!chosen.length||chosen.length>lanes.length||new Set(chosen).size!==chosen.length||chosen.some(l=>!lanes.includes(l)))throw new ApiError('请选择1至5个不重复的有效分路。');
     if (!Number.isSafeInteger(input.revision) || input.revision < 0) throw new ApiError('本轮阵容版本无效，请刷新后重试。');
-    for (const [key,max] of [['enemy_ids',5],['excluded_ids',133]]) {
+    for (const [key,max] of [['enemy_ids',5],['excluded_ids',heroes.size]]) {
       if (!Array.isArray(input[key]) || input[key].length > max) throw new ApiError(key === 'enemy_ids' ? '敌方最多选择5名英雄。' : '不可选列表格式有误。');
       if (new Set(input[key]).size !== input[key].length) throw new ApiError('不能重复添加同一名英雄。');
       if (input[key].some(id => typeof id !== 'string' || !heroes.has(id))) throw new ApiError('存在无法识别的英雄，请重新选择。');
@@ -236,5 +236,5 @@ export function createEngine(data) {
     else answer='现有资料还不足以回答这个问题。可以继续问英雄比较、阵容威胁、出装或打法。';
     return {...meta(input.revision),answer:answer.trim(),mode:'knowledge',sources:evidence.sources,answer_version:2,suggestions:['为什么推荐这个英雄？','针对敌方阵容，我该怎么走位？','面对本局阵容，应该选哪套出装？']};
   }
-  return {validate,recommend,guide,ask,assessment,analysis,retrieval,changes,catalog:()=>({ ...data.metadata,heroes:data.heroes,lanes,lane_hero_ids:data.lane_hero_ids,mid_ids:data.mid_ids,metadata:data.metadata })};
+  return {validate,recommend,guide,ask,assessment,analysis,retrieval,changes,catalog:()=>({ ...data.metadata,heroes:data.heroes,lanes,lane_hero_ids:data.lane_hero_ids,mid_ids:data.mid_ids,metadata:data.metadata,hero_stats:data.hero_stats })};
 }

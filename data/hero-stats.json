@@ -1,0 +1,542 @@
+{
+  "scope": "全段位榜",
+  "date": "2026-12-06",
+  "heroes": {
+    "105": {
+      "winRate": 0.5128,
+      "showRate": 0.083
+    },
+    "106": {
+      "winRate": 0.4762,
+      "showRate": 0.277
+    },
+    "107": {
+      "winRate": 0.5352,
+      "showRate": 0.127
+    },
+    "108": {
+      "winRate": 0.5195,
+      "showRate": 0.119
+    },
+    "109": {
+      "winRate": 0.5013,
+      "showRate": 0.321
+    },
+    "110": {
+      "winRate": 0.5299,
+      "showRate": 0.037
+    },
+    "111": {
+      "winRate": 0.4627,
+      "showRate": 0.145
+    },
+    "112": {
+      "winRate": 0.4909,
+      "showRate": 0.198
+    },
+    "113": {
+      "winRate": 0.5194,
+      "showRate": 0.058
+    },
+    "114": {
+      "winRate": 0.5152,
+      "showRate": 0.111
+    },
+    "115": {
+      "winRate": 0.4884,
+      "showRate": 0.024
+    },
+    "116": {
+      "winRate": 0.5054,
+      "showRate": 0.046
+    },
+    "117": {
+      "winRate": 0.5187,
+      "showRate": 0.034
+    },
+    "118": {
+      "winRate": 0.4995,
+      "showRate": 0.043
+    },
+    "119": {
+      "winRate": 0.527,
+      "showRate": 0.066
+    },
+    "120": {
+      "winRate": 0.5229,
+      "showRate": 0.05
+    },
+    "121": {
+      "winRate": 0.5073,
+      "showRate": 0.06
+    },
+    "123": {
+      "winRate": 0.476,
+      "showRate": 0.171
+    },
+    "124": {
+      "winRate": 0.5079,
+      "showRate": 0.027
+    },
+    "125": {
+      "winRate": 0.4739,
+      "showRate": 0.027
+    },
+    "126": {
+      "winRate": 0.548,
+      "showRate": 0.234
+    },
+    "127": {
+      "winRate": 0.5249,
+      "showRate": 0.153
+    },
+    "128": {
+      "winRate": 0.5091,
+      "showRate": 0.045
+    },
+    "129": {
+      "winRate": 0.4869,
+      "showRate": 0.077
+    },
+    "130": {
+      "winRate": 0.4887,
+      "showRate": 0.076
+    },
+    "131": {
+      "winRate": 0.5231,
+      "showRate": 0.052
+    },
+    "132": {
+      "winRate": 0.4901,
+      "showRate": 0.182
+    },
+    "133": {
+      "winRate": 0.5142,
+      "showRate": 0.095
+    },
+    "134": {
+      "winRate": 0.475,
+      "showRate": 0.018
+    },
+    "135": {
+      "winRate": 0.5084,
+      "showRate": 0.212
+    },
+    "136": {
+      "winRate": 0.5345,
+      "showRate": 0.027
+    },
+    "137": {
+      "winRate": 0.5284,
+      "showRate": 0.027
+    },
+    "138": {
+      "winRate": 0.5097,
+      "showRate": 0.035
+    },
+    "139": {
+      "winRate": 0.4597,
+      "showRate": 0.019
+    },
+    "140": {
+      "winRate": 0.4614,
+      "showRate": 0.046
+    },
+    "141": {
+      "winRate": 0.4796,
+      "showRate": 0.09
+    },
+    "142": {
+      "winRate": 0.4933,
+      "showRate": 0.349
+    },
+    "144": {
+      "winRate": 0.4971,
+      "showRate": 0.052
+    },
+    "146": {
+      "winRate": 0.4342,
+      "showRate": 0.025
+    },
+    "148": {
+      "winRate": 0.5052,
+      "showRate": 0.113
+    },
+    "149": {
+      "winRate": 0.4866,
+      "showRate": 0.023
+    },
+    "150": {
+      "winRate": 0.4747,
+      "showRate": 0.055
+    },
+    "151": {
+      "winRate": 0.5159,
+      "showRate": 0.142
+    },
+    "152": {
+      "winRate": 0.5135,
+      "showRate": 0.213
+    },
+    "153": {
+      "winRate": 0.4857,
+      "showRate": 0.041
+    },
+    "154": {
+      "winRate": 0.463,
+      "showRate": 0.026
+    },
+    "155": {
+      "winRate": 0.498,
+      "showRate": 0.151
+    },
+    "156": {
+      "winRate": 0.5176,
+      "showRate": 0.059
+    },
+    "157": {
+      "winRate": 0.4383,
+      "showRate": 0.022
+    },
+    "159": {
+      "winRate": 0.4692,
+      "showRate": 0.182
+    },
+    "162": {
+      "winRate": 0.489,
+      "showRate": 0.018
+    },
+    "163": {
+      "winRate": 0.4891,
+      "showRate": 0.017
+    },
+    "166": {
+      "winRate": 0.4927,
+      "showRate": 0.099
+    },
+    "167": {
+      "winRate": 0.4801,
+      "showRate": 0.162
+    },
+    "168": {
+      "winRate": 0.5247,
+      "showRate": 0.04
+    },
+    "169": {
+      "winRate": 0.5172,
+      "showRate": 0.277
+    },
+    "170": {
+      "winRate": 0.5412,
+      "showRate": 0.062
+    },
+    "171": {
+      "winRate": 0.486,
+      "showRate": 0.037
+    },
+    "172": {
+      "winRate": 0.4806,
+      "showRate": 0.033
+    },
+    "173": {
+      "winRate": 0.5162,
+      "showRate": 0.136
+    },
+    "174": {
+      "winRate": 0.503,
+      "showRate": 0.146
+    },
+    "175": {
+      "winRate": 0.4872,
+      "showRate": 0.096
+    },
+    "176": {
+      "winRate": 0.4833,
+      "showRate": 0.023
+    },
+    "177": {
+      "winRate": 0.5005,
+      "showRate": 0.026
+    },
+    "178": {
+      "winRate": 0.5089,
+      "showRate": 0.027
+    },
+    "179": {
+      "winRate": 0.5196,
+      "showRate": 0.045
+    },
+    "180": {
+      "winRate": 0.5188,
+      "showRate": 0.078
+    },
+    "182": {
+      "winRate": 0.5212,
+      "showRate": 0.062
+    },
+    "183": {
+      "winRate": 0.5675,
+      "showRate": 0.008
+    },
+    "184": {
+      "winRate": 0.5153,
+      "showRate": 0.135
+    },
+    "186": {
+      "winRate": 0.4826,
+      "showRate": 0.007
+    },
+    "187": {
+      "winRate": 0.487,
+      "showRate": 0.074
+    },
+    "188": {
+      "winRate": 0.524,
+      "showRate": 0.036
+    },
+    "189": {
+      "winRate": 0.4856,
+      "showRate": 0.017
+    },
+    "190": {
+      "winRate": 0.4803,
+      "showRate": 0.091
+    },
+    "191": {
+      "winRate": 0.4816,
+      "showRate": 0.091
+    },
+    "192": {
+      "winRate": 0.536,
+      "showRate": 0.074
+    },
+    "193": {
+      "winRate": 0.4972,
+      "showRate": 0.096
+    },
+    "194": {
+      "winRate": 0.486,
+      "showRate": 0.022
+    },
+    "195": {
+      "winRate": 0.4771,
+      "showRate": 0.031
+    },
+    "196": {
+      "winRate": 0.5067,
+      "showRate": 0.113
+    },
+    "197": {
+      "winRate": 0.5077,
+      "showRate": 0.027
+    },
+    "198": {
+      "winRate": 0.4914,
+      "showRate": 0.005
+    },
+    "199": {
+      "winRate": 0.4195,
+      "showRate": 0.042
+    },
+    "312": {
+      "winRate": 0.4664,
+      "showRate": 0.028
+    },
+    "501": {
+      "winRate": 0.4877,
+      "showRate": 0.043
+    },
+    "502": {
+      "winRate": 0.4414,
+      "showRate": 0.024
+    },
+    "503": {
+      "winRate": 0.46,
+      "showRate": 0.039
+    },
+    "504": {
+      "winRate": 0.4744,
+      "showRate": 0.088
+    },
+    "505": {
+      "winRate": 0.5084,
+      "showRate": 0.254
+    },
+    "506": {
+      "winRate": 0.5239,
+      "showRate": 0.008
+    },
+    "507": {
+      "winRate": 0.5358,
+      "showRate": 0.22
+    },
+    "508": {
+      "winRate": 0.5431,
+      "showRate": 0.117
+    },
+    "509": {
+      "winRate": 0.5177,
+      "showRate": 0.032
+    },
+    "510": {
+      "winRate": 0.4785,
+      "showRate": 0.07
+    },
+    "511": {
+      "winRate": 0.4815,
+      "showRate": 0.08
+    },
+    "513": {
+      "winRate": 0.4898,
+      "showRate": 0.018
+    },
+    "514": {
+      "winRate": 0.5175,
+      "showRate": 0.015
+    },
+    "515": {
+      "winRate": 0.4706,
+      "showRate": 0.032
+    },
+    "517": {
+      "winRate": 0.4929,
+      "showRate": 0.104
+    },
+    "518": {
+      "winRate": 0.4407,
+      "showRate": 0.051
+    },
+    "519": {
+      "winRate": 0.482,
+      "showRate": 0.062
+    },
+    "521": {
+      "winRate": 0.4629,
+      "showRate": 0.049
+    },
+    "522": {
+      "winRate": 0.487,
+      "showRate": 0.028
+    },
+    "523": {
+      "winRate": 0.5036,
+      "showRate": 0.108
+    },
+    "524": {
+      "winRate": 0.5179,
+      "showRate": 0.025
+    },
+    "525": {
+      "winRate": 0.4958,
+      "showRate": 0.015
+    },
+    "527": {
+      "winRate": 0.4286,
+      "showRate": 0.01
+    },
+    "528": {
+      "winRate": 0.4794,
+      "showRate": 0.074
+    },
+    "529": {
+      "winRate": 0.4809,
+      "showRate": 0.029
+    },
+    "531": {
+      "winRate": 0.421,
+      "showRate": 0.029
+    },
+    "533": {
+      "winRate": 0.5349,
+      "showRate": 0.025
+    },
+    "534": {
+      "winRate": 0.5213,
+      "showRate": 0.068
+    },
+    "536": {
+      "winRate": 0.4614,
+      "showRate": 0.041
+    },
+    "537": {
+      "winRate": 0.47,
+      "showRate": 0.07
+    },
+    "538": {
+      "winRate": 0.53,
+      "showRate": 0.051
+    },
+    "540": {
+      "winRate": 0.4943,
+      "showRate": 0.071
+    },
+    "542": {
+      "winRate": 0.4942,
+      "showRate": 0.062
+    },
+    "544": {
+      "winRate": 0.4685,
+      "showRate": 0.021
+    },
+    "545": {
+      "winRate": 0.5359,
+      "showRate": 0.061
+    },
+    "547": {
+      "winRate": 0.5147,
+      "showRate": 0.053
+    },
+    "548": {
+      "winRate": 0.4899,
+      "showRate": 0.031
+    },
+    "549": {
+      "winRate": 0.5096,
+      "showRate": 0.146
+    },
+    "550": {
+      "winRate": 0.4524,
+      "showRate": 0.006
+    },
+    "558": {
+      "winRate": 0.5138,
+      "showRate": 0.052
+    },
+    "563": {
+      "winRate": 0.4701,
+      "showRate": 0.045
+    },
+    "564": {
+      "winRate": 0.458,
+      "showRate": 0.011
+    },
+    "577": {
+      "winRate": 0.4759,
+      "showRate": 0.105
+    },
+    "581": {
+      "winRate": 0.478,
+      "showRate": 0.035
+    },
+    "582": {
+      "winRate": 0.5461,
+      "showRate": 0.016
+    },
+    "583": {
+      "winRate": 0.4786,
+      "showRate": 0.006
+    },
+    "584": {
+      "winRate": 0.4749,
+      "showRate": 0.05
+    },
+    "585": {
+      "winRate": 0.4988,
+      "showRate": 0.026
+    },
+    "646": {
+      "winRate": 0.5044,
+      "showRate": 0.176
+    }
+  }
+}

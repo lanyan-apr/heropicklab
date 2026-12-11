@@ -1918,6 +1918,20 @@ const DATA={
         "中路"
       ],
       "lane_review_status": "project_draft"
+    },
+    {
+      "hero_id": "646",
+      "name": "刀锋宝贝",
+      "slug": "daofengbaobei",
+      "aliases": [],
+      "role": "刺客",
+      "avatar": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/646/646.jpg",
+      "source_url": "https://pvp.qq.com/web201605/herodetail/daofengbaobei.shtml",
+      "is_mid": false,
+      "lanes": [
+        "打野"
+      ],
+      "lane_review_status": "project_draft"
     }
   ],
   "mid_ids": [
@@ -8878,6 +8892,58 @@ const DATA={
       ],
       "urls": [
         "https://pvp.qq.com/web201605/herodetail/yuanliuzhizi_support.shtml"
+      ],
+      "pending": false,
+      "flags": []
+    },
+    {
+      "id": "646>112",
+      "from": "646",
+      "to": "112",
+      "summaries": [
+        "鲁班七号缺少位移，刀锋宝贝的突进能威胁其输出位置。"
+      ],
+      "urls": [
+        "https://pvp.qq.com/web201605/herodetail/daofengbaobei.shtml"
+      ],
+      "pending": false,
+      "flags": []
+    },
+    {
+      "id": "646>125",
+      "from": "646",
+      "to": "125",
+      "summaries": [
+        "元歌身板较脆，刀锋宝贝的爆发可在切入后形成击杀威胁。"
+      ],
+      "urls": [
+        "https://pvp.qq.com/web201605/herodetail/daofengbaobei.shtml"
+      ],
+      "pending": false,
+      "flags": []
+    },
+    {
+      "id": "156>646",
+      "from": "156",
+      "to": "646",
+      "summaries": [
+        "张良的大招能限制刀锋宝贝进场和收割。"
+      ],
+      "urls": [
+        "https://pvp.qq.com/web201605/herodetail/daofengbaobei.shtml"
+      ],
+      "pending": false,
+      "flags": []
+    },
+    {
+      "id": "150>646",
+      "from": "150",
+      "to": "646",
+      "summaries": [
+        "韩信能用大招减伤应对爆发，也能靠位移拉开距离。"
+      ],
+      "urls": [
+        "https://pvp.qq.com/web201605/herodetail/daofengbaobei.shtml"
       ],
       "pending": false,
       "flags": []
@@ -31323,6 +31389,142 @@ const DATA={
         ]
       },
       "review_note": "新分路映射与打法为项目初版，待实战校核；官网出装适用版本未确认。"
+    },
+    {
+      "hero_id": "646",
+      "hero_name": "刀锋宝贝",
+      "lane": "打野",
+      "official_build_options": [
+        {
+          "option": 1,
+          "item_ids": [
+            "1533",
+            "1422",
+            "1137",
+            "1134",
+            "1138",
+            "1127"
+          ],
+          "source_kind": "official",
+          "source_note": "官网英雄基础方案（未确认适用游戏版本）"
+        },
+        {
+          "option": 2,
+          "item_ids": [
+            "1533",
+            "1422",
+            "1137",
+            "11311",
+            "1138",
+            "1127"
+          ],
+          "source_kind": "official",
+          "source_note": "官网英雄基础方案（未确认适用游戏版本）"
+        }
+      ],
+      "adjustments": [],
+      "sources": [
+        {
+          "source_id": "hero_646",
+          "title": "刀锋宝贝官网英雄详情",
+          "url": "https://pvp.qq.com/web201605/herodetail/daofengbaobei.shtml",
+          "source_type": "official"
+        }
+      ],
+      "lane_variants": {
+        "打野": {
+          "positioning": "刺客 · 打野",
+          "build_options": [
+            {
+              "option": 1,
+              "item_ids": [
+                "1533",
+                "1422",
+                "1137",
+                "1134",
+                "1138",
+                "1127"
+              ],
+              "source_kind": "official",
+              "source_note": "官网英雄基础方案（未确认适用游戏版本）"
+            },
+            {
+              "option": 2,
+              "item_ids": [
+                "1533",
+                "1422",
+                "1137",
+                "11311",
+                "1138",
+                "1127"
+              ],
+              "source_kind": "official",
+              "source_note": "官网英雄基础方案（未确认适用游戏版本）"
+            }
+          ],
+          "tactics": {
+            "early_game": [
+              "利用清野积累被动印记，结合队友和兵线位置选择抓人机会。"
+            ],
+            "key_timings": [
+              "留意被动层数和目标血量，规划下一次技能施放。"
+            ],
+            "teamfight": [
+              "等敌方关键控制交出后再进场，优先寻找可安全收割的目标。"
+            ],
+            "risks": [
+              "突进后没有达成收割时，留意敌方反打和退场路线。"
+            ]
+          },
+          "review_note": "官网出装，打法为项目整理，待实战校核。",
+          "review_status": "project_draft"
+        }
+      },
+      "positioning": "刺客 · 打野",
+      "build_options": [
+        {
+          "option": 1,
+          "item_ids": [
+            "1533",
+            "1422",
+            "1137",
+            "1134",
+            "1138",
+            "1127"
+          ],
+          "source_kind": "official",
+          "source_note": "官网英雄基础方案（未确认适用游戏版本）"
+        },
+        {
+          "option": 2,
+          "item_ids": [
+            "1533",
+            "1422",
+            "1137",
+            "11311",
+            "1138",
+            "1127"
+          ],
+          "source_kind": "official",
+          "source_note": "官网英雄基础方案（未确认适用游戏版本）"
+        }
+      ],
+      "tactics": {
+        "early_game": [
+          "利用清野积累被动印记，结合队友和兵线位置选择抓人机会。"
+        ],
+        "key_timings": [
+          "留意被动层数和目标血量，规划下一次技能施放。"
+        ],
+        "teamfight": [
+          "等敌方关键控制交出后再进场，优先寻找可安全收割的目标。"
+        ],
+        "risks": [
+          "突进后没有达成收割时，留意敌方反打和退场路线。"
+        ]
+      },
+      "review_note": "官网出装，打法为项目整理，待实战校核。",
+      "review_status": "project_draft"
     }
   ],
   "items": [
@@ -44101,6 +44303,62 @@ const DATA={
         "tag_method": "keyword_index_v1",
         "review_status": "extracted_not_gameplay_reviewed"
       }
+    },
+    {
+      "hero_id": "646",
+      "name": "刀锋宝贝",
+      "skills": [
+        {
+          "name": "刺杀",
+          "description": "击杀英雄获得两层印记，助攻或击杀野怪、小兵获得一层，叠满三层后下次施放的技能不进入冷却。"
+        },
+        {
+          "name": "半月斩",
+          "description": "对周围敌人造成物理伤害，命中多个目标会增伤，同时获得短暂护盾和逐渐衰减的移速。"
+        },
+        {
+          "name": "掷刀术",
+          "description": "投刀造成物理伤害，对首个命中目标增伤并减速，命中后获得可以叠加的攻速和暴击率。"
+        },
+        {
+          "name": "暗杀术",
+          "description": "突进并标记敌人，重复命中已标记目标时附加已损生命值真实伤害。攻击标记目标可缩短其他技能冷却，目标死亡时可以刷新大招。"
+        }
+      ],
+      "tags": [
+        {
+          "key": "mobility",
+          "label": "位移技能",
+          "evidence": [
+            {
+              "skill_name": "暗杀术",
+              "evidence": "突进并标记敌人，重复命中已标记目标时附加已损生命值真实伤害。攻击标记目标可缩短其他技能冷却，目标死亡时可以刷新大招。"
+            }
+          ]
+        },
+        {
+          "key": "physical",
+          "label": "物理伤害",
+          "evidence": [
+            {
+              "skill_name": "半月斩",
+              "evidence": "对周围敌人造成物理伤害，命中多个目标会增伤，同时获得短暂护盾和逐渐衰减的移速。"
+            }
+          ]
+        }
+      ],
+      "source": {
+        "id": "skills_646",
+        "title": "刀锋宝贝·官网技能资料",
+        "url": "https://pvp.qq.com/web201605/herodetail/daofengbaobei.shtml",
+        "kind": "official_skills",
+        "snapshot_date": "2026-12-06"
+      },
+      "provenance": {
+        "review_status": "extracted_not_gameplay_reviewed",
+        "snapshot_file": "daofengbaobei.html",
+        "sha256": "7e1f4ea9c772f360dce7581b8f8c3dfec0e0059fec46e97d674562b8e22dbf7e"
+      }
     }
   ],
   "lanes": [
@@ -44195,7 +44453,8 @@ const DATA={
       "129",
       "128",
       "126",
-      "107"
+      "107",
+      "646"
     ],
     "中路": [
       "138",
@@ -44285,7 +44544,550 @@ const DATA={
   }
 }
 ;
-const ASSETS={"/index.html":{"body":"<!doctype html>\n<html lang=\"zh-CN\">\n<head>\n  <meta charset=\"utf-8\">\n  <meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">\n  <meta name=\"description\" content=\"多选你的分路，输入敌方阵容，比较英雄针对依据，查看出装、打法与AI问答。\">\n  <title>峡谷研选 · 英雄选择助手</title>\n  <link rel=\"stylesheet\" href=\"/styles.css\">\n  <script src=\"/app.js\" type=\"module\"></script>\n</head>\n<body>\n  <a class=\"skip-link\" href=\"#results\">跳到推荐结果</a>\n  <header class=\"site-header\"><div class=\"brand\"><span class=\"brand-mark\" aria-hidden=\"true\">◈</span><span>峡谷研选<small>DRAFT LAB</small></span></div><div class=\"header-meta\"><span class=\"live-dot\"></span><span id=\"roster-label\">五分路 · 133 位英雄</span></div><button id=\"reset\" class=\"text-button\">↻ 新的一局</button></header>\n  <main>\n    <section class=\"intro\"><div><div class=\"eyebrow\">阵容先行 · 选择有据</div><h1>为这局，找到合适的英雄。</h1><p>选择你愿意玩的分路，输入敌方阵容，再选你愿意上场的那一位。</p></div></section>\n    <section class=\"lane-panel\" aria-labelledby=\"lane-title\"><div><h2 id=\"lane-title\">你想玩哪些分路？</h2><p id=\"lane-summary\">可多选，合并推荐，同一英雄只出现一次。</p></div><div id=\"lane-buttons\" class=\"lane-buttons\" role=\"group\" aria-label=\"选择分路，可多选\"></div></section>\n    <div id=\"boot-error\" class=\"error-banner\" hidden></div>\n    <div class=\"workspace\">\n      <aside class=\"panel draft-panel\" aria-label=\"阵容输入\">\n        <div class=\"panel-heading\"><h2><span class=\"step\">01</span>敌方阵容</h2><span id=\"enemy-count\" class=\"small-label\">0 / 5</span></div>\n        <div id=\"enemy-slots\" class=\"enemy-slots\"></div>\n        <div class=\"picker-header\"><label class=\"search-box\"><span aria-hidden=\"true\">⌕</span><input id=\"enemy-search\" autocomplete=\"off\" placeholder=\"搜索英雄名字或拼音\" aria-label=\"搜索敌方英雄\"><kbd>/</kbd></label><div class=\"picker-caption\"><span>点击添加，已选头像可移除</span><span id=\"pool-count\">133</span></div></div>\n        <div id=\"hero-pool\" class=\"hero-pool\" aria-label=\"敌方英雄目录\"></div>\n        <button id=\"demo\" class=\"secondary-button demo-button\"><span aria-hidden=\"true\">✧</span> 试一组示例阵容 <span>→</span></button>\n        <details class=\"exclude-box\"><summary>禁用或暂不考虑的英雄 <span id=\"exclude-count\">0</span></summary><p>只影响本轮候选范围，不影响克制关系。</p><label class=\"search-box\"><input id=\"exclude-search\" placeholder=\"搜索要排除的英雄\" aria-label=\"搜索不可选英雄\"></label><div id=\"excluded-chips\" class=\"chips\"></div><div id=\"exclude-pool\" class=\"exclude-pool\"></div></details>\n        <div class=\"input-note\"><span aria-hidden=\"true\">ⓘ</span> 可随选人进度补齐敌方。只有已知阵容参与本轮分析。</div>\n      </aside>\n      <section class=\"results-column\" id=\"results\" aria-label=\"英雄推荐\">\n        <section id=\"analysis-card\" class=\"panel analysis-panel\" aria-label=\"本局阵容分析\" hidden><div class=\"panel-heading\"><h2><span aria-hidden=\"true\">✦</span> 本局分析</h2><span id=\"analysis-mode\" class=\"small-label\">整理中</span></div><div id=\"draft-change\" class=\"draft-change\" hidden></div><div id=\"analysis-content\" aria-live=\"polite\"></div></section>\n        <div class=\"panel result-panel\"><div class=\"panel-heading\"><h2><span class=\"step\">02</span>推荐与风险</h2><span id=\"result-count\" class=\"count-pill\">等待敌方选择</span></div><div class=\"result-toolbar\"><div id=\"rank-status\" role=\"status\" aria-live=\"polite\">等待敌方首个选择</div><label class=\"result-search\"><span aria-hidden=\"true\">⌕</span><input id=\"result-search\" placeholder=\"搜索结果中的英雄\" aria-label=\"搜索推荐英雄\"></label></div><p id=\"evidence-filter-note\" class=\"evidence-filter-note\">仅展示有明确推荐依据或风险的英雄。</p><div id=\"rank-error\" class=\"inline-error\" hidden></div><div id=\"rank-list\"></div></div>\n        <details class=\"method-note\"><summary>这份推荐如何产生？ <span>↗</span></summary><p>仅展示“有针对依据、优劣并存、有明确风险”的英雄。没有已确认关系的英雄不会进入结果列表，只有待核关系的也不展示；不代表这些英雄不能选。</p><p>排序先比较上述分组，再按优势 × 2 − 风险 × 3 排序。同档同分显示并列。分数不是胜率，也不包含熟练度。技能分析不改变官方关系排序。</p><p id=\"data-label\"></p></details>\n      </section>\n      <aside class=\"panel detail-panel\" id=\"detail-panel\" aria-label=\"英雄详情\"><div class=\"panel-heading\"><h2><span class=\"step\">03</span>我的选择</h2><span id=\"detail-state\" class=\"small-label\">尚未选定</span></div><details class=\"manual-picker\"><summary>查看所选分路的其他英雄</summary><p>这里是英雄目录，不是推荐结果。未上榜的英雄仍可查看、选择和追问。</p><label class=\"search-box\"><input id=\"manual-search\" placeholder=\"输入英雄名字\" aria-label=\"搜索己方英雄\"></label><div id=\"manual-pool\" class=\"exclude-pool\"></div></details><div id=\"detail-content\"></div></aside>\n    </div>\n    <footer><span>峡谷研选 · 测试版</span><span>官方关系 + 基础攻略参考 · 由你做最后选择</span><span id=\"qa-status\">资料问答</span></footer>\n  </main>\n  <div id=\"toast\" class=\"toast\" role=\"status\" aria-live=\"polite\" hidden></div>\n</body>\n</html>\n","type":"text/html; charset=utf-8"},"/styles.css":{"body":":root{--paper:#f5f6f2;--white:#fff;--ink:#20332e;--muted:#7c8780;--line:#e6eae4;--teal:#236850;--soft:#eef5ee;--lime:#d5e8a5;--amber:#a27431;--red:#a95d4b;--radius:17px;font-family:Inter,-apple-system,BlinkMacSystemFont,\"PingFang SC\",\"Microsoft YaHei\",sans-serif;color:var(--ink);background:var(--paper);font-synthesis:none}*{box-sizing:border-box}body{margin:0;font-size:14px}button,input{font:inherit}button{cursor:pointer}button:disabled{cursor:not-allowed}a{color:var(--teal)}button,a,input,summary{outline-offset:4px}button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid var(--teal)}button{color:inherit}button:disabled{opacity:.4}input{min-width:0;border:0;outline:none;background:transparent;color:var(--ink)}input::placeholder{color:#98a19a}.site-header{height:86px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 4.2%;background:#fafbf8}.brand{display:flex;gap:11px;align-items:center;font-size:19px;font-weight:760;letter-spacing:2px}.brand small{display:block;letter-spacing:2.1px;font-size:8px;margin-top:5px;color:var(--muted)}.brand-mark{width:36px;height:40px;display:grid;place-items:center;background:var(--teal);color:#d9eaa8;border-radius:11px;font-size:30px;letter-spacing:0}.header-meta{font-size:12px;color:var(--muted);display:flex;align-items:center;gap:10px}.live-dot{height:6px;width:6px;border-radius:50%;background:#7ea36d}.divider{margin:0 5px;color:#c7cec6}.text-button{border:0;background:none;font-size:12px;color:#64766c;padding:9px}.text-button:hover{color:var(--teal);background:var(--soft);border-radius:8px}main{max-width:1540px;margin:auto;padding:38px 4.2% 20px}.intro{display:flex;align-items:center;justify-content:space-between;margin-bottom:32px;gap:15px}.eyebrow{font-size:10px;letter-spacing:3px;color:var(--teal);margin-bottom:13px;font-weight:650}h1{font-size:31px;letter-spacing:-.8px;margin:0 0 13px;font-weight:680}p{line-height:1.8}.intro p{color:var(--muted);font-size:12px;margin:0}.intro-note{display:flex;gap:16px;align-items:center;padding:17px 22px;border:1px solid #dce5d6;border-radius:14px;background:#f0f4e9;color:var(--muted);font-size:11px;min-width:181px}.intro-note strong{display:block;color:var(--ink);font-size:16px;font-weight:600;margin-top:5px}.intro-note strong span{font-size:9px;font-weight:400;color:var(--teal);background:#e2ebd4;padding:3px 6px;margin-left:9px;border-radius:4px}.compass{font-size:35px;color:#6a8b5a}.workspace{display:grid;grid-template-columns:285px minmax(320px,1fr) 335px;gap:20px;align-items:start}.panel{background:var(--white);border:1px solid var(--line);border-radius:var(--radius);box-shadow:0 3px 6px #17352803;overflow:hidden}.panel-heading{display:flex;justify-content:space-between;align-items:center;padding:21px 19px 18px;gap:6px}h2{font-size:14px;font-weight:650;margin:0;display:flex;align-items:center;gap:10px}.step{font-family:ui-monospace,monospace;font-size:10px;font-weight:500;color:#9da99c}.small-label{font-size:10px;color:var(--muted)}.enemy-slots{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px;padding:0 18px 21px;border-bottom:1px solid var(--line)}.enemy-slot{min-width:0;border:1px dashed #dbe2d7;border-radius:9px;height:70px;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#b5bfb2;font-size:21px;position:relative;background:#f9faf7}.enemy-slot.filled{border:1px solid #e0e8d9;padding:5px 2px 4px;justify-content:space-between}.enemy-slot img{height:34px;width:34px;object-fit:cover;border-radius:6px}.enemy-slot .slot-name{font-size:9px;color:var(--ink);width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:14px}.enemy-slot .remove-icon{position:absolute;right:-4px;top:-5px;background:var(--white);border:1px solid var(--line);color:var(--muted);border-radius:50%;font-size:11px;width:15px;height:15px;line-height:12px}.enemy-slot:hover.filled{border-color:var(--teal)}.picker-header{padding:17px 16px 8px}.search-box{display:flex;align-items:center;gap:7px;border:1px solid var(--line);background:#f9faf7;border-radius:8px;height:37px;padding:0 11px}.search-box input{width:100%;font-size:11px}.search-box>span{font-size:20px;color:#889887}.search-box kbd{font-size:10px;color:#a5afa2;border:1px solid #e1e6dc;border-radius:3px;width:16px;text-align:center}.picker-caption{display:flex;justify-content:space-between;font-size:9px;color:#9ba496;margin:12px 1px 2px}.hero-pool{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px 4px;padding:10px 13px 16px;max-height:327px;overflow-y:auto;scrollbar-width:thin;scrollbar-color:#dae3d5 transparent}.pool-hero{border:0;background:none;padding:0;min-width:0;display:flex;align-items:center;flex-direction:column;gap:5px;font-size:10px;color:#67776a}.pool-hero .portrait{width:41px;height:41px;border-radius:10px;overflow:hidden;border:2px solid transparent;position:relative;background:#e9eee3;display:grid;place-items:center;color:#6a8165;font-size:12px}.pool-hero img{width:100%;height:100%;object-fit:cover;position:absolute}.pool-hero:hover .portrait{border-color:#80a36e}.pool-hero.is-added .portrait{border-color:var(--teal)}.pool-hero.is-added .portrait:after{content:'✓';position:absolute;background:#236850dc;inset:0;display:grid;place-items:center;color:white;font-size:18px}.pool-hero>span:last-child{max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.pool-empty{grid-column:1/-1;font-size:11px;color:var(--muted);padding:20px;text-align:center}.secondary-button{background:#f3f6ec;border:1px solid #e4ebd9;border-radius:8px;padding:10px;font-size:11px;color:#56724b}.secondary-button:hover{background:#e8efde}.demo-button{display:flex;gap:9px;margin:12px 16px 17px;width:calc(100% - 32px);align-items:center}.demo-button span:last-child{margin-left:auto}.exclude-box{border-top:1px solid var(--line);padding:15px 17px;font-size:11px}summary{cursor:pointer;list-style:none}summary::-webkit-details-marker{display:none}.exclude-box summary{display:flex;justify-content:space-between;color:#687d65}.exclude-box summary span{color:#96a48f}.exclude-box p{font-size:10px;color:var(--muted)}.exclude-pool{display:flex;flex-wrap:wrap;gap:5px;margin-top:9px;max-height:135px;overflow:auto}.exclude-pool button,.chips button{font-size:10px;border:1px solid var(--line);border-radius:5px;background:#fafbf8;padding:5px}.chips{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}.chips button{background:#f8eee8;color:var(--red)}.input-note{display:flex;gap:7px;color:#99a28f;font-size:10px;line-height:1.8;border-top:1px solid var(--line);padding:14px 17px;background:#fcfcfa}.input-note span{font-size:13px}.result-panel .panel-heading{padding-bottom:16px}.count-pill{background:#f0f4e9;border:1px solid #e6ecd9;border-radius:5px;padding:4px 7px;color:#70835a;font-size:9px;white-space:nowrap}.result-toolbar{border-top:1px solid #f2f4ef;border-bottom:1px solid var(--line);padding:11px 18px;display:flex;justify-content:space-between;gap:8px;align-items:center;color:var(--muted);font-size:10px}.result-search{display:flex;gap:4px;align-items:center;max-width:114px}.result-search span{font-size:18px}.result-search input{width:95px;font-size:10px}.empty-state{text-align:center;padding:65px 28px 68px;color:var(--muted)}.empty-state h3{color:#55694c;font-size:15px;font-weight:500;margin:24px 0 10px}.empty-state p{font-size:11px;line-height:1.9;margin-bottom:24px}.empty-symbol{font-size:35px;border:1px solid #e0e8d4;outline:8px solid #f6f8f0;width:76px;height:76px;margin:0 auto;border-radius:22px;display:grid;place-items:center;color:#8eaa74;transform:rotate(-8deg)}.empty-state button{font-size:11px;padding:10px 15px;background:var(--teal);color:#fff;border:0;border-radius:7px}.group-heading{font-size:10px;font-weight:500;color:#7c8d70;background:#f8faf5;padding:10px 18px;display:flex;justify-content:space-between;border-bottom:1px solid #eff3eb}.group-heading span{color:#a6b19b;font-weight:400;font-size:9px}.rank-row{display:flex;text-align:left;align-items:center;width:100%;padding:16px 16px 15px 13px;gap:11px;border:0;border-bottom:1px solid #edf1e8;background:white;position:relative;transition:background .15s}.rank-row:hover{background:#f7faf3}.rank-row.active{background:#f0f6eb;box-shadow:inset 3px 0 var(--teal)}.rank-number{color:#aab29f;font-family:ui-monospace,monospace;font-size:15px;min-width:20px;text-align:center}.rank-number small{font-size:8px;display:block;margin-top:4px;font-family:inherit;color:#9da893}.rank-row:nth-child(-n+4) .rank-number{color:#709553}.rank-avatar{height:43px;width:43px;border-radius:11px;background:#e9eee3;flex-shrink:0;display:grid;place-items:center;position:relative;overflow:hidden;font-size:12px;color:#7a8b70}.rank-avatar img{height:100%;width:100%;object-fit:cover;position:absolute}.rank-copy{min-width:0;flex:1}.rank-name-line{display:flex;align-items:center;gap:9px;margin-bottom:6px;flex-wrap:wrap}.rank-name{font-size:13px;font-weight:600}.rank-tag{font-size:8px;padding:3px 5px;border-radius:4px;background:#eaf3e2;color:#608545}.rank-tag.risk{background:#f6eee4;color:var(--amber)}.rank-tag.unknown{background:#f1f2ed;color:#99a18f}.rank-reason{font-size:10px;color:#8a9581;line-height:1.7;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.rank-arrow{font-size:18px;color:#bbc5b0;margin-left:1px}.rank-stat{font-size:9px;color:#8b9e7f;white-space:nowrap;margin-top:5px}.method-note{margin:16px 4px 0;color:#87977c;font-size:10px;line-height:1.8}.method-note summary{display:flex;justify-content:space-between}.method-note p{font-size:10px;margin:10px 0}.detail-panel{position:sticky;top:18px;min-height:380px}.detail-panel .panel-heading{border-bottom:1px solid var(--line)}.detail-placeholder{padding:58px 23px;text-align:center}.detail-placeholder .outline-icon{font-size:35px;color:#bbc9ad}.detail-placeholder h3{font-size:13px;color:#75886b;font-weight:500;margin:17px 0 10px}.detail-placeholder p{font-size:10px;color:#a0aa96}.detail-hero{padding:22px 20px 18px;display:flex;gap:13px;align-items:center}.detail-hero .rank-avatar{width:57px;height:57px;border-radius:14px;font-size:15px}.detail-hero h3{font-size:21px;margin:0 0 7px;font-weight:650}.detail-hero p{font-size:10px;margin:0;color:#8d9e80}.confirm-wrap{padding:0 20px 20px}.primary-button{border:0;background:var(--teal);color:white;border-radius:9px;padding:12px 15px;font-size:12px;width:100%;display:flex;align-items:center;justify-content:space-between}.primary-button:hover{background:#1a5741}.primary-button.selected{background:#eaf2e3;color:#668552}.selection-hint{font-size:9px;color:#9ba78f;text-align:center;margin:8px 0 0}.detail-tabs{display:flex;border-bottom:1px solid var(--line);padding:0 14px;gap:3px}.detail-tabs button{border:0;background:none;font-size:11px;color:#9aa58d;flex:1;padding:11px 3px;border-bottom:2px solid transparent}.detail-tabs button.active{border-bottom-color:var(--teal);color:var(--teal);font-weight:600}.tab-body{padding:18px 20px 21px;max-height:595px;overflow:auto;scrollbar-width:thin;scrollbar-color:#dce5d4 transparent}.evidence-section{margin:0 0 20px}.evidence-section h4,.tactic-block h4{margin:0 0 10px;font-weight:600;font-size:11px;display:flex;align-items:center;gap:7px}.evidence-section h4 span{height:6px;width:6px;background:#87ac68;border-radius:50%}.evidence-section.risks h4 span{background:#c39b62}.evidence-section.pending h4 span{background:#b6bdab}.evidence-entry{font-size:10px;color:#839477;line-height:1.85;padding:10px 12px;border-radius:8px;background:#f5f8f0;margin:7px 0}.evidence-entry strong{display:block;font-size:11px;color:#5f7d4c;font-weight:550;margin-bottom:3px}.evidence-section.risks .evidence-entry{background:#faf5ee}.evidence-section.risks strong{color:#a37f4d}.muted-note{font-size:10px;color:#9ca88f;line-height:1.8}.score-box{padding:12px;background:#f8f9f5;border:1px solid var(--line);border-radius:8px;font-size:10px;color:#89997c;line-height:1.9}.score-box strong{color:#63844b;font-size:13px}.source-list{border-top:1px solid var(--line);padding-top:12px;font-size:10px;color:#9ba68e}.source-list summary{margin-bottom:8px}.source-list a{display:block;margin:7px 0;color:#7d9770;text-decoration:none;font-size:10px}.source-list a:hover{text-decoration:underline}.build-switch{display:flex;background:#f0f4e9;padding:3px;border-radius:7px;gap:3px;margin-bottom:16px}.build-switch button{flex:1;border:0;background:none;border-radius:5px;color:#9aa88d;font-size:10px;padding:7px}.build-switch button.active{background:#fff;color:#63834d;box-shadow:0 1px 3px #334b2112}.build-items{list-style:none;padding:0;margin:0}.build-items li{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-bottom:1px solid #eef2e9}.item-number{height:24px;width:24px;background:#f0f4e8;color:#8ea279;border-radius:7px;display:grid;place-items:center;font-family:ui-monospace,monospace;font-size:10px;flex-shrink:0}.item-copy strong{font-size:11px;font-weight:550}.item-copy p{margin:4px 0 0;font-size:10px;color:#96a389}.build-note{font-size:9px;color:#9da98f;line-height:1.8;margin-top:12px}.tactic-block{margin-bottom:19px}.tactic-block p{font-size:11px;color:#829573;margin:0;line-height:1.95}.tactic-index{font-family:ui-monospace,monospace;font-size:9px;color:#a4b28d;margin-right:6px}.chat-intro{font-size:11px;color:#8c9d7d;line-height:1.8;margin:0 0 14px}.suggestions{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:17px}.suggestions button{border:1px solid #e2ead8;border-radius:6px;background:#f8faf4;font-size:10px;color:#81966d;padding:7px;text-align:left}.chat-message{font-size:11px;line-height:1.9;margin:11px 0;padding:11px;border-radius:9px;background:#f3f7ed;white-space:pre-wrap;overflow-wrap:anywhere}.chat-message.user{background:#e8f0df;margin-left:25px;color:#66854e}.chat-meta{font-size:9px;color:#9caa8b;margin-top:7px;white-space:normal}.old-context{color:#b19264;font-size:9px}.chat-input{display:flex;gap:6px;align-items:center;border:1px solid #dce7cf;background:#fafcf7;border-radius:8px;padding:7px 7px 7px 10px;margin-top:12px}.chat-input input{font-size:11px;flex:1;width:100%}.chat-input button{background:var(--teal);border:0;color:#fff;border-radius:6px;width:29px;height:29px;flex-shrink:0}.chat-wait{font-size:10px;color:#8ca275;line-height:1.8;margin:8px 0}.inline-error,.error-banner{background:#fcf0e9;color:#ae7656;padding:12px;font-size:11px;line-height:1.7}.error-banner{margin-bottom:15px;border-radius:8px}.inline-error button,.error-banner button{border:1px solid #d8b999;background:transparent;color:inherit;border-radius:4px;margin-left:8px;font-size:10px;padding:4px 7px}.loading{opacity:.5;pointer-events:none}.loading-line{padding:35px 20px;text-align:center;font-size:11px;color:#8da379}.toast{position:fixed;bottom:28px;left:50%;transform:translateX(-50%);background:#233d2e;color:#fff;padding:12px 21px;border-radius:10px;font-size:12px;box-shadow:0 7px 30px #162e2720;max-width:90vw;z-index:50}footer{display:flex;justify-content:space-between;gap:12px;font-size:9px;color:#a3ae97;margin:32px 3px 0;padding-top:18px;border-top:1px solid #e7ecdf}.skip-link{position:absolute;left:15px;top:-60px;z-index:100;background:white;padding:12px}.skip-link:focus{top:10px}[hidden]{display:none!important}@media(min-width:1500px){.workspace{grid-template-columns:300px minmax(420px,1fr) 355px}}@media(max-width:1230px){main{padding:30px 3%}.site-header{padding:0 3%}.workspace{grid-template-columns:260px minmax(300px,1fr)}.detail-panel{grid-column:1/-1;position:static;min-height:0}.tab-body{max-height:none}.detail-hero{padding-bottom:10px}.confirm-wrap{max-width:430px}.detail-tabs{max-width:600px}.detail-placeholder{padding:25px}.hero-pool{max-height:320px}.detail-panel:has(.detail-placeholder){display:none}}@media(max-width:700px){.site-header{height:70px;padding:0 20px}.header-meta{display:none}main{padding:27px 17px 20px}.brand{font-size:17px}.intro{margin-bottom:23px}.intro-note{display:none}h1{font-size:25px;line-height:1.4;letter-spacing:-.5px}.intro p{font-size:11px}.eyebrow{font-size:9px;margin-bottom:9px}.workspace{grid-template-columns:1fr;gap:17px}.draft-panel{width:100%}.hero-pool{grid-template-columns:repeat(6,minmax(0,1fr));max-height:177px;gap:11px 6px;padding:8px 16px 14px}.pool-hero .portrait{width:38px;height:38px}.enemy-slots{gap:11px}.enemy-slot{height:68px}.enemy-slot img{height:38px;width:38px}.enemy-slot .slot-name{font-size:10px}.demo-button{margin-top:6px}.detail-panel{grid-column:auto}.input-note{display:none}.exclude-box{padding:12px 17px}.panel-heading{padding:17px}.rank-row{padding:14px}.rank-avatar{width:44px;height:44px}.rank-name{font-size:14px}.rank-reason{font-size:11px}.rank-tag{font-size:9px}.tab-body{padding:20px}.evidence-entry,.muted-note,.source-list,.tactic-block p,.item-copy p,.chat-message{font-size:12px}.chat-input input{font-size:14px}.detail-tabs button{font-size:12px}.detail-hero h3{font-size:23px}.primary-button{font-size:13px}.build-switch button{font-size:12px}.item-copy strong{font-size:13px}.evidence-section h4,.tactic-block h4{font-size:12px}footer{flex-wrap:wrap;justify-content:center;line-height:1.8}.empty-state{padding:37px 25px}.search-box input{font-size:12px}.rank-stat{font-size:10px}.result-toolbar{font-size:10px}}\n/* Reading-size refinements for dense decision information. */\n.rank-reason,.evidence-entry,.tactic-block p,.item-copy p{font-size:12px;color:#6a795f}\n.rank-name{font-size:14px}.pool-hero{font-size:11px;color:#5f7055}\n.muted-note,.chat-intro,.build-note,.selection-hint{color:#748369}\n.rank-tag,.small-label,.picker-caption,.input-note,.method-note{color:#718367}\n.group-heading{color:#657d51}.evidence-entry strong{font-size:12px}\n.chat-message{font-size:12px}.intro p{font-size:13px;color:#73816a}\n#rank-list{max-height:785px;overflow-y:auto;scrollbar-width:thin;scrollbar-color:#dae3d5 transparent}\n.rank-row{min-height:90px}.result-toolbar{min-height:44px}\n@media(max-width:700px){#rank-list{max-height:660px}.intro p{font-size:12px}.rank-row{min-height:88px}}\n.analysis-panel{margin-bottom:16px;background:linear-gradient(145deg,#f4f8ee,#fff 70%)}\n.analysis-panel .panel-heading{padding-bottom:12px}.analysis-panel h2{color:var(--teal)}\n#analysis-content{padding:0 19px 17px;font-size:12px;line-height:1.85;color:#435a42}\n.answer-copy{white-space:pre-wrap;line-height:1.9;overflow-wrap:anywhere}\n.answer-details{margin-top:12px;padding-top:9px;border-top:1px solid #dfe7d7;color:#6b7e5f;white-space:normal;font-size:11px}\n.answer-details summary{color:var(--teal)}.answer-details p{white-space:pre-wrap;margin-bottom:0}\n.analysis-footnote{font-size:10px;color:#849276;margin:12px 0 10px}.analysis-wait{color:#8a987d}\n.draft-change{margin:0 18px 14px;padding:11px 13px;border-left:3px solid #93b579;background:#eaf2df;border-radius:0 8px 8px 0;font-size:11px;line-height:1.8;color:#5c744a}\n.draft-change strong{font-size:11px}.draft-change p{margin:3px 0}.draft-change summary{margin-top:7px;color:var(--teal)}\n.team-facts{border-top:1px solid var(--line);font-size:11px;padding:10px 0;color:#708361}\n.team-facts section{padding:9px 0;border-bottom:1px solid var(--line)}.team-facts section>strong{display:block;color:#465e3d}.team-facts section>span{display:block;font-size:10px;margin:3px 0 6px}\n.team-facts p{font-size:11px;margin:7px 0}.team-facts b{color:#566e49}\n.evidence-filter-note{font-size:10px;line-height:1.7;color:#829174;margin:0;padding:11px 18px;border-bottom:1px solid var(--line)}\n.manual-picker{padding:13px 19px;border-bottom:1px solid var(--line);font-size:11px;color:var(--teal)}\n.manual-picker p{font-size:10px;color:#85947a}.manual-picker .exclude-pool{max-height:160px}\n.score-box summary{margin-bottom:7px}.chat-message{white-space:normal}.chat-message .answer-copy{font-size:13px}\n@media(max-width:1230px){.detail-panel:has(.detail-placeholder){display:block}}\n@media(max-width:700px){.result-panel .panel-heading{align-items:flex-start;flex-wrap:wrap}.count-pill{font-size:10px}.analysis-panel .answer-copy{font-size:13px}.analysis-panel{margin-bottom:17px}}\n\n.answer-notice{font-size:11px;padding:7px 9px;background:#fff8e9;border-left:2px solid #c1a062;line-height:1.7;color:#86683d}.source-list small{display:block;color:#89937e;font-size:10px;margin:3px 0}.inline-citation{font-size:10px;margin:0 2px;color:#236850;text-decoration:underline}\n\n/* Multi-lane draft scope and actual hero position. */\n.lane-panel{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:22px 28px;margin:0 0 26px;border:1px solid var(--line,#dce3d1);border-radius:18px;background:#f5f8ee}\n.lane-panel h2{font-size:18px;margin:0 0 8px}.lane-panel p{margin:0;color:#6f7c66;font-size:13px;line-height:1.6}\n.lane-buttons{display:flex;gap:8px;flex-wrap:wrap}.lane-button{border:1px solid #d7dfcb;border-radius:12px;background:#fff;padding:12px 18px;color:#526245;font:inherit;cursor:pointer;min-width:83px}.lane-button small{display:block;font-size:11px;margin-top:5px;color:#7e8a73}.lane-button.active{background:#526c3f;color:#fff;border-color:#526c3f}.lane-button.active small{color:#e0eaca}.lane-button:focus-visible,.hero-lane-picker button:focus-visible{outline:3px solid #9db473;outline-offset:3px}\n.lane-tags{display:block;font-size:11px;color:#6c8057;margin:3px 0}.hero-lane-picker{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:12px 0}.hero-lane-picker span{font-size:12px;color:#768368;margin-right:5px}.hero-lane-picker button{font:inherit;font-size:12px;padding:7px 10px;border:1px solid #d7dfcb;border-radius:8px;background:#fff;color:#60754f;cursor:pointer}.hero-lane-picker button.active{background:#e4ecd9;border-color:#90a47b}.review-note{font-size:12px;color:#7c805f;line-height:1.7;padding:10px 12px;background:#f6f5e9;border-radius:8px}\n@media(max-width:850px){.lane-panel{align-items:flex-start;flex-direction:column;gap:14px;padding:18px}.lane-buttons{width:100%;gap:6px}.lane-button{flex:1;min-width:70px;padding:10px}.intro{padding-bottom:20px}}\n","type":"text/css; charset=utf-8"},"/app.js":{"body":"const $=id=>document.getElementById(id);\nconst esc=s=>String(s??'').replace(/[&<>\"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','\"':'&quot;',\"'\":'&#39;'}[c]));\nconst STORE='midlane-lab-session-v1';\nlet catalog, heroes=new Map(), candidateIds=[], ranking=null, detail=null, rankController, guideController, askController;\nlet rankToken=0,guideToken=0,askToken=0,detailTab='evidence',buildOption=null,asking=false,guideError='';\nlet analysisState=null,analysisError='',analysisController,analysisToken=0,analysisTimer,lastRankContext=null,analysisContext=null;\nlet state={lanes:['中路'],selected_lane:null,inspected_lane:null,enemy_ids:[],excluded_ids:[],selected_hero_id:null,inspected_hero_id:null,revision:0,chats:[]};\nconst context=()=>({lanes:[...state.lanes],enemy_ids:[...state.enemy_ids],excluded_ids:[...state.excluded_ids],revision:state.revision});\nconst hero=id=>heroes.get(id);\nconst shortName=h=>h?.name==='元流之子(法师)'?'元流法师':h?.name||'';\nfunction persist(){try{localStorage.setItem(STORE,JSON.stringify(state));}catch{/* Storage is optional. */}}\nfunction toast(message){$('toast').textContent=message;$('toast').hidden=false;clearTimeout(toast.timer);toast.timer=setTimeout(()=>$('toast').hidden=true,3200);}\nfunction portrait(h,cls='rank-avatar'){return `<span class=\"${cls}\"><span>${esc(shortName(h).slice(0,2))}</span>${h?.avatar?`<img src=\"${esc(h.avatar)}\" alt=\"\" loading=\"lazy\" referrerpolicy=\"no-referrer\">`:''}</span>`;}\ndocument.addEventListener('error',e=>{if(e.target instanceof HTMLImageElement)e.target.hidden=true;},true);\nfunction playerCopy(text){return String(text||'').replace(/证据包/g,'已收录资料').replace(/分档/g,'分组').replace(/可计分的/g,'已确认的').replace(/(?<![0-9])\\d{3}(?![0-9])/g,(id,offset,full)=>{const before=full[offset-1]||'',after=full[offset+id.length]||'';return heroes.has(id)&&/[（(、，, ]/.test(before)&&/[）)、，, ]/.test(after)?hero(id).name:id;});}\nfunction renderedAnswer(text,map={}){return esc(playerCopy(text)).replace(/\\[(S\\d+)\\]/g,(raw,id)=>{const s=map[id];return s&&/^https?:\\/\\//.test(s.url)?`<a class=\"inline-citation\" href=\"${esc(s.url)}\" target=\"_blank\" rel=\"noopener noreferrer\" title=\"${esc(s.title)}\">[${id.slice(1)}]</a>`:s?`<span class=\"inline-citation\" title=\"${esc(s.title)}\">[${id.slice(1)}]</span>`:raw;});}\nfunction answerContent(message){const notice=message.fallback_reason||message.research?.message;return `${notice?`<p class=\"answer-notice\">${esc(notice)}</p>`:''}<div class=\"answer-copy\">${renderedAnswer(message.content||message.answer||'',message.citation_map)}</div>${message.details?`<details class=\"answer-details\"><summary>展开补充说明</summary><p>${renderedAnswer(message.details,message.citation_map)}</p></details>`:''}`;}\nfunction sourceLinks(sources){return `<details class=\"source-list\"><summary>查看资料来源 ↗</summary>${sources.map(s=>{const kind=s.kind==='official_web'?'官方网页':s.kind==='community_web'?'社区 / 网络资料':s.kind?.startsWith('official')?'官方资料':'资料库';const date=s.published_at?s.published_at.slice(0,10):s.snapshot_date||'';return s.url&&/^https?:\\/\\//.test(s.url)?`<a href=\"${esc(s.url)}\" target=\"_blank\" rel=\"noopener noreferrer\">${esc(s.title)} ↗<small>${esc(kind)} · ${esc(date||'发布日期未提供')}</small></a>`:`<p>${esc(s.title)}</p>`;}).join('')}</details>`;}\n\nasync function api(path,body,signal){const response=await fetch('/api/v1/'+path,{method:body?'POST':'GET',headers:body?{'content-type':'application/json'}:{},body:body?JSON.stringify(body):undefined,signal});let payload;try{payload=await response.json();}catch{throw new Error('服务响应异常，请重试。');}if(!response.ok)throw new Error(payload.error?.message||'请求失败，请重试。');return payload;}\n\nfunction refreshPool(){candidateIds=catalog.heroes.filter(h=>h.lanes.some(l=>state.lanes.includes(l))).map(h=>h.hero_id);}\nfunction matchingLanes(id){return hero(id)?.lanes.filter(l=>state.lanes.includes(l))||[];}\nfunction renderLanes(){\n  $('lane-buttons').innerHTML=catalog.lanes.map(l=>`<button type=\"button\" data-lane=\"${esc(l)}\" class=\"lane-button ${state.lanes.includes(l)?'active':''}\" aria-pressed=\"${state.lanes.includes(l)}\">${esc(l)}<small>${catalog.lane_hero_ids[l].length} 位</small></button>`).join('');\n  $('lane-summary').textContent=`已选 ${state.lanes.join('、')} · 合并 ${candidateIds.length} 位英雄；多分路英雄只展示一次。`;\n}\nfunction toggleLane(lane){\n  if(!catalog.lanes.includes(lane))return;\n  if(state.lanes.includes(lane)&&state.lanes.length===1){toast('请至少保留一个分路。');return;}\n  state.lanes=catalog.lanes.filter(l=>l===lane?!state.lanes.includes(l):state.lanes.includes(l));refreshPool();\n  if(state.selected_hero_id&&!candidateIds.includes(state.selected_hero_id)){state.selected_hero_id=null;state.selected_lane=null;toast('已选英雄不在新的分路范围内，请重新选择。');}\n  else if(state.selected_hero_id&&!matchingLanes(state.selected_hero_id).includes(state.selected_lane))state.selected_lane=matchingLanes(state.selected_hero_id)[0];\n  if(state.inspected_hero_id&&!candidateIds.includes(state.inspected_hero_id)){state.inspected_hero_id=null;state.inspected_lane=null;detail=null;}\n  else if(state.inspected_hero_id&&!matchingLanes(state.inspected_hero_id).includes(state.inspected_lane))state.inspected_lane=matchingLanes(state.inspected_hero_id)[0];\n  ranking=null;buildOption=null;changeContext();\n}\nfunction chooseHeroLane(lane){\n  if(!matchingLanes(state.inspected_hero_id).includes(lane)||lane===state.inspected_lane)return;\n  state.inspected_lane=lane;if(state.selected_hero_id===state.inspected_hero_id)state.selected_lane=lane;\n  buildOption=null;changeContext();\n}\n\nfunction renderInput(){\n  if(!catalog)return;\n  renderLanes();\n  $('enemy-count').textContent=state.enemy_ids.length+' / 5';\n  $('enemy-slots').innerHTML=Array.from({length:5},(_,i)=>{const id=state.enemy_ids[i],h=hero(id);return id?`<button class=\"enemy-slot filled\" data-remove-enemy=\"${id}\" aria-label=\"移除敌方${esc(h.name)}\">${h.avatar?`<img src=\"${esc(h.avatar)}\" alt=\"\" referrerpolicy=\"no-referrer\">`:''}<span class=\"slot-name\">${esc(shortName(h))}</span><span class=\"remove-icon\" aria-hidden=\"true\">×</span></button>`:`<div class=\"enemy-slot\" aria-label=\"敌方空位${i+1}\"><span>+</span></div>`;}).join('');\n  const search=$('enemy-search').value.trim().toLowerCase();\n  let pool=catalog.heroes.filter(h=>[h.name,h.slug,...h.aliases].some(n=>n.toLowerCase().includes(search)));\n  const priority=['112','169','153','141','142','152','190','109','106','182','110','173'];\n  if(!search)pool.sort((a,b)=>(priority.includes(a.hero_id)?priority.indexOf(a.hero_id):-1)-(priority.includes(b.hero_id)?priority.indexOf(b.hero_id):-1));\n  // Put frequently useful trial opponents first, then the complete official roster.\n  if(!search)pool=[...priority.map(id=>hero(id)).filter(Boolean),...pool.filter(h=>!priority.includes(h.hero_id))];\n  $('pool-count').textContent=pool.length;\n  $('hero-pool').innerHTML=pool.length?pool.map(h=>{const added=state.enemy_ids.includes(h.hero_id);const unavailable=h.hero_id===state.selected_hero_id||state.excluded_ids.includes(h.hero_id);return `<button class=\"pool-hero ${added?'is-added':''}\" data-add-enemy=\"${h.hero_id}\" ${unavailable?'disabled':''} aria-label=\"${added?'移除':'添加'}敌方${esc(h.name)}\" aria-pressed=\"${added}\">${portrait(h,'portrait')}<span>${esc(shortName(h))}</span></button>`;}).join(''):'<div class=\"pool-empty\">没有找到这个英雄，试试名字或拼音。</div>';\n  $('exclude-count').textContent=state.excluded_ids.length;\n  $('excluded-chips').innerHTML=state.excluded_ids.map(id=>`<button data-remove-excluded=\"${id}\" aria-label=\"恢复${esc(hero(id).name)}\">${esc(shortName(hero(id)))} ×</button>`).join('');\n  const manualQuery=$('manual-search').value.trim().toLowerCase();\n  $('manual-pool').innerHTML=candidateIds.filter(id=>!state.enemy_ids.includes(id)&&!state.excluded_ids.includes(id)).filter(id=>[hero(id).name,hero(id).slug,...hero(id).aliases].some(n=>n.toLowerCase().includes(manualQuery))).map(id=>`<button data-inspect=\"${id}\">${esc(shortName(hero(id)))}</button>`).join('')||'<p>没有找到可选的英雄。</p>';\n  const exQuery=$('exclude-search').value.trim().toLowerCase();\n  $('exclude-pool').innerHTML=candidateIds.filter(id=>!state.enemy_ids.includes(id)&&!state.excluded_ids.includes(id)&&id!==state.selected_hero_id).filter(id=>[hero(id).name,hero(id).slug].some(s=>s.toLowerCase().includes(exQuery))).map(id=>`<button data-exclude=\"${id}\">+ ${esc(shortName(hero(id)))}</button>`).join('');\n}\n\nfunction renderRanking(){\n  if(!catalog)return;\n  const list=$('rank-list');\n  if(!state.enemy_ids.length){$('evidence-filter-note').textContent='仅展示有明确推荐依据或风险的英雄。';$('rank-status').textContent='等待敌方首个选择';$('result-count').textContent='等待敌方选择';list.innerHTML='<div class=\"empty-state\"><div class=\"empty-symbol\" aria-hidden=\"true\">⌖</div><h3>先看看，对面选了谁</h3><p>添加至少一名敌方英雄，<br>我们会为所选分路整理针对依据与风险。</p><button data-demo>试一组阵容，看看推荐 →</button></div>';return;}\n  if(!ranking){list.innerHTML='<div class=\"loading-line\">正在整理这轮阵容的推荐…</div>';return;}\n  const query=$('result-search').value.trim().toLowerCase();\n  const candidates=ranking.candidates.filter(c=>[c.name,hero(c.hero_id).slug].some(s=>s.toLowerCase().includes(query)));\n  const positive=ranking.candidates.filter(c=>c.positive_count>0).length;\n  $('result-count').textContent=`${positive} 位有针对依据 · ${ranking.candidates.length-positive} 位风险提示`;\n  $('evidence-filter-note').textContent=`仅展示有明确关系的英雄；${ranking.hidden_count||0} 位暂未命中关系，已隐藏。未上榜不代表不能选。`;\n  $('rank-status').textContent=`已根据 ${ranking.enemy_count} 名敌方更新`;\n  let group=-1;list.innerHTML=candidates.map(c=>{let heading='';if(c.group!==group){group=c.group;heading=`<div class=\"group-heading\">${esc(c.group_label)}<span>${['有直接针对记录','结合收益与风险选择','未列举不等于没有优势','风险提示，不作为优先推荐'][c.group]}</span></div>`;}return heading+`<button class=\"rank-row ${state.inspected_hero_id===c.hero_id?'active':''}\" data-inspect=\"${c.hero_id}\" aria-label=\"查看${esc(c.name)}，${esc(c.group_label)}\" aria-pressed=\"${state.inspected_hero_id===c.hero_id}\"><span class=\"rank-number\">${String(c.rank).padStart(2,'0')}${c.tied?'<small>并列</small>':''}</span>${portrait(hero(c.hero_id))}<span class=\"rank-copy\"><span class=\"rank-name-line\"><span class=\"rank-name\">${esc(c.name)}</span>${state.selected_hero_id===c.hero_id?'<span class=\"rank-tag\">已选定</span>':`<span class=\"rank-tag ${c.group===2?'unknown':c.group===3||c.group===1?'risk':''}\">${c.positive_count?c.positive_count+' 项针对':c.risk_count?c.risk_count+' 项风险':'待更多依据'}</span>`}</span><span class=\"lane-tags\">${c.lanes.map(esc).join(\" · \")}</span><span class=\"rank-reason\">${esc(c.reason)}</span></span><span class=\"rank-arrow\" aria-hidden=\"true\">›</span></button>`;}).join('')||(query?'<div class=\"empty-state\"><h3>结果中没有这位英雄</h3><p>可以清除搜索，或在「我的选择」中查看其他英雄。</p></div>':'<div class=\"empty-state\"><h3>暂未命中明确的推荐或风险关系</h3><p>继续补充敌方阵容，或在「我的选择」中手动查看英雄。我们不会用缺少依据的结果填满列表。</p></div>');\n}\n\nfunction evidenceContent(){\n  const a=detail.assessment;\n  const block=(key,title,empty)=>`<section class=\"evidence-section ${key}\"><h4><span></span>${title} <span class=\"small-label\">${a[key].length}</span></h4>${a[key].length?a[key].map(r=>`<div class=\"evidence-entry\"><strong>${esc(r.enemy_name)}</strong>${esc(r.summary)}</div>`).join(''):`<p class=\"muted-note\">${empty}</p>`}</section>`;\n  const refs=[...detail.sources];for(const r of [...a.advantages,...a.risks,...a.pending])for(const url of r.urls||[])if(!refs.some(s=>s.url===url))refs.push({title:'官方英雄关系',url});\n  return block('advantages','可以针对','当前阵容没有已收录的直接针对关系。')+block('risks','留意风险','没有已收录的直接被克制关系；仍需留意技能威胁。')+(a.pending.length?block('pending','尚未确认的信息',''):'')+`<details class=\"score-box\"><summary>查看排序计算方式</summary>本轮规则得分 <strong>${a.score}</strong><br>优势 ${a.positive_count} × 2 − 风险 ${a.risk_count} × 3<br>先分档，再比较得分。分数不代表胜率。</details>`+sourceLinks(refs);\n}\nfunction buildsContent(){if(!detail.builds.length)return '<p>当前分路暂无可用的完整出装资料。</p>'+sourceLinks(detail.sources);const b=detail.builds.find(b=>b.option===buildOption)||detail.builds[0];return `<div class=\"build-switch\" role=\"group\" aria-label=\"出装方案\">${detail.builds.map(x=>`<button data-build=\"${x.option}\" class=\"${x.option===b.option?'active':''}\" aria-pressed=\"${x.option===b.option}\">${esc(x.label)}</button>`).join('')}</div><ol class=\"build-items\">${b.items.map((i,j)=>`<li><span class=\"item-number\">${String(j+1).padStart(2,'0')}</span><div class=\"item-copy\"><strong>${esc(i.name)}</strong><p>${esc(i.summary)}</p></div></li>`).join('')}</ol><p class=\"build-note\">${esc(b.source_note)}。${esc(detail.build_selection_note)} ${detail.notes.map(esc).join(' ')}</p>${detail.conditional_advice.length?`<details class=\"source-list\"><summary>按条件考虑调整</summary>${detail.conditional_advice.map(a=>`<p>${esc(a.condition)}时可考虑${esc(a.item_name)}。${esc(a.tradeoff)}</p>`).join('')}<p>需结合实际局势；当前不会自动替换装备。</p></details>`:''}${sourceLinks(detail.sources)}`;}\nfunction tacticsContent(){return [['early_game','对线与发育'],['key_timings','抓住关键时机'],['teamfight','团战怎么打'],['risks','需要注意']].map(([key,label],i)=>`<section class=\"tactic-block\"><h4><span class=\"tactic-index\">0${i+1}</span>${label}</h4>${detail.tactics[key].map(t=>`<p>${esc(t)}</p>`).join('')}</section>`).join('')+`<details class=\"source-list\"><summary>查看英雄技能依据</summary>${(detail.skills||[]).map(s=>`<p><strong>${esc(s.name)}</strong> ${esc(s.description)}</p>`).join('')}</details>`+sourceLinks(detail.sources);}\nfunction chatContent(){\n  if(state.selected_hero_id!==detail.hero.hero_id)return '<div class=\"chat-intro\">先选定这位英雄，再围绕本局阵容追问。</div><button class=\"secondary-button\" data-confirm=\"'+detail.hero.hero_id+'\">选定'+esc(detail.hero.name)+'</button>';\n  const history=state.chats.filter(m=>m.hero_id===state.selected_hero_id);\n  return `<p class=\"chat-intro\">围绕 ${esc(detail.hero.name)}（${esc(state.selected_lane)}）和当前敌方阵容回答。<br>当前使用${$('qa-status').textContent.includes('AI')?'AI 问答，结合本局资料分析':'资料问答'}。</p><div class=\"suggestions\">${['为什么推荐这个英雄？','针对敌方阵容，我该怎么走位？','面对本局阵容，应该选哪套出装？'].map(q=>`<button data-question=\"${esc(q)}\" ${asking?'disabled':''}>${esc(q)}</button>`).join('')}</div><div id=\"chat-history\">${history.map(m=>`<div class=\"chat-message ${m.role}\">${answerContent(m)}${m.role==='assistant'?`<div class=\"chat-meta\">${m.mode==='model'?'AI 综合分析':m.mode==='out_of_scope'?'问题范围提示':'资料参考'} · ${esc(m.enemy_names.join('、')||'敌方未选')}${m.hero_lane?' · '+esc(m.hero_lane):''}${m.revision!==state.revision?'<br><span class=\"old-context\">旧阵容回答（或分路已变），仅供历史参考</span>':''}</div>${m.sources?.length?sourceLinks(m.sources):''}`:''}</div>`).join('')}</div>${asking?'<p class=\"chat-wait\" role=\"status\">正在查询相关资料；需要时会联网补充…</p>':''}<form id=\"ask-form\" class=\"chat-input\"><input id=\"question\" placeholder=\"问问选人依据、出装或打法…\" maxlength=\"800\" aria-label=\"输入追问\" ${asking?'disabled':''}><button type=\"submit\" aria-label=\"发送追问\" ${asking?'disabled':''}>↑</button></form>`;\n}\nfunction renderDetail(){\n  const area=$('detail-content');$('detail-state').textContent=state.selected_hero_id?'已选 '+shortName(hero(state.selected_hero_id)):'尚未选定';\n  if(!state.inspected_hero_id){area.innerHTML='<div class=\"detail-placeholder\"><span class=\"outline-icon\" aria-hidden=\"true\">◇</span><h3>每个选择，都有自己的打法</h3><p>点击推荐列表中的英雄，<br>看看依据、出装和上场思路。</p></div>';return;}\n  if(!detail||detail.hero.hero_id!==state.inspected_hero_id){area.innerHTML=guideError?`<div class=\"inline-error\">${esc(guideError)}<button data-retry-guide>重试</button></div>`:'<div class=\"loading-line\">正在读取英雄资料…</div>';return;}\n  const selected=state.selected_hero_id===detail.hero.hero_id;\n  area.innerHTML=`<div class=\"detail-hero\">${portrait(detail.hero)}<div><h3>${esc(detail.hero.name)}</h3><p>${esc(detail.positioning)}</p></div></div><div class=\"hero-lane-picker\"><span>本局使用分路</span>${detail.available_lanes.map(l=>`<button data-hero-lane=\"${esc(l)}\" aria-pressed=\"${l===detail.active_lane}\" class=\"${l===detail.active_lane?'active':''}\">${esc(l)}</button>`).join('')}</div>${detail.review_note?`<p class=\"review-note\">${esc(detail.review_note)}</p>`:''}<div class=\"confirm-wrap\"><button class=\"primary-button ${selected?'selected':''}\" data-${selected?'unselect':'confirm'}=\"${detail.hero.hero_id}\"><span>${selected?'✓ 已选定 · 撤销选择':'选定 '+esc(detail.hero.name)}</span><span>${selected?'↶':'→'}</span></button><p class=\"selection-hint\">${selected?'继续补齐敌方，已选英雄保持不变':'选择由你决定，排名仅供参考'}</p></div><div class=\"detail-tabs\" role=\"tablist\" aria-label=\"英雄资料栏目\">${[['evidence','选择依据'],['builds','出装'],['tactics','打法'],['chat','追问']].map(([id,label])=>`<button role=\"tab\" aria-selected=\"${detailTab===id}\" class=\"${detailTab===id?'active':''}\" data-tab=\"${id}\">${label}</button>`).join('')}</div><div class=\"tab-body\" role=\"tabpanel\">${detailTab==='evidence'?evidenceContent():detailTab==='builds'?buildsContent():detailTab==='tactics'?tacticsContent():chatContent()}</div>`;\n}\n\nasync function updateRanking(){\n  const token=++rankToken;rankController?.abort();rankController=new AbortController();\n  $('rank-error').hidden=true;\n  if(!state.enemy_ids.length){ranking=null;lastRankContext=context();analysisContext=null;$('rank-list').classList.remove('loading');renderRanking();renderAnalysis();return;}\n  const ctx={...context(),...(lastRankContext?{previous_lanes:[...lastRankContext.lanes],previous_enemy_ids:[...lastRankContext.enemy_ids],previous_excluded_ids:[...lastRankContext.excluded_ids]}:{})};$('rank-status').textContent='阵容已变化 · 正在更新';$('rank-list').classList.add('loading');\n  if(!ranking)renderRanking();\n  try {const r=await api('recommend',ctx,rankController.signal);if(token!==rankToken||r.revision!==state.revision)return;ranking=r;lastRankContext=context();analysisContext=ctx;renderRanking();scheduleAnalysis(ctx);}\n  catch(e){if(e.name!=='AbortError'&&token===rankToken){ranking=null;$('rank-list').innerHTML='';$('rank-status').textContent='本轮推荐暂未获取';$('rank-error').hidden=false;$('rank-error').innerHTML=esc(e.message)+'<button data-retry-rank>重试</button>';}}\n  finally{if(token===rankToken)$('rank-list').classList.remove('loading');}\n}\nasync function loadDetail(id){\n  const token=++guideToken;guideController?.abort();guideController=new AbortController();detail=null;guideError='';renderDetail();\n  try{const r=await api('guide',{...context(),hero_id:id,hero_lane:state.inspected_lane||matchingLanes(id)[0]},guideController.signal);if(token!==guideToken||r.revision!==state.revision||id!==state.inspected_hero_id)return;detail=r;if(buildOption===null)buildOption=r.recommended_option;renderDetail();}\n  catch(e){if(e.name!=='AbortError'&&token===guideToken){guideError=e.message;renderDetail();}}\n}\nfunction invalidateAnalysis(){analysisToken++;analysisController?.abort();clearTimeout(analysisTimer);analysisState=null;analysisError='';}\nfunction renderAnalysis(){\n  $('analysis-card').hidden=!state.enemy_ids.length;\n  if(!state.enemy_ids.length)return;\n  const delta=ranking?.revision===state.revision?ranking.changes:null;\n  $('draft-change').hidden=!delta;\n  if(delta)$('draft-change').innerHTML=`<strong>这轮变化</strong><p>${esc(delta.summary)}</p>${delta.movements?.length?`<details><summary>查看具体变化</summary>${delta.movements.slice(0,8).map(m=>`<p>${esc(m.name)}：第 ${m.before_rank} 位 → 第 ${m.after_rank} 位。${esc(m.reason)}</p>`).join('')}</details>`:''}`;\n  $('analysis-mode').textContent=analysisState?(analysisState.mode==='model'?'AI 分析':'资料参考'):analysisError?'暂未完成':'整理中';\n  if(analysisError){$('analysis-content').innerHTML=`<p>${esc(analysisError)}</p><button class=\"secondary-button\" data-retry-analysis>重试分析</button>`;return;}\n  if(!analysisState){$('analysis-content').innerHTML='<p class=\"analysis-wait\">正在结合敌方技能整理建议…排序已可使用。</p>';return;}\n  const t=analysisState.team;\n  $('analysis-content').innerHTML=answerContent(analysisState)+`<p class=\"analysis-footnote\">打法建议基于技能资料，不改变下方官方关系排序。</p><details class=\"team-facts\"><summary>查看 ${t.coverage} / ${t.total} 名敌方的技能依据</summary>${t.enemies.map(e=>`<section><strong>${esc(e.name)}</strong><span>${esc(e.tags.filter(t=>!['magic','physical','true_damage'].includes(t.key)).map(t=>t.label).join(' · ')||'查看技能细节')}</span><details><summary>技能说明</summary>${e.skills.map(s=>`<p><b>${esc(s.name)}</b> ${esc(s.description)}</p>`).join('')}</details></section>`).join('')}</details>`+sourceLinks(analysisState.sources);\n}\nfunction scheduleAnalysis(ctx=analysisContext?.revision===state.revision?analysisContext:context()){\n  invalidateAnalysis();const token=analysisToken;renderAnalysis();\n  if(state.enemy_ids.length)analysisTimer=setTimeout(()=>loadAnalysis(ctx,token),350);\n}\nasync function loadAnalysis(ctx,token=analysisToken){\n  const selected=state.selected_hero_id;analysisController=new AbortController();\n  try{const r=await api('analysis',{...ctx,...(selected?{hero_id:selected,hero_lane:state.selected_lane}:{})},analysisController.signal);if(token!==analysisToken||r.revision!==state.revision||selected!==state.selected_hero_id)return;analysisState=r;renderAnalysis();}\n  catch(e){if(e.name!=='AbortError'&&token===analysisToken){analysisError='本局分析暂未完成，推荐排序仍可使用。';renderAnalysis();}}\n}\nfunction changeContext(){\n  state.revision++;invalidateAnalysis();askToken++;askController?.abort();asking=false;persist();renderInput();renderAnalysis();updateRanking();\n  if(state.inspected_hero_id){if(state.enemy_ids.includes(state.inspected_hero_id)||state.excluded_ids.includes(state.inspected_hero_id)){state.inspected_hero_id=state.selected_hero_id;state.inspected_lane=state.selected_lane;detail=null;persist();}\n    if(state.inspected_hero_id)loadDetail(state.inspected_hero_id);else renderDetail();\n  }else renderDetail();\n}\nfunction addEnemy(id){\n  if(state.enemy_ids.includes(id)){state.enemy_ids=state.enemy_ids.filter(x=>x!==id);changeContext();return;}\n  if(state.enemy_ids.length>=5){toast('敌方已满5名，先移除一名再添加。');return;}\n  if(id===state.selected_hero_id){toast('这是你已选定的英雄，请先撤销己方选择。');return;}\n  if(state.excluded_ids.includes(id)){toast('请先从不可选列表恢复该英雄。');return;}\n  state.enemy_ids.push(id);changeContext();\n}\nfunction demo(){\n  if(!catalog)return;\n  const list=['112','169','153'].filter(id=>id!==state.selected_hero_id&&!state.excluded_ids.includes(id));\n  state.enemy_ids=list;changeContext();toast('已载入示例：'+list.map(id=>hero(id).name).join('、'));\n}\nfunction inspect(id){if(!candidateIds.includes(id))return;state.inspected_hero_id=id;state.inspected_lane=id===state.selected_hero_id?state.selected_lane:matchingLanes(id)[0];buildOption=null;detailTab='evidence';persist();renderRanking();loadDetail(id);if(innerWidth<1230)$('detail-panel').scrollIntoView({behavior:'smooth',block:'start'});}\nfunction confirm(id){if(!candidateIds.includes(id)||state.enemy_ids.includes(id)||state.excluded_ids.includes(id)){toast('该英雄当前不可选。');return;}if(state.selected_hero_id!==id){askToken++;askController?.abort();asking=false;}state.selected_hero_id=id;state.selected_lane=state.inspected_lane||matchingLanes(id)[0];state.inspected_hero_id=id;detailTab='builds';persist();renderInput();renderRanking();renderDetail();scheduleAnalysis();toast('已选定'+hero(id).name+'，可继续补齐敌方阵容。');}\nasync function ask(question){\n  const q=question.trim();if(!q||asking)return;\n  const id=state.selected_hero_id;if(!id){toast('请先选定你的英雄。');return;}\n  const ctx=context(),token=++askToken;askController?.abort();askController=new AbortController();\n  const enemy_names=ctx.enemy_ids.map(id=>hero(id).name);\n  const history=state.chats.filter(m=>m.hero_id===id&&m.revision===ctx.revision).slice(-6).map(m=>({role:m.role,content:m.content.slice(0,1500)}));\n  state.chats.push({role:'user',answer_version:2,content:q,hero_id:id,hero_lane:state.selected_lane,revision:ctx.revision,enemy_names});state.chats=state.chats.slice(-30);asking=true;renderDetail();persist();\n  try{const result=await api('ask',{...ctx,hero_id:id,hero_lane:state.selected_lane,question:q,history},askController.signal);if(token!==askToken||result.revision!==state.revision||id!==state.selected_hero_id)return;\n    state.chats.push({role:'assistant',content:result.answer,mode:result.mode,details:result.details,citation_map:result.citation_map,research:result.research,fallback_reason:result.fallback_reason,answer_version:3,sources:result.sources,hero_id:id,hero_lane:state.selected_lane,revision:ctx.revision,enemy_names});if(result.fallback_reason)toast(result.fallback_reason);\n  }catch(e){if(e.name!=='AbortError'&&token===askToken)toast(e.message);}\n  finally{if(token===askToken){asking=false;persist();renderDetail();const box=document.querySelector('.tab-body');if(box&&detailTab==='chat')box.scrollTop=box.scrollHeight;}}\n}\nfunction reset(){if(!catalog)return;invalidateAnalysis();lastRankContext=null;analysisContext=null;rankToken++;guideToken++;askToken++;rankController?.abort();guideController?.abort();askController?.abort();asking=false;state={lanes:[...state.lanes],selected_lane:null,inspected_lane:null,enemy_ids:[],excluded_ids:[],selected_hero_id:null,inspected_hero_id:null,revision:state.revision+1,chats:[]};ranking=null;detail=null;detailTab='evidence';['enemy-search','exclude-search','result-search','manual-search'].forEach(id=>$(id).value='');$('rank-error').hidden=true;$('rank-list').classList.remove('loading');persist();renderInput();renderRanking();renderDetail();renderAnalysis();toast('已开始新的一局。');}\n\ndocument.addEventListener('click',e=>{\n  const b=e.target.closest('button');if(!b||b.disabled||!catalog)return;\n  const d=b.dataset;\n  if(d.lane)toggleLane(d.lane);\n  else if(d.heroLane)chooseHeroLane(d.heroLane);\n  else if(d.addEnemy)addEnemy(d.addEnemy);\n  else if(d.removeEnemy){state.enemy_ids=state.enemy_ids.filter(x=>x!==d.removeEnemy);changeContext();}\n  else if(d.exclude){if(d.exclude===state.selected_hero_id)return;state.excluded_ids.push(d.exclude);changeContext();}\n  else if(d.removeExcluded){state.excluded_ids=state.excluded_ids.filter(x=>x!==d.removeExcluded);changeContext();}\n  else if(d.inspect)inspect(d.inspect);\n  else if(d.confirm)confirm(d.confirm);\n  else if(d.unselect){state.selected_hero_id=null;state.selected_lane=null;askToken++;askController?.abort();asking=false;persist();renderInput();renderRanking();renderDetail();scheduleAnalysis();}\n  else if(d.tab){detailTab=d.tab;renderDetail();}\n  else if(d.build){buildOption=Number(d.build);renderDetail();}\n  else if(d.question)ask(d.question);\n  else if('demo' in d)demo();\n  else if('retryAnalysis' in d)scheduleAnalysis();\n  else if('retryRank' in d)updateRanking();\n  else if('retryGuide' in d)loadDetail(state.inspected_hero_id);\n});\ndocument.addEventListener('submit',e=>{if(e.target.id==='ask-form'){e.preventDefault();ask($('question').value);}});\n$('manual-search').addEventListener('input',renderInput);\n$('enemy-search').addEventListener('input',renderInput);$('exclude-search').addEventListener('input',renderInput);$('result-search').addEventListener('input',renderRanking);\n$('demo').addEventListener('click',demo);$('reset').addEventListener('click',reset);\ndocument.addEventListener('keydown',e=>{if(e.key==='/'&&!['INPUT','TEXTAREA'].includes(document.activeElement.tagName)){e.preventDefault();$('enemy-search').focus();}});\n\nasync function boot(){\n  try{const [c,h]=await Promise.all([api('catalog'),api('health')]);catalog=c;heroes=new Map(c.heroes.map(h=>[h.hero_id,h]));refreshPool();\n    try{const old=JSON.parse(localStorage.getItem(STORE));if(old&&Array.isArray(old.enemy_ids)&&Array.isArray(old.excluded_ids)){\n      state.lanes=Array.isArray(old.lanes)?c.lanes.filter(l=>old.lanes.includes(l)):['中路'];if(!state.lanes.length)state.lanes=['中路'];refreshPool();\n      state.enemy_ids=[...new Set(old.enemy_ids)].filter(id=>heroes.has(id)).slice(0,5);\n      state.excluded_ids=[...new Set(old.excluded_ids)].filter(id=>heroes.has(id)&&!state.enemy_ids.includes(id));\n      const valid=id=>candidateIds.includes(id)&&!state.enemy_ids.includes(id)&&!state.excluded_ids.includes(id);\n      state.selected_hero_id=valid(old.selected_hero_id)?old.selected_hero_id:null;\n      state.inspected_hero_id=valid(old.inspected_hero_id)?old.inspected_hero_id:state.selected_hero_id;\n      state.selected_lane=matchingLanes(state.selected_hero_id).includes(old.selected_lane)?old.selected_lane:matchingLanes(state.selected_hero_id)[0]||null;\n      state.inspected_lane=matchingLanes(state.inspected_hero_id).includes(old.inspected_lane)?old.inspected_lane:matchingLanes(state.inspected_hero_id)[0]||null;\n      state.revision=Number.isSafeInteger(old.revision)&&old.revision>=0&&old.revision<Number.MAX_SAFE_INTEGER-100?old.revision:0;\n      state.chats=Array.isArray(old.chats)?old.chats.filter(m=>m&&['user','assistant'].includes(m.role)&&typeof m.content==='string'&&m.content.length<=2500&&Array.isArray(m.enemy_names)&&(!m.sources||Array.isArray(m.sources))).slice(-30):[];\n    }}catch{/* Invalid persisted state is ignored. */}\n    $('qa-status').textContent=h.qa_mode==='model'?'AI 问答已启用':'资料问答';$('data-label').textContent=c.metadata.label;$('roster-label').textContent=`五分路 · ${c.heroes.length} 位英雄`;\n    renderInput();renderRanking();renderDetail();updateRanking();if(state.inspected_hero_id)loadDetail(state.inspected_hero_id);\n  }catch(e){$('boot-error').hidden=false;$('boot-error').textContent='初始化失败：'+e.message+' 请刷新页面重试。';}\n}\nboot();\n","type":"text/javascript; charset=utf-8"}};
+DATA.hero_stats={
+  "scope": "全段位榜",
+  "date": "2026-12-05",
+  "heroes": {
+    "105": {
+      "winRate": 0.5129,
+      "showRate": 0.077
+    },
+    "106": {
+      "winRate": 0.4769,
+      "showRate": 0.282
+    },
+    "107": {
+      "winRate": 0.5345,
+      "showRate": 0.123
+    },
+    "108": {
+      "winRate": 0.5192,
+      "showRate": 0.116
+    },
+    "109": {
+      "winRate": 0.5045,
+      "showRate": 0.313
+    },
+    "110": {
+      "winRate": 0.5284,
+      "showRate": 0.035
+    },
+    "111": {
+      "winRate": 0.4619,
+      "showRate": 0.144
+    },
+    "112": {
+      "winRate": 0.491,
+      "showRate": 0.192
+    },
+    "113": {
+      "winRate": 0.5183,
+      "showRate": 0.054
+    },
+    "114": {
+      "winRate": 0.5184,
+      "showRate": 0.106
+    },
+    "115": {
+      "winRate": 0.4921,
+      "showRate": 0.024
+    },
+    "116": {
+      "winRate": 0.5042,
+      "showRate": 0.044
+    },
+    "117": {
+      "winRate": 0.518,
+      "showRate": 0.031
+    },
+    "118": {
+      "winRate": 0.4987,
+      "showRate": 0.041
+    },
+    "119": {
+      "winRate": 0.5266,
+      "showRate": 0.064
+    },
+    "120": {
+      "winRate": 0.5225,
+      "showRate": 0.05
+    },
+    "121": {
+      "winRate": 0.5055,
+      "showRate": 0.055
+    },
+    "123": {
+      "winRate": 0.4767,
+      "showRate": 0.167
+    },
+    "124": {
+      "winRate": 0.5096,
+      "showRate": 0.026
+    },
+    "125": {
+      "winRate": 0.4693,
+      "showRate": 0.028
+    },
+    "126": {
+      "winRate": 0.5506,
+      "showRate": 0.239
+    },
+    "127": {
+      "winRate": 0.5257,
+      "showRate": 0.146
+    },
+    "128": {
+      "winRate": 0.5086,
+      "showRate": 0.044
+    },
+    "129": {
+      "winRate": 0.4885,
+      "showRate": 0.078
+    },
+    "130": {
+      "winRate": 0.4903,
+      "showRate": 0.081
+    },
+    "131": {
+      "winRate": 0.5195,
+      "showRate": 0.049
+    },
+    "132": {
+      "winRate": 0.4905,
+      "showRate": 0.181
+    },
+    "133": {
+      "winRate": 0.5152,
+      "showRate": 0.092
+    },
+    "134": {
+      "winRate": 0.4695,
+      "showRate": 0.019
+    },
+    "135": {
+      "winRate": 0.511,
+      "showRate": 0.217
+    },
+    "136": {
+      "winRate": 0.5324,
+      "showRate": 0.025
+    },
+    "137": {
+      "winRate": 0.5306,
+      "showRate": 0.028
+    },
+    "138": {
+      "winRate": 0.5073,
+      "showRate": 0.036
+    },
+    "139": {
+      "winRate": 0.4579,
+      "showRate": 0.019
+    },
+    "140": {
+      "winRate": 0.4527,
+      "showRate": 0.047
+    },
+    "141": {
+      "winRate": 0.4803,
+      "showRate": 0.094
+    },
+    "142": {
+      "winRate": 0.4909,
+      "showRate": 0.349
+    },
+    "144": {
+      "winRate": 0.4953,
+      "showRate": 0.049
+    },
+    "146": {
+      "winRate": 0.4309,
+      "showRate": 0.028
+    },
+    "148": {
+      "winRate": 0.5047,
+      "showRate": 0.106
+    },
+    "149": {
+      "winRate": 0.4864,
+      "showRate": 0.023
+    },
+    "150": {
+      "winRate": 0.4688,
+      "showRate": 0.055
+    },
+    "151": {
+      "winRate": 0.5186,
+      "showRate": 0.151
+    },
+    "152": {
+      "winRate": 0.5127,
+      "showRate": 0.211
+    },
+    "153": {
+      "winRate": 0.483,
+      "showRate": 0.039
+    },
+    "154": {
+      "winRate": 0.4578,
+      "showRate": 0.025
+    },
+    "155": {
+      "winRate": 0.5003,
+      "showRate": 0.156
+    },
+    "156": {
+      "winRate": 0.5165,
+      "showRate": 0.055
+    },
+    "157": {
+      "winRate": 0.4376,
+      "showRate": 0.022
+    },
+    "159": {
+      "winRate": 0.4685,
+      "showRate": 0.188
+    },
+    "162": {
+      "winRate": 0.4858,
+      "showRate": 0.018
+    },
+    "163": {
+      "winRate": 0.4843,
+      "showRate": 0.017
+    },
+    "166": {
+      "winRate": 0.4909,
+      "showRate": 0.091
+    },
+    "167": {
+      "winRate": 0.4827,
+      "showRate": 0.161
+    },
+    "168": {
+      "winRate": 0.5248,
+      "showRate": 0.037
+    },
+    "169": {
+      "winRate": 0.5163,
+      "showRate": 0.266
+    },
+    "170": {
+      "winRate": 0.5456,
+      "showRate": 0.066
+    },
+    "171": {
+      "winRate": 0.4869,
+      "showRate": 0.037
+    },
+    "172": {
+      "winRate": 0.4795,
+      "showRate": 0.033
+    },
+    "173": {
+      "winRate": 0.5155,
+      "showRate": 0.129
+    },
+    "174": {
+      "winRate": 0.5022,
+      "showRate": 0.141
+    },
+    "175": {
+      "winRate": 0.4853,
+      "showRate": 0.092
+    },
+    "176": {
+      "winRate": 0.481,
+      "showRate": 0.024
+    },
+    "177": {
+      "winRate": 0.5009,
+      "showRate": 0.026
+    },
+    "178": {
+      "winRate": 0.5071,
+      "showRate": 0.028
+    },
+    "179": {
+      "winRate": 0.5191,
+      "showRate": 0.044
+    },
+    "180": {
+      "winRate": 0.5188,
+      "showRate": 0.08
+    },
+    "182": {
+      "winRate": 0.5191,
+      "showRate": 0.06
+    },
+    "183": {
+      "winRate": 0.5638,
+      "showRate": 0.008
+    },
+    "184": {
+      "winRate": 0.5161,
+      "showRate": 0.13
+    },
+    "186": {
+      "winRate": 0.481,
+      "showRate": 0.007
+    },
+    "187": {
+      "winRate": 0.4855,
+      "showRate": 0.071
+    },
+    "188": {
+      "winRate": 0.524,
+      "showRate": 0.035
+    },
+    "189": {
+      "winRate": 0.4816,
+      "showRate": 0.017
+    },
+    "190": {
+      "winRate": 0.4784,
+      "showRate": 0.092
+    },
+    "191": {
+      "winRate": 0.4817,
+      "showRate": 0.093
+    },
+    "192": {
+      "winRate": 0.5353,
+      "showRate": 0.071
+    },
+    "193": {
+      "winRate": 0.4992,
+      "showRate": 0.101
+    },
+    "194": {
+      "winRate": 0.4842,
+      "showRate": 0.024
+    },
+    "195": {
+      "winRate": 0.4752,
+      "showRate": 0.033
+    },
+    "196": {
+      "winRate": 0.5065,
+      "showRate": 0.111
+    },
+    "197": {
+      "winRate": 0.5093,
+      "showRate": 0.028
+    },
+    "198": {
+      "winRate": 0.4958,
+      "showRate": 0.005
+    },
+    "199": {
+      "winRate": 0.4163,
+      "showRate": 0.045
+    },
+    "312": {
+      "winRate": 0.4651,
+      "showRate": 0.028
+    },
+    "501": {
+      "winRate": 0.4896,
+      "showRate": 0.041
+    },
+    "502": {
+      "winRate": 0.4387,
+      "showRate": 0.025
+    },
+    "503": {
+      "winRate": 0.4593,
+      "showRate": 0.041
+    },
+    "504": {
+      "winRate": 0.4746,
+      "showRate": 0.085
+    },
+    "505": {
+      "winRate": 0.5084,
+      "showRate": 0.256
+    },
+    "506": {
+      "winRate": 0.5243,
+      "showRate": 0.008
+    },
+    "507": {
+      "winRate": 0.5386,
+      "showRate": 0.229
+    },
+    "508": {
+      "winRate": 0.5419,
+      "showRate": 0.114
+    },
+    "509": {
+      "winRate": 0.5206,
+      "showRate": 0.034
+    },
+    "510": {
+      "winRate": 0.4792,
+      "showRate": 0.07
+    },
+    "511": {
+      "winRate": 0.4834,
+      "showRate": 0.084
+    },
+    "513": {
+      "winRate": 0.4877,
+      "showRate": 0.018
+    },
+    "514": {
+      "winRate": 0.5138,
+      "showRate": 0.016
+    },
+    "515": {
+      "winRate": 0.4697,
+      "showRate": 0.035
+    },
+    "517": {
+      "winRate": 0.4954,
+      "showRate": 0.111
+    },
+    "518": {
+      "winRate": 0.4383,
+      "showRate": 0.056
+    },
+    "519": {
+      "winRate": 0.4814,
+      "showRate": 0.062
+    },
+    "521": {
+      "winRate": 0.4629,
+      "showRate": 0.051
+    },
+    "522": {
+      "winRate": 0.4847,
+      "showRate": 0.03
+    },
+    "523": {
+      "winRate": 0.5062,
+      "showRate": 0.12
+    },
+    "524": {
+      "winRate": 0.518,
+      "showRate": 0.024
+    },
+    "525": {
+      "winRate": 0.4957,
+      "showRate": 0.016
+    },
+    "527": {
+      "winRate": 0.4204,
+      "showRate": 0.011
+    },
+    "528": {
+      "winRate": 0.4811,
+      "showRate": 0.081
+    },
+    "529": {
+      "winRate": 0.4841,
+      "showRate": 0.033
+    },
+    "531": {
+      "winRate": 0.4153,
+      "showRate": 0.032
+    },
+    "533": {
+      "winRate": 0.5321,
+      "showRate": 0.024
+    },
+    "534": {
+      "winRate": 0.525,
+      "showRate": 0.069
+    },
+    "536": {
+      "winRate": 0.4573,
+      "showRate": 0.047
+    },
+    "537": {
+      "winRate": 0.4721,
+      "showRate": 0.074
+    },
+    "538": {
+      "winRate": 0.5277,
+      "showRate": 0.053
+    },
+    "540": {
+      "winRate": 0.494,
+      "showRate": 0.07
+    },
+    "542": {
+      "winRate": 0.4962,
+      "showRate": 0.067
+    },
+    "544": {
+      "winRate": 0.468,
+      "showRate": 0.023
+    },
+    "545": {
+      "winRate": 0.5373,
+      "showRate": 0.058
+    },
+    "547": {
+      "winRate": 0.5126,
+      "showRate": 0.05
+    },
+    "548": {
+      "winRate": 0.4916,
+      "showRate": 0.033
+    },
+    "549": {
+      "winRate": 0.5149,
+      "showRate": 0.142
+    },
+    "550": {
+      "winRate": 0.4488,
+      "showRate": 0.006
+    },
+    "558": {
+      "winRate": 0.5129,
+      "showRate": 0.055
+    },
+    "563": {
+      "winRate": 0.4713,
+      "showRate": 0.045
+    },
+    "564": {
+      "winRate": 0.4592,
+      "showRate": 0.011
+    },
+    "577": {
+      "winRate": 0.476,
+      "showRate": 0.113
+    },
+    "581": {
+      "winRate": 0.4836,
+      "showRate": 0.033
+    },
+    "582": {
+      "winRate": 0.549,
+      "showRate": 0.015
+    },
+    "583": {
+      "winRate": 0.4782,
+      "showRate": 0.005
+    },
+    "584": {
+      "winRate": 0.4761,
+      "showRate": 0.05
+    },
+    "585": {
+      "winRate": 0.4973,
+      "showRate": 0.025
+    },
+    "646": {
+      "winRate": 0.5047,
+      "showRate": 0.174
+    }
+  }
+}
+;
+const ASSETS={"/index.html":{"body":"<!doctype html>\n<html lang=\"zh-CN\">\n<head>\n  <meta charset=\"utf-8\">\n  <meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">\n  <meta name=\"description\" content=\"多选你的分路，输入敌方阵容，比较英雄针对依据，查看出装、打法与AI问答。\">\n  <title>峡谷研选 · 英雄选择助手</title>\n  <link rel=\"stylesheet\" href=\"/styles.css\">\n  <script src=\"/app.js\" type=\"module\"></script>\n</head>\n<body>\n  <a class=\"skip-link\" href=\"#results\">跳到推荐结果</a>\n  <header class=\"site-header\"><div class=\"brand\"><span class=\"brand-mark\" aria-hidden=\"true\">◈</span><span>峡谷研选<small>DRAFT LAB</small></span></div><div class=\"header-meta\"><span class=\"live-dot\"></span><span id=\"roster-label\">五分路 · 133 位英雄</span></div><button id=\"reset\" class=\"text-button\">↻ 新的一局</button></header>\n  <main>\n    <section class=\"intro\"><div><div class=\"eyebrow\">阵容先行 · 选择有据</div><h1>为这局，找到合适的英雄。</h1><p>选择你愿意玩的分路，输入敌方阵容，再选你愿意上场的那一位。</p></div></section>\n    <section class=\"lane-panel\" aria-labelledby=\"lane-title\"><div><h2 id=\"lane-title\">你想玩哪些分路？</h2><p id=\"lane-summary\">可多选，合并推荐，同一英雄只出现一次。</p></div><div id=\"lane-buttons\" class=\"lane-buttons\" role=\"group\" aria-label=\"选择分路，可多选\"></div></section>\n    <div id=\"boot-error\" class=\"error-banner\" hidden></div>\n    <div class=\"workspace\">\n      <aside class=\"panel draft-panel\" aria-label=\"阵容输入\">\n        <div class=\"panel-heading\"><h2><span class=\"step\">01</span>敌方阵容</h2><span id=\"enemy-count\" class=\"small-label\">0 / 5</span></div>\n        <div id=\"enemy-slots\" class=\"enemy-slots\"></div>\n        <div class=\"picker-header\"><label class=\"search-box\"><span aria-hidden=\"true\">⌕</span><input id=\"enemy-search\" autocomplete=\"off\" placeholder=\"搜索英雄名字或拼音\" aria-label=\"搜索敌方英雄\"><kbd>/</kbd></label><div class=\"picker-caption\"><span>点击添加，已选头像可移除</span><span id=\"pool-count\">133</span></div></div>\n        <div id=\"hero-pool\" class=\"hero-pool\" aria-label=\"敌方英雄目录\"></div>\n        <button id=\"demo\" class=\"secondary-button demo-button\"><span aria-hidden=\"true\">✧</span> 试一组示例阵容 <span>→</span></button>\n        <details class=\"exclude-box\"><summary>禁用或暂不考虑的英雄 <span id=\"exclude-count\">0</span></summary><p>只影响本轮候选范围，不影响克制关系。</p><label class=\"search-box\"><input id=\"exclude-search\" placeholder=\"搜索要排除的英雄\" aria-label=\"搜索不可选英雄\"></label><div id=\"excluded-chips\" class=\"chips\"></div><div id=\"exclude-pool\" class=\"exclude-pool\"></div></details>\n        <div class=\"input-note\"><span aria-hidden=\"true\">ⓘ</span> 可随选人进度补齐敌方。只有已知阵容参与本轮分析。</div>\n      </aside>\n      <section class=\"results-column\" id=\"results\" aria-label=\"英雄推荐\">\n        <section id=\"analysis-card\" class=\"panel analysis-panel\" aria-label=\"本局阵容分析\" hidden><div class=\"panel-heading\"><h2><span aria-hidden=\"true\">✦</span> 本局分析</h2><span id=\"analysis-mode\" class=\"small-label\">整理中</span></div><div id=\"analysis-content\" aria-live=\"polite\"></div></section>\n        <div class=\"panel result-panel\"><div class=\"panel-heading\"><h2><span class=\"step\">02</span>推荐与风险</h2><span id=\"result-count\" class=\"count-pill\">等待敌方选择</span></div><div class=\"result-toolbar\"><div id=\"rank-status\" role=\"status\" aria-live=\"polite\">等待敌方首个选择</div><label class=\"result-search\"><span aria-hidden=\"true\">⌕</span><input id=\"result-search\" placeholder=\"搜索结果中的英雄\" aria-label=\"搜索推荐英雄\"></label></div><p id=\"evidence-filter-note\" class=\"evidence-filter-note\">仅展示有明确推荐依据或风险的英雄。</p><div id=\"rank-error\" class=\"inline-error\" hidden></div><div id=\"rank-list\"></div></div>\n        <details class=\"method-note\"><summary>这份推荐如何产生？ <span>↗</span></summary><p>仅展示“有针对依据、优劣并存、有明确风险”的英雄。没有已确认关系的英雄不会进入结果列表，只有待核关系的也不展示；不代表这些英雄不能选。</p><p>排序先比较上述分组，再按优势 × 2 − 风险 × 3 排序。同档同分显示并列。分数不是胜率，也不包含熟练度。技能分析不改变官方关系排序。</p><p id=\"data-label\"></p></details>\n      </section>\n      <aside class=\"panel detail-panel\" id=\"detail-panel\" aria-label=\"英雄详情\"><div class=\"panel-heading\"><h2><span class=\"step\">03</span>我的选择</h2><span id=\"detail-state\" class=\"small-label\">尚未选定</span></div><details class=\"manual-picker\"><summary>查看所选分路的其他英雄</summary><p>这里是英雄目录，不是推荐结果。未上榜的英雄仍可查看、选择和追问。</p><label class=\"search-box\"><input id=\"manual-search\" placeholder=\"输入英雄名字\" aria-label=\"搜索己方英雄\"></label><div id=\"manual-pool\" class=\"exclude-pool\"></div></details><div id=\"detail-content\"></div></aside>\n    </div>\n    <footer><span>峡谷研选 · 测试版</span><span>官方关系 + 基础攻略参考 · 由你做最后选择</span><span id=\"qa-status\">资料问答</span></footer>\n  </main>\n  <div id=\"toast\" class=\"toast\" role=\"status\" aria-live=\"polite\" hidden></div>\n</body>\n</html>\n","type":"text/html; charset=utf-8"},"/styles.css":{"body":":root{--paper:#f5f6f2;--white:#fff;--ink:#20332e;--muted:#7c8780;--line:#e6eae4;--teal:#236850;--soft:#eef5ee;--lime:#d5e8a5;--amber:#a27431;--red:#a95d4b;--radius:17px;font-family:Inter,-apple-system,BlinkMacSystemFont,\"PingFang SC\",\"Microsoft YaHei\",sans-serif;color:var(--ink);background:var(--paper);font-synthesis:none}*{box-sizing:border-box}body{margin:0;font-size:14px}button,input{font:inherit}button{cursor:pointer}button:disabled{cursor:not-allowed}a{color:var(--teal)}button,a,input,summary{outline-offset:4px}button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid var(--teal)}button{color:inherit}button:disabled{opacity:.4}input{min-width:0;border:0;outline:none;background:transparent;color:var(--ink)}input::placeholder{color:#98a19a}.site-header{height:86px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 4.2%;background:#fafbf8}.brand{display:flex;gap:11px;align-items:center;font-size:19px;font-weight:760;letter-spacing:2px}.brand small{display:block;letter-spacing:2.1px;font-size:8px;margin-top:5px;color:var(--muted)}.brand-mark{width:36px;height:40px;display:grid;place-items:center;background:var(--teal);color:#d9eaa8;border-radius:11px;font-size:30px;letter-spacing:0}.header-meta{font-size:12px;color:var(--muted);display:flex;align-items:center;gap:10px}.live-dot{height:6px;width:6px;border-radius:50%;background:#7ea36d}.divider{margin:0 5px;color:#c7cec6}.text-button{border:0;background:none;font-size:12px;color:#64766c;padding:9px}.text-button:hover{color:var(--teal);background:var(--soft);border-radius:8px}main{max-width:1540px;margin:auto;padding:38px 4.2% 20px}.intro{display:flex;align-items:center;justify-content:space-between;margin-bottom:32px;gap:15px}.eyebrow{font-size:10px;letter-spacing:3px;color:var(--teal);margin-bottom:13px;font-weight:650}h1{font-size:31px;letter-spacing:-.8px;margin:0 0 13px;font-weight:680}p{line-height:1.8}.intro p{color:var(--muted);font-size:12px;margin:0}.intro-note{display:flex;gap:16px;align-items:center;padding:17px 22px;border:1px solid #dce5d6;border-radius:14px;background:#f0f4e9;color:var(--muted);font-size:11px;min-width:181px}.intro-note strong{display:block;color:var(--ink);font-size:16px;font-weight:600;margin-top:5px}.intro-note strong span{font-size:9px;font-weight:400;color:var(--teal);background:#e2ebd4;padding:3px 6px;margin-left:9px;border-radius:4px}.compass{font-size:35px;color:#6a8b5a}.workspace{display:grid;grid-template-columns:285px minmax(320px,1fr) 335px;gap:20px;align-items:start}.panel{background:var(--white);border:1px solid var(--line);border-radius:var(--radius);box-shadow:0 3px 6px #17352803;overflow:hidden}.panel-heading{display:flex;justify-content:space-between;align-items:center;padding:21px 19px 18px;gap:6px}h2{font-size:14px;font-weight:650;margin:0;display:flex;align-items:center;gap:10px}.step{font-family:ui-monospace,monospace;font-size:10px;font-weight:500;color:#9da99c}.small-label{font-size:10px;color:var(--muted)}.enemy-slots{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px;padding:0 18px 21px;border-bottom:1px solid var(--line)}.enemy-slot{min-width:0;border:1px dashed #dbe2d7;border-radius:9px;height:70px;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#b5bfb2;font-size:21px;position:relative;background:#f9faf7}.enemy-slot.filled{border:1px solid #e0e8d9;padding:5px 2px 4px;justify-content:space-between}.enemy-slot img{height:34px;width:34px;object-fit:cover;border-radius:6px}.enemy-slot .slot-name{font-size:9px;color:var(--ink);width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:14px}.enemy-slot .remove-icon{position:absolute;right:-4px;top:-5px;background:var(--white);border:1px solid var(--line);color:var(--muted);border-radius:50%;font-size:11px;width:15px;height:15px;line-height:12px}.enemy-slot:hover.filled{border-color:var(--teal)}.picker-header{padding:17px 16px 8px}.search-box{display:flex;align-items:center;gap:7px;border:1px solid var(--line);background:#f9faf7;border-radius:8px;height:37px;padding:0 11px}.search-box input{width:100%;font-size:11px}.search-box>span{font-size:20px;color:#889887}.search-box kbd{font-size:10px;color:#a5afa2;border:1px solid #e1e6dc;border-radius:3px;width:16px;text-align:center}.picker-caption{display:flex;justify-content:space-between;font-size:9px;color:#9ba496;margin:12px 1px 2px}.hero-pool{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px 4px;padding:10px 13px 16px;max-height:327px;overflow-y:auto;scrollbar-width:thin;scrollbar-color:#dae3d5 transparent}.pool-hero{border:0;background:none;padding:0;min-width:0;display:flex;align-items:center;flex-direction:column;gap:5px;font-size:10px;color:#67776a}.pool-hero .portrait{width:41px;height:41px;border-radius:10px;overflow:hidden;border:2px solid transparent;position:relative;background:#e9eee3;display:grid;place-items:center;color:#6a8165;font-size:12px}.pool-hero img{width:100%;height:100%;object-fit:cover;position:absolute}.pool-hero:hover .portrait{border-color:#80a36e}.pool-hero.is-added .portrait{border-color:var(--teal)}.pool-hero.is-added .portrait:after{content:'✓';position:absolute;background:#236850dc;inset:0;display:grid;place-items:center;color:white;font-size:18px}.pool-hero>span:last-child{max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.pool-empty{grid-column:1/-1;font-size:11px;color:var(--muted);padding:20px;text-align:center}.secondary-button{background:#f3f6ec;border:1px solid #e4ebd9;border-radius:8px;padding:10px;font-size:11px;color:#56724b}.secondary-button:hover{background:#e8efde}.demo-button{display:flex;gap:9px;margin:12px 16px 17px;width:calc(100% - 32px);align-items:center}.demo-button span:last-child{margin-left:auto}.exclude-box{border-top:1px solid var(--line);padding:15px 17px;font-size:11px}summary{cursor:pointer;list-style:none}summary::-webkit-details-marker{display:none}.exclude-box summary{display:flex;justify-content:space-between;color:#687d65}.exclude-box summary span{color:#96a48f}.exclude-box p{font-size:10px;color:var(--muted)}.exclude-pool{display:flex;flex-wrap:wrap;gap:5px;margin-top:9px;max-height:135px;overflow:auto}.exclude-pool button,.chips button{font-size:10px;border:1px solid var(--line);border-radius:5px;background:#fafbf8;padding:5px}.chips{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}.chips button{background:#f8eee8;color:var(--red)}.input-note{display:flex;gap:7px;color:#99a28f;font-size:10px;line-height:1.8;border-top:1px solid var(--line);padding:14px 17px;background:#fcfcfa}.input-note span{font-size:13px}.result-panel .panel-heading{padding-bottom:16px}.count-pill{background:#f0f4e9;border:1px solid #e6ecd9;border-radius:5px;padding:4px 7px;color:#70835a;font-size:9px;white-space:nowrap}.result-toolbar{border-top:1px solid #f2f4ef;border-bottom:1px solid var(--line);padding:11px 18px;display:flex;justify-content:space-between;gap:8px;align-items:center;color:var(--muted);font-size:10px}.result-search{display:flex;gap:4px;align-items:center;max-width:114px}.result-search span{font-size:18px}.result-search input{width:95px;font-size:10px}.empty-state{text-align:center;padding:65px 28px 68px;color:var(--muted)}.empty-state h3{color:#55694c;font-size:15px;font-weight:500;margin:24px 0 10px}.empty-state p{font-size:11px;line-height:1.9;margin-bottom:24px}.empty-symbol{font-size:35px;border:1px solid #e0e8d4;outline:8px solid #f6f8f0;width:76px;height:76px;margin:0 auto;border-radius:22px;display:grid;place-items:center;color:#8eaa74;transform:rotate(-8deg)}.empty-state button{font-size:11px;padding:10px 15px;background:var(--teal);color:#fff;border:0;border-radius:7px}.group-heading{font-size:10px;font-weight:500;color:#7c8d70;background:#f8faf5;padding:10px 18px;display:flex;justify-content:space-between;border-bottom:1px solid #eff3eb}.group-heading span{color:#a6b19b;font-weight:400;font-size:9px}.rank-row{display:flex;text-align:left;align-items:center;width:100%;padding:16px 16px 15px 13px;gap:11px;border:0;border-bottom:1px solid #edf1e8;background:white;position:relative;transition:background .15s}.rank-row:hover{background:#f7faf3}.rank-row.active{background:#f0f6eb;box-shadow:inset 3px 0 var(--teal)}.rank-number{color:#aab29f;font-family:ui-monospace,monospace;font-size:15px;min-width:20px;text-align:center}.rank-number small{font-size:8px;display:block;margin-top:4px;font-family:inherit;color:#9da893}.rank-row:nth-child(-n+4) .rank-number{color:#709553}.rank-avatar{height:43px;width:43px;border-radius:11px;background:#e9eee3;flex-shrink:0;display:grid;place-items:center;position:relative;overflow:hidden;font-size:12px;color:#7a8b70}.rank-avatar img{height:100%;width:100%;object-fit:cover;position:absolute}.rank-copy{min-width:0;flex:1}.rank-name-line{display:flex;align-items:center;gap:9px;margin-bottom:6px;flex-wrap:wrap}.rank-name{font-size:13px;font-weight:600}.rank-tag{font-size:8px;padding:3px 5px;border-radius:4px;background:#eaf3e2;color:#608545}.rank-tag.risk{background:#f6eee4;color:var(--amber)}.rank-tag.unknown{background:#f1f2ed;color:#99a18f}.rank-reason{font-size:10px;color:#8a9581;line-height:1.7;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.rank-arrow{font-size:18px;color:#bbc5b0;margin-left:1px}.rank-stat{font-size:9px;color:#8b9e7f;white-space:nowrap;margin-top:5px}.method-note{margin:16px 4px 0;color:#87977c;font-size:10px;line-height:1.8}.method-note summary{display:flex;justify-content:space-between}.method-note p{font-size:10px;margin:10px 0}.detail-panel{position:sticky;top:18px;min-height:380px}.detail-panel .panel-heading{border-bottom:1px solid var(--line)}.detail-placeholder{padding:58px 23px;text-align:center}.detail-placeholder .outline-icon{font-size:35px;color:#bbc9ad}.detail-placeholder h3{font-size:13px;color:#75886b;font-weight:500;margin:17px 0 10px}.detail-placeholder p{font-size:10px;color:#a0aa96}.detail-hero{padding:22px 20px 18px;display:flex;gap:13px;align-items:center}.detail-hero .rank-avatar{width:57px;height:57px;border-radius:14px;font-size:15px}.detail-hero h3{font-size:21px;margin:0 0 7px;font-weight:650}.detail-hero p{font-size:10px;margin:0;color:#8d9e80}.confirm-wrap{padding:0 20px 20px}.primary-button{border:0;background:var(--teal);color:white;border-radius:9px;padding:12px 15px;font-size:12px;width:100%;display:flex;align-items:center;justify-content:space-between}.primary-button:hover{background:#1a5741}.primary-button.selected{background:#eaf2e3;color:#668552}.selection-hint{font-size:9px;color:#9ba78f;text-align:center;margin:8px 0 0}.detail-tabs{display:flex;border-bottom:1px solid var(--line);padding:0 14px;gap:3px}.detail-tabs button{border:0;background:none;font-size:11px;color:#9aa58d;flex:1;padding:11px 3px;border-bottom:2px solid transparent}.detail-tabs button.active{border-bottom-color:var(--teal);color:var(--teal);font-weight:600}.tab-body{padding:18px 20px 21px;max-height:595px;overflow:auto;scrollbar-width:thin;scrollbar-color:#dce5d4 transparent}.evidence-section{margin:0 0 20px}.evidence-section h4,.tactic-block h4{margin:0 0 10px;font-weight:600;font-size:11px;display:flex;align-items:center;gap:7px}.evidence-section h4 span{height:6px;width:6px;background:#87ac68;border-radius:50%}.evidence-section.risks h4 span{background:#c39b62}.evidence-section.pending h4 span{background:#b6bdab}.evidence-entry{font-size:10px;color:#839477;line-height:1.85;padding:10px 12px;border-radius:8px;background:#f5f8f0;margin:7px 0}.evidence-entry strong{display:block;font-size:11px;color:#5f7d4c;font-weight:550;margin-bottom:3px}.evidence-section.risks .evidence-entry{background:#faf5ee}.evidence-section.risks strong{color:#a37f4d}.muted-note{font-size:10px;color:#9ca88f;line-height:1.8}.score-box{padding:12px;background:#f8f9f5;border:1px solid var(--line);border-radius:8px;font-size:10px;color:#89997c;line-height:1.9}.score-box strong{color:#63844b;font-size:13px}.source-list{border-top:1px solid var(--line);padding-top:12px;font-size:10px;color:#9ba68e}.source-list summary{margin-bottom:8px}.source-list a{display:block;margin:7px 0;color:#7d9770;text-decoration:none;font-size:10px}.source-list a:hover{text-decoration:underline}.build-switch{display:flex;background:#f0f4e9;padding:3px;border-radius:7px;gap:3px;margin-bottom:16px}.build-switch button{flex:1;border:0;background:none;border-radius:5px;color:#9aa88d;font-size:10px;padding:7px}.build-switch button.active{background:#fff;color:#63834d;box-shadow:0 1px 3px #334b2112}.build-items{list-style:none;padding:0;margin:0}.build-items li{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-bottom:1px solid #eef2e9}.item-number{height:24px;width:24px;background:#f0f4e8;color:#8ea279;border-radius:7px;display:grid;place-items:center;font-family:ui-monospace,monospace;font-size:10px;flex-shrink:0}.item-copy strong{font-size:11px;font-weight:550}.item-copy p{margin:4px 0 0;font-size:10px;color:#96a389}.build-note{font-size:9px;color:#9da98f;line-height:1.8;margin-top:12px}.tactic-block{margin-bottom:19px}.tactic-block p{font-size:11px;color:#829573;margin:0;line-height:1.95}.tactic-index{font-family:ui-monospace,monospace;font-size:9px;color:#a4b28d;margin-right:6px}.chat-intro{font-size:11px;color:#8c9d7d;line-height:1.8;margin:0 0 14px}.suggestions{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:17px}.suggestions button{border:1px solid #e2ead8;border-radius:6px;background:#f8faf4;font-size:10px;color:#81966d;padding:7px;text-align:left}.chat-message{font-size:11px;line-height:1.9;margin:11px 0;padding:11px;border-radius:9px;background:#f3f7ed;white-space:pre-wrap;overflow-wrap:anywhere}.chat-message.user{background:#e8f0df;margin-left:25px;color:#66854e}.chat-meta{font-size:9px;color:#9caa8b;margin-top:7px;white-space:normal}.old-context{color:#b19264;font-size:9px}.chat-input{display:flex;gap:6px;align-items:center;border:1px solid #dce7cf;background:#fafcf7;border-radius:8px;padding:7px 7px 7px 10px;margin-top:12px}.chat-input input{font-size:11px;flex:1;width:100%}.chat-input button{background:var(--teal);border:0;color:#fff;border-radius:6px;width:29px;height:29px;flex-shrink:0}.chat-wait{font-size:10px;color:#8ca275;line-height:1.8;margin:8px 0}.inline-error,.error-banner{background:#fcf0e9;color:#ae7656;padding:12px;font-size:11px;line-height:1.7}.error-banner{margin-bottom:15px;border-radius:8px}.inline-error button,.error-banner button{border:1px solid #d8b999;background:transparent;color:inherit;border-radius:4px;margin-left:8px;font-size:10px;padding:4px 7px}.loading{opacity:.5;pointer-events:none}.loading-line{padding:35px 20px;text-align:center;font-size:11px;color:#8da379}.toast{position:fixed;bottom:28px;left:50%;transform:translateX(-50%);background:#233d2e;color:#fff;padding:12px 21px;border-radius:10px;font-size:12px;box-shadow:0 7px 30px #162e2720;max-width:90vw;z-index:50}footer{display:flex;justify-content:space-between;gap:12px;font-size:9px;color:#a3ae97;margin:32px 3px 0;padding-top:18px;border-top:1px solid #e7ecdf}.skip-link{position:absolute;left:15px;top:-60px;z-index:100;background:white;padding:12px}.skip-link:focus{top:10px}[hidden]{display:none!important}@media(min-width:1500px){.workspace{grid-template-columns:300px minmax(420px,1fr) 355px}}@media(max-width:1230px){main{padding:30px 3%}.site-header{padding:0 3%}.workspace{grid-template-columns:260px minmax(300px,1fr)}.detail-panel{grid-column:1/-1;position:static;min-height:0}.tab-body{max-height:none}.detail-hero{padding-bottom:10px}.confirm-wrap{max-width:430px}.detail-tabs{max-width:600px}.detail-placeholder{padding:25px}.hero-pool{max-height:320px}.detail-panel:has(.detail-placeholder){display:none}}@media(max-width:700px){.site-header{height:70px;padding:0 20px}.header-meta{display:none}main{padding:27px 17px 20px}.brand{font-size:17px}.intro{margin-bottom:23px}.intro-note{display:none}h1{font-size:25px;line-height:1.4;letter-spacing:-.5px}.intro p{font-size:11px}.eyebrow{font-size:9px;margin-bottom:9px}.workspace{grid-template-columns:1fr;gap:17px}.draft-panel{width:100%}.hero-pool{grid-template-columns:repeat(6,minmax(0,1fr));max-height:177px;gap:11px 6px;padding:8px 16px 14px}.pool-hero .portrait{width:38px;height:38px}.enemy-slots{gap:11px}.enemy-slot{height:68px}.enemy-slot img{height:38px;width:38px}.enemy-slot .slot-name{font-size:10px}.demo-button{margin-top:6px}.detail-panel{grid-column:auto}.input-note{display:none}.exclude-box{padding:12px 17px}.panel-heading{padding:17px}.rank-row{padding:14px}.rank-avatar{width:44px;height:44px}.rank-name{font-size:14px}.rank-reason{font-size:11px}.rank-tag{font-size:9px}.tab-body{padding:20px}.evidence-entry,.muted-note,.source-list,.tactic-block p,.item-copy p,.chat-message{font-size:12px}.chat-input input{font-size:14px}.detail-tabs button{font-size:12px}.detail-hero h3{font-size:23px}.primary-button{font-size:13px}.build-switch button{font-size:12px}.item-copy strong{font-size:13px}.evidence-section h4,.tactic-block h4{font-size:12px}footer{flex-wrap:wrap;justify-content:center;line-height:1.8}.empty-state{padding:37px 25px}.search-box input{font-size:12px}.rank-stat{font-size:10px}.result-toolbar{font-size:10px}}\n/* Reading-size refinements for dense decision information. */\n.rank-reason,.evidence-entry,.tactic-block p,.item-copy p{font-size:12px;color:#6a795f}\n.rank-name{font-size:14px}.pool-hero{font-size:11px;color:#5f7055}\n.muted-note,.chat-intro,.build-note,.selection-hint{color:#748369}\n.rank-tag,.small-label,.picker-caption,.input-note,.method-note{color:#718367}\n.group-heading{color:#657d51}.evidence-entry strong{font-size:12px}\n.chat-message{font-size:12px}.intro p{font-size:13px;color:#73816a}\n#rank-list{max-height:785px;overflow-y:auto;scrollbar-width:thin;scrollbar-color:#dae3d5 transparent}\n.rank-row{min-height:90px}.result-toolbar{min-height:44px}\n@media(max-width:700px){#rank-list{max-height:660px}.intro p{font-size:12px}.rank-row{min-height:88px}}\n.analysis-panel{margin-bottom:16px;background:linear-gradient(145deg,#f4f8ee,#fff 70%)}\n.analysis-panel .panel-heading{padding-bottom:12px}.analysis-panel h2{color:var(--teal)}\n#analysis-content{padding:0 19px 17px;font-size:12px;line-height:1.85;color:#435a42}\n.answer-copy{white-space:pre-wrap;line-height:1.9;overflow-wrap:anywhere}\n.answer-details{margin-top:12px;padding-top:9px;border-top:1px solid #dfe7d7;color:#6b7e5f;white-space:normal;font-size:11px}\n.answer-details summary{color:var(--teal)}.answer-details p{white-space:pre-wrap;margin-bottom:0}\n.analysis-footnote{font-size:10px;color:#849276;margin:12px 0 10px}.analysis-wait{color:#8a987d}\n.draft-change{margin:0 18px 14px;padding:11px 13px;border-left:3px solid #93b579;background:#eaf2df;border-radius:0 8px 8px 0;font-size:11px;line-height:1.8;color:#5c744a}\n.draft-change strong{font-size:11px}.draft-change p{margin:3px 0}.draft-change summary{margin-top:7px;color:var(--teal)}\n.team-facts{border-top:1px solid var(--line);font-size:11px;padding:10px 0;color:#708361}\n.team-facts section{padding:9px 0;border-bottom:1px solid var(--line)}.team-facts section>strong{display:block;color:#465e3d}.team-facts section>span{display:block;font-size:10px;margin:3px 0 6px}\n.team-facts p{font-size:11px;margin:7px 0}.team-facts b{color:#566e49}\n.evidence-filter-note{font-size:10px;line-height:1.7;color:#829174;margin:0;padding:11px 18px;border-bottom:1px solid var(--line)}\n.manual-picker{padding:13px 19px;border-bottom:1px solid var(--line);font-size:11px;color:var(--teal)}\n.manual-picker p{font-size:10px;color:#85947a}.manual-picker .exclude-pool{max-height:160px}\n.score-box summary{margin-bottom:7px}.chat-message{white-space:normal}.chat-message .answer-copy{font-size:13px}\n@media(max-width:1230px){.detail-panel:has(.detail-placeholder){display:block}}\n@media(max-width:700px){.result-panel .panel-heading{align-items:flex-start;flex-wrap:wrap}.count-pill{font-size:10px}.analysis-panel .answer-copy{font-size:13px}.analysis-panel{margin-bottom:17px}}\n\n.answer-notice{font-size:11px;padding:7px 9px;background:#fff8e9;border-left:2px solid #c1a062;line-height:1.7;color:#86683d}.source-list small{display:block;color:#89937e;font-size:10px;margin:3px 0}.inline-citation{font-size:10px;margin:0 2px;color:#236850;text-decoration:underline}\n\n/* Multi-lane draft scope and actual hero position. */\n.lane-panel{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:22px 28px;margin:0 0 26px;border:1px solid var(--line,#dce3d1);border-radius:18px;background:#f5f8ee}\n.lane-panel h2{font-size:18px;margin:0 0 8px}.lane-panel p{margin:0;color:#6f7c66;font-size:13px;line-height:1.6}\n.lane-buttons{display:flex;gap:8px;flex-wrap:wrap}.lane-button{border:1px solid #d7dfcb;border-radius:12px;background:#fff;padding:12px 18px;color:#526245;font:inherit;cursor:pointer;min-width:83px}.lane-button small{display:block;font-size:11px;margin-top:5px;color:#7e8a73}.lane-button.active{background:#526c3f;color:#fff;border-color:#526c3f}.lane-button.active small{color:#e0eaca}.lane-button:focus-visible,.hero-lane-picker button:focus-visible{outline:3px solid #9db473;outline-offset:3px}\n.lane-tags{display:block;font-size:11px;color:#6c8057;margin:3px 0}.hero-lane-picker{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:12px 0}.hero-lane-picker span{font-size:12px;color:#768368;margin-right:5px}.hero-lane-picker button{font:inherit;font-size:12px;padding:7px 10px;border:1px solid #d7dfcb;border-radius:8px;background:#fff;color:#60754f;cursor:pointer}.hero-lane-picker button.active{background:#e4ecd9;border-color:#90a47b}.review-note{font-size:12px;color:#7c805f;line-height:1.7;padding:10px 12px;background:#f6f5e9;border-radius:8px}\n@media(max-width:850px){.lane-panel{align-items:flex-start;flex-direction:column;gap:14px;padding:18px}.lane-buttons{width:100%;gap:6px}.lane-button{flex:1;min-width:70px;padding:10px}.intro{padding-bottom:20px}}\n","type":"text/css; charset=utf-8"},"/app.js":{"body":"const $=id=>document.getElementById(id);\nconst esc=s=>String(s??'').replace(/[&<>\"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','\"':'&quot;',\"'\":'&#39;'}[c]));\nconst STORE='midlane-lab-session-v1';\nlet catalog, heroes=new Map(), candidateIds=[], ranking=null, detail=null, rankController, guideController, askController;\nlet rankToken=0,guideToken=0,askToken=0,detailTab='evidence',buildOption=null,asking=false,guideError='';\nlet analysisState=null,analysisError='',analysisController,analysisToken=0,analysisTimer,analysisContext=null;\nlet state={lanes:['中路'],selected_lane:null,inspected_lane:null,enemy_ids:[],excluded_ids:[],selected_hero_id:null,inspected_hero_id:null,revision:0,chats:[]};\nconst context=()=>({lanes:[...state.lanes],enemy_ids:[...state.enemy_ids],excluded_ids:[...state.excluded_ids],revision:state.revision});\nconst hero=id=>heroes.get(id);\nconst shortName=h=>h?.name==='元流之子(法师)'?'元流法师':h?.name||'';\nfunction persist(){try{localStorage.setItem(STORE,JSON.stringify(state));}catch{/* Storage is optional. */}}\nfunction toast(message){$('toast').textContent=message;$('toast').hidden=false;clearTimeout(toast.timer);toast.timer=setTimeout(()=>$('toast').hidden=true,3200);}\nfunction portrait(h,cls='rank-avatar'){return `<span class=\"${cls}\"><span>${esc(shortName(h).slice(0,2))}</span>${h?.avatar?`<img src=\"${esc(h.avatar)}\" alt=\"\" loading=\"lazy\" referrerpolicy=\"no-referrer\">`:''}</span>`;}\ndocument.addEventListener('error',e=>{if(e.target instanceof HTMLImageElement)e.target.hidden=true;},true);\nfunction playerCopy(text){return String(text||'').replace(/证据包/g,'已收录资料').replace(/分档/g,'分组').replace(/可计分的/g,'已确认的').replace(/(?<![0-9])\\d{3}(?![0-9])/g,(id,offset,full)=>{const before=full[offset-1]||'',after=full[offset+id.length]||'';return heroes.has(id)&&/[（(、，, ]/.test(before)&&/[）)、，, ]/.test(after)?hero(id).name:id;});}\nfunction renderedAnswer(text,map={}){return esc(playerCopy(text)).replace(/\\[(S\\d+)\\]/g,(raw,id)=>{const s=map[id];return s&&/^https?:\\/\\//.test(s.url)?`<a class=\"inline-citation\" href=\"${esc(s.url)}\" target=\"_blank\" rel=\"noopener noreferrer\" title=\"${esc(s.title)}\">[${id.slice(1)}]</a>`:s?`<span class=\"inline-citation\" title=\"${esc(s.title)}\">[${id.slice(1)}]</span>`:raw;});}\nfunction answerContent(message){const notice=message.fallback_reason||message.research?.message;return `${notice?`<p class=\"answer-notice\">${esc(notice)}</p>`:''}<div class=\"answer-copy\">${renderedAnswer(message.content||message.answer||'',message.citation_map)}</div>${message.details?`<details class=\"answer-details\"><summary>展开补充说明</summary><p>${renderedAnswer(message.details,message.citation_map)}</p></details>`:''}`;}\nfunction sourceLinks(sources){return `<details class=\"source-list\"><summary>查看资料来源 ↗</summary>${sources.map(s=>{const kind=s.kind==='official_web'?'官方网页':s.kind==='community_web'?'社区 / 网络资料':s.kind?.startsWith('official')?'官方资料':'资料库';const date=s.published_at?s.published_at.slice(0,10):s.snapshot_date||'';return s.url&&/^https?:\\/\\//.test(s.url)?`<a href=\"${esc(s.url)}\" target=\"_blank\" rel=\"noopener noreferrer\">${esc(s.title)} ↗<small>${esc(kind)} · ${esc(date||'发布日期未提供')}</small></a>`:`<p>${esc(s.title)}</p>`;}).join('')}</details>`;}\n\nasync function api(path,body,signal){const response=await fetch('/api/v1/'+path,{method:body?'POST':'GET',headers:body?{'content-type':'application/json'}:{},body:body?JSON.stringify(body):undefined,signal});let payload;try{payload=await response.json();}catch{throw new Error('服务响应异常，请重试。');}if(!response.ok)throw new Error(payload.error?.message||'请求失败，请重试。');return payload;}\n\nfunction refreshPool(){candidateIds=catalog.heroes.filter(h=>h.lanes.some(l=>state.lanes.includes(l))).map(h=>h.hero_id);}\nfunction matchingLanes(id){return hero(id)?.lanes.filter(l=>state.lanes.includes(l))||[];}\nfunction renderLanes(){\n  $('lane-buttons').innerHTML=catalog.lanes.map(l=>`<button type=\"button\" data-lane=\"${esc(l)}\" class=\"lane-button ${state.lanes.includes(l)?'active':''}\" aria-pressed=\"${state.lanes.includes(l)}\">${esc(l)}<small>${catalog.lane_hero_ids[l].length} 位</small></button>`).join('');\n  $('lane-summary').textContent=`已选 ${state.lanes.join('、')} · 合并 ${candidateIds.length} 位英雄；多分路英雄只展示一次。`;\n}\nfunction toggleLane(lane){\n  if(!catalog.lanes.includes(lane))return;\n  if(state.lanes.includes(lane)&&state.lanes.length===1){toast('请至少保留一个分路。');return;}\n  state.lanes=catalog.lanes.filter(l=>l===lane?!state.lanes.includes(l):state.lanes.includes(l));refreshPool();\n  if(state.selected_hero_id&&!candidateIds.includes(state.selected_hero_id)){state.selected_hero_id=null;state.selected_lane=null;toast('已选英雄不在新的分路范围内，请重新选择。');}\n  else if(state.selected_hero_id&&!matchingLanes(state.selected_hero_id).includes(state.selected_lane))state.selected_lane=matchingLanes(state.selected_hero_id)[0];\n  if(state.inspected_hero_id&&!candidateIds.includes(state.inspected_hero_id)){state.inspected_hero_id=null;state.inspected_lane=null;detail=null;}\n  else if(state.inspected_hero_id&&!matchingLanes(state.inspected_hero_id).includes(state.inspected_lane))state.inspected_lane=matchingLanes(state.inspected_hero_id)[0];\n  ranking=null;buildOption=null;changeContext();\n}\nfunction chooseHeroLane(lane){\n  if(!matchingLanes(state.inspected_hero_id).includes(lane)||lane===state.inspected_lane)return;\n  state.inspected_lane=lane;if(state.selected_hero_id===state.inspected_hero_id)state.selected_lane=lane;\n  buildOption=null;changeContext();\n}\n\nfunction renderInput(){\n  if(!catalog)return;\n  renderLanes();\n  $('enemy-count').textContent=state.enemy_ids.length+' / 5';\n  $('enemy-slots').innerHTML=Array.from({length:5},(_,i)=>{const id=state.enemy_ids[i],h=hero(id);return id?`<button class=\"enemy-slot filled\" data-remove-enemy=\"${id}\" aria-label=\"移除敌方${esc(h.name)}\">${h.avatar?`<img src=\"${esc(h.avatar)}\" alt=\"\" referrerpolicy=\"no-referrer\">`:''}<span class=\"slot-name\">${esc(shortName(h))}</span><span class=\"remove-icon\" aria-hidden=\"true\">×</span></button>`:`<div class=\"enemy-slot\" aria-label=\"敌方空位${i+1}\"><span>+</span></div>`;}).join('');\n  const search=$('enemy-search').value.trim().toLowerCase();\n  let pool=catalog.heroes.filter(h=>[h.name,h.slug,...h.aliases].some(n=>n.toLowerCase().includes(search)));\n  const priority=['112','169','153','141','142','152','190','109','106','182','110','173'];\n  if(!search)pool.sort((a,b)=>(priority.includes(a.hero_id)?priority.indexOf(a.hero_id):-1)-(priority.includes(b.hero_id)?priority.indexOf(b.hero_id):-1));\n  // Put frequently useful trial opponents first, then the complete official roster.\n  if(!search)pool=[...priority.map(id=>hero(id)).filter(Boolean),...pool.filter(h=>!priority.includes(h.hero_id))];\n  $('pool-count').textContent=pool.length;\n  $('hero-pool').innerHTML=pool.length?pool.map(h=>{const added=state.enemy_ids.includes(h.hero_id);const unavailable=h.hero_id===state.selected_hero_id||state.excluded_ids.includes(h.hero_id);return `<button class=\"pool-hero ${added?'is-added':''}\" data-add-enemy=\"${h.hero_id}\" ${unavailable?'disabled':''} aria-label=\"${added?'移除':'添加'}敌方${esc(h.name)}\" aria-pressed=\"${added}\">${portrait(h,'portrait')}<span>${esc(shortName(h))}</span></button>`;}).join(''):'<div class=\"pool-empty\">没有找到这个英雄，试试名字或拼音。</div>';\n  $('exclude-count').textContent=state.excluded_ids.length;\n  $('excluded-chips').innerHTML=state.excluded_ids.map(id=>`<button data-remove-excluded=\"${id}\" aria-label=\"恢复${esc(hero(id).name)}\">${esc(shortName(hero(id)))} ×</button>`).join('');\n  const manualQuery=$('manual-search').value.trim().toLowerCase();\n  $('manual-pool').innerHTML=candidateIds.filter(id=>!state.enemy_ids.includes(id)&&!state.excluded_ids.includes(id)).filter(id=>[hero(id).name,hero(id).slug,...hero(id).aliases].some(n=>n.toLowerCase().includes(manualQuery))).map(id=>`<button data-inspect=\"${id}\">${esc(shortName(hero(id)))}</button>`).join('')||'<p>没有找到可选的英雄。</p>';\n  const exQuery=$('exclude-search').value.trim().toLowerCase();\n  $('exclude-pool').innerHTML=candidateIds.filter(id=>!state.enemy_ids.includes(id)&&!state.excluded_ids.includes(id)&&id!==state.selected_hero_id).filter(id=>[hero(id).name,hero(id).slug].some(s=>s.toLowerCase().includes(exQuery))).map(id=>`<button data-exclude=\"${id}\">+ ${esc(shortName(hero(id)))}</button>`).join('');\n}\n\nfunction heroStatsLabel(id){\n  const snapshot=catalog.hero_stats;\n  const stats=snapshot?.heroes[id];\n  if(!stats)return '<span class=\"rank-reason\">暂无胜率数据</span>';\n  return `<span class=\"rank-reason\">${esc(snapshot.scope)}总体胜率 ${(stats.winRate*100).toFixed(2)}% · 登场率 ${(stats.showRate*100).toFixed(2)}% · ${esc(snapshot.date)}</span>`;\n}\n\nfunction renderRanking(){\n  if(!catalog)return;\n  const list=$('rank-list');\n  if(!state.enemy_ids.length){$('evidence-filter-note').textContent='仅展示有明确推荐依据或风险的英雄。';$('rank-status').textContent='等待敌方首个选择';$('result-count').textContent='等待敌方选择';list.innerHTML='<div class=\"empty-state\"><div class=\"empty-symbol\" aria-hidden=\"true\">⌖</div><h3>先看看，对面选了谁</h3><p>添加至少一名敌方英雄，<br>我们会为所选分路整理针对依据与风险。</p><button data-demo>试一组阵容，看看推荐 →</button></div>';return;}\n  if(!ranking){list.innerHTML='<div class=\"loading-line\">正在整理这轮阵容的推荐…</div>';return;}\n  const query=$('result-search').value.trim().toLowerCase();\n  const candidates=ranking.candidates.filter(c=>[c.name,hero(c.hero_id).slug].some(s=>s.toLowerCase().includes(query)));\n  const positive=ranking.candidates.filter(c=>c.positive_count>0).length;\n  $('result-count').textContent=`${positive} 位有针对依据 · ${ranking.candidates.length-positive} 位风险提示`;\n  $('evidence-filter-note').textContent=`仅展示有明确关系的英雄；${ranking.hidden_count||0} 位暂未命中关系，已隐藏。未上榜不代表不能选。`;\n  $('rank-status').textContent=`已根据 ${ranking.enemy_count} 名敌方更新`;\n  let group=-1;list.innerHTML=candidates.map(c=>{let heading='';if(c.group!==group){group=c.group;heading=`<div class=\"group-heading\">${esc(c.group_label)}<span>${['有直接针对记录','结合收益与风险选择','未列举不等于没有优势','风险提示，不作为优先推荐'][c.group]}</span></div>`;}return heading+`<button class=\"rank-row ${state.inspected_hero_id===c.hero_id?'active':''}\" data-inspect=\"${c.hero_id}\" aria-label=\"查看${esc(c.name)}，${esc(c.group_label)}\" aria-pressed=\"${state.inspected_hero_id===c.hero_id}\"><span class=\"rank-number\">${String(c.rank).padStart(2,'0')}${c.tied?'<small>并列</small>':''}</span>${portrait(hero(c.hero_id))}<span class=\"rank-copy\"><span class=\"rank-name-line\"><span class=\"rank-name\">${esc(c.name)}</span>${state.selected_hero_id===c.hero_id?'<span class=\"rank-tag\">已选定</span>':`<span class=\"rank-tag ${c.group===2?'unknown':c.group===3||c.group===1?'risk':''}\">${c.positive_count?c.positive_count+' 项针对':c.risk_count?c.risk_count+' 项风险':'待更多依据'}</span>`}</span><span class=\"lane-tags\">${c.lanes.map(esc).join(\" · \")}</span>${heroStatsLabel(c.hero_id)}<span class=\"rank-reason\">${esc(c.reason)}</span></span><span class=\"rank-arrow\" aria-hidden=\"true\">›</span></button>`;}).join('')||(query?'<div class=\"empty-state\"><h3>结果中没有这位英雄</h3><p>可以清除搜索，或在「我的选择」中查看其他英雄。</p></div>':'<div class=\"empty-state\"><h3>暂未命中明确的推荐或风险关系</h3><p>继续补充敌方阵容，或在「我的选择」中手动查看英雄。我们不会用缺少依据的结果填满列表。</p></div>');\n}\n\nfunction evidenceContent(){\n  const a=detail.assessment;\n  const block=(key,title,empty)=>`<section class=\"evidence-section ${key}\"><h4><span></span>${title} <span class=\"small-label\">${a[key].length}</span></h4>${a[key].length?a[key].map(r=>`<div class=\"evidence-entry\"><strong>${esc(r.enemy_name)}</strong>${esc(r.summary)}</div>`).join(''):`<p class=\"muted-note\">${empty}</p>`}</section>`;\n  const refs=[...detail.sources];for(const r of [...a.advantages,...a.risks,...a.pending])for(const url of r.urls||[])if(!refs.some(s=>s.url===url))refs.push({title:'官方英雄关系',url});\n  return block('advantages','可以针对','当前阵容没有已收录的直接针对关系。')+block('risks','留意风险','没有已收录的直接被克制关系；仍需留意技能威胁。')+(a.pending.length?block('pending','尚未确认的信息',''):'')+`<details class=\"score-box\"><summary>查看排序计算方式</summary>本轮规则得分 <strong>${a.score}</strong><br>优势 ${a.positive_count} × 2 − 风险 ${a.risk_count} × 3<br>先分档，再比较得分。分数不代表胜率。</details>`+sourceLinks(refs);\n}\nfunction buildsContent(){if(!detail.builds.length)return '<p>当前分路暂无可用的完整出装资料。</p>'+sourceLinks(detail.sources);const b=detail.builds.find(b=>b.option===buildOption)||detail.builds[0];return `<div class=\"build-switch\" role=\"group\" aria-label=\"出装方案\">${detail.builds.map(x=>`<button data-build=\"${x.option}\" class=\"${x.option===b.option?'active':''}\" aria-pressed=\"${x.option===b.option}\">${esc(x.label)}</button>`).join('')}</div><ol class=\"build-items\">${b.items.map((i,j)=>`<li><span class=\"item-number\">${String(j+1).padStart(2,'0')}</span><div class=\"item-copy\"><strong>${esc(i.name)}</strong><p>${esc(i.summary)}</p></div></li>`).join('')}</ol><p class=\"build-note\">${esc(b.source_note)}。${esc(detail.build_selection_note)} ${detail.notes.map(esc).join(' ')}</p>${detail.conditional_advice.length?`<details class=\"source-list\"><summary>按条件考虑调整</summary>${detail.conditional_advice.map(a=>`<p>${esc(a.condition)}时可考虑${esc(a.item_name)}。${esc(a.tradeoff)}</p>`).join('')}<p>需结合实际局势；当前不会自动替换装备。</p></details>`:''}${sourceLinks(detail.sources)}`;}\nfunction tacticsContent(){return [['early_game','对线与发育'],['key_timings','抓住关键时机'],['teamfight','团战怎么打'],['risks','需要注意']].map(([key,label],i)=>`<section class=\"tactic-block\"><h4><span class=\"tactic-index\">0${i+1}</span>${label}</h4>${detail.tactics[key].map(t=>`<p>${esc(t)}</p>`).join('')}</section>`).join('')+`<details class=\"source-list\"><summary>查看英雄技能依据</summary>${(detail.skills||[]).map(s=>`<p><strong>${esc(s.name)}</strong> ${esc(s.description)}</p>`).join('')}</details>`+sourceLinks(detail.sources);}\nfunction chatContent(){\n  if(state.selected_hero_id!==detail.hero.hero_id)return '<div class=\"chat-intro\">先选定这位英雄，再围绕本局阵容追问。</div><button class=\"secondary-button\" data-confirm=\"'+detail.hero.hero_id+'\">选定'+esc(detail.hero.name)+'</button>';\n  const history=state.chats.filter(m=>m.hero_id===state.selected_hero_id);\n  return `<p class=\"chat-intro\">围绕 ${esc(detail.hero.name)}（${esc(state.selected_lane)}）和当前敌方阵容回答。<br>当前使用${$('qa-status').textContent.includes('AI')?'AI 问答，结合本局资料分析':'资料问答'}。</p><div class=\"suggestions\">${['为什么推荐这个英雄？','针对敌方阵容，我该怎么走位？','面对本局阵容，应该选哪套出装？'].map(q=>`<button data-question=\"${esc(q)}\" ${asking?'disabled':''}>${esc(q)}</button>`).join('')}</div><div id=\"chat-history\">${history.map(m=>`<div class=\"chat-message ${m.role}\">${answerContent(m)}${m.role==='assistant'?`<div class=\"chat-meta\">${m.mode==='model'?'AI 综合分析':m.mode==='out_of_scope'?'问题范围提示':'资料参考'} · ${esc(m.enemy_names.join('、')||'敌方未选')}${m.hero_lane?' · '+esc(m.hero_lane):''}${m.revision!==state.revision?'<br><span class=\"old-context\">旧阵容回答（或分路已变），仅供历史参考</span>':''}</div>${m.sources?.length?sourceLinks(m.sources):''}`:''}</div>`).join('')}</div>${asking?'<p class=\"chat-wait\" role=\"status\">正在查询相关资料；需要时会联网补充…</p>':''}<form id=\"ask-form\" class=\"chat-input\"><input id=\"question\" placeholder=\"问问选人依据、出装或打法…\" maxlength=\"800\" aria-label=\"输入追问\" ${asking?'disabled':''}><button type=\"submit\" aria-label=\"发送追问\" ${asking?'disabled':''}>↑</button></form>`;\n}\nfunction renderDetail(){\n  const area=$('detail-content');$('detail-state').textContent=state.selected_hero_id?'已选 '+shortName(hero(state.selected_hero_id)):'尚未选定';\n  if(!state.inspected_hero_id){area.innerHTML='<div class=\"detail-placeholder\"><span class=\"outline-icon\" aria-hidden=\"true\">◇</span><h3>每个选择，都有自己的打法</h3><p>点击推荐列表中的英雄，<br>看看依据、出装和上场思路。</p></div>';return;}\n  if(!detail||detail.hero.hero_id!==state.inspected_hero_id){area.innerHTML=guideError?`<div class=\"inline-error\">${esc(guideError)}<button data-retry-guide>重试</button></div>`:'<div class=\"loading-line\">正在读取英雄资料…</div>';return;}\n  const selected=state.selected_hero_id===detail.hero.hero_id;\n  area.innerHTML=`<div class=\"detail-hero\">${portrait(detail.hero)}<div><h3>${esc(detail.hero.name)}</h3><p>${esc(detail.positioning)}</p></div></div><div class=\"hero-lane-picker\"><span>本局使用分路</span>${detail.available_lanes.map(l=>`<button data-hero-lane=\"${esc(l)}\" aria-pressed=\"${l===detail.active_lane}\" class=\"${l===detail.active_lane?'active':''}\">${esc(l)}</button>`).join('')}</div>${detail.review_note?`<p class=\"review-note\">${esc(detail.review_note)}</p>`:''}<div class=\"confirm-wrap\"><button class=\"primary-button ${selected?'selected':''}\" data-${selected?'unselect':'confirm'}=\"${detail.hero.hero_id}\"><span>${selected?'✓ 已选定 · 撤销选择':'选定 '+esc(detail.hero.name)}</span><span>${selected?'↶':'→'}</span></button><p class=\"selection-hint\">${selected?'继续补齐敌方，已选英雄保持不变':'选择由你决定，排名仅供参考'}</p></div><div class=\"detail-tabs\" role=\"tablist\" aria-label=\"英雄资料栏目\">${[['evidence','选择依据'],['builds','出装'],['tactics','打法'],['chat','追问']].map(([id,label])=>`<button role=\"tab\" aria-selected=\"${detailTab===id}\" class=\"${detailTab===id?'active':''}\" data-tab=\"${id}\">${label}</button>`).join('')}</div><div class=\"tab-body\" role=\"tabpanel\">${detailTab==='evidence'?evidenceContent():detailTab==='builds'?buildsContent():detailTab==='tactics'?tacticsContent():chatContent()}</div>`;\n}\n\nasync function updateRanking(){\n  const token=++rankToken;rankController?.abort();rankController=new AbortController();\n  $('rank-error').hidden=true;\n  if(!state.enemy_ids.length){ranking=null;analysisContext=null;$('rank-list').classList.remove('loading');renderRanking();renderAnalysis();return;}\n  const ctx=context();$('rank-status').textContent='阵容已变化 · 正在更新';$('rank-list').classList.add('loading');\n  if(!ranking)renderRanking();\n  try {const r=await api('recommend',ctx,rankController.signal);if(token!==rankToken||r.revision!==state.revision)return;ranking=r;analysisContext=ctx;renderRanking();scheduleAnalysis(ctx);}\n  catch(e){if(e.name!=='AbortError'&&token===rankToken){ranking=null;$('rank-list').innerHTML='';$('rank-status').textContent='本轮推荐暂未获取';$('rank-error').hidden=false;$('rank-error').innerHTML=esc(e.message)+'<button data-retry-rank>重试</button>';}}\n  finally{if(token===rankToken)$('rank-list').classList.remove('loading');}\n}\nasync function loadDetail(id){\n  const token=++guideToken;guideController?.abort();guideController=new AbortController();detail=null;guideError='';renderDetail();\n  try{const r=await api('guide',{...context(),hero_id:id,hero_lane:state.inspected_lane||matchingLanes(id)[0]},guideController.signal);if(token!==guideToken||r.revision!==state.revision||id!==state.inspected_hero_id)return;detail=r;if(buildOption===null)buildOption=r.recommended_option;renderDetail();}\n  catch(e){if(e.name!=='AbortError'&&token===guideToken){guideError=e.message;renderDetail();}}\n}\nfunction invalidateAnalysis(){analysisToken++;analysisController?.abort();clearTimeout(analysisTimer);analysisState=null;analysisError='';}\nfunction renderAnalysis(){\n  $('analysis-card').hidden=!state.enemy_ids.length;\n  if(!state.enemy_ids.length)return;\n  $('analysis-mode').textContent=analysisState?(analysisState.mode==='model'?'AI 分析':'资料参考'):analysisError?'暂未完成':'整理中';\n  if(analysisError){$('analysis-content').innerHTML=`<p>${esc(analysisError)}</p><button class=\"secondary-button\" data-retry-analysis>重试分析</button>`;return;}\n  if(!analysisState){$('analysis-content').innerHTML='<p class=\"analysis-wait\">正在结合敌方技能整理建议…排序已可使用。</p>';return;}\n  const t=analysisState.team;\n  $('analysis-content').innerHTML=answerContent(analysisState)+`<p class=\"analysis-footnote\">打法建议基于技能资料，不改变下方官方关系排序。</p><details class=\"team-facts\"><summary>查看 ${t.coverage} / ${t.total} 名敌方的技能依据</summary>${t.enemies.map(e=>`<section><strong>${esc(e.name)}</strong><span>${esc(e.tags.filter(t=>!['magic','physical','true_damage'].includes(t.key)).map(t=>t.label).join(' · ')||'查看技能细节')}</span><details><summary>技能说明</summary>${e.skills.map(s=>`<p><b>${esc(s.name)}</b> ${esc(s.description)}</p>`).join('')}</details></section>`).join('')}</details>`+sourceLinks(analysisState.sources);\n}\nfunction scheduleAnalysis(ctx=analysisContext?.revision===state.revision?analysisContext:context()){\n  invalidateAnalysis();const token=analysisToken;renderAnalysis();\n  if(state.enemy_ids.length)analysisTimer=setTimeout(()=>loadAnalysis(ctx,token),350);\n}\nasync function loadAnalysis(ctx,token=analysisToken){\n  const selected=state.selected_hero_id;analysisController=new AbortController();\n  try{const r=await api('analysis',{...ctx,...(selected?{hero_id:selected,hero_lane:state.selected_lane}:{})},analysisController.signal);if(token!==analysisToken||r.revision!==state.revision||selected!==state.selected_hero_id)return;analysisState=r;renderAnalysis();}\n  catch(e){if(e.name!=='AbortError'&&token===analysisToken){analysisError='本局分析暂未完成，推荐排序仍可使用。';renderAnalysis();}}\n}\nfunction changeContext(){\n  state.revision++;invalidateAnalysis();askToken++;askController?.abort();asking=false;persist();renderInput();renderAnalysis();updateRanking();\n  if(state.inspected_hero_id){if(state.enemy_ids.includes(state.inspected_hero_id)||state.excluded_ids.includes(state.inspected_hero_id)){state.inspected_hero_id=state.selected_hero_id;state.inspected_lane=state.selected_lane;detail=null;persist();}\n    if(state.inspected_hero_id)loadDetail(state.inspected_hero_id);else renderDetail();\n  }else renderDetail();\n}\nfunction addEnemy(id){\n  if(state.enemy_ids.includes(id)){state.enemy_ids=state.enemy_ids.filter(x=>x!==id);changeContext();return;}\n  if(state.enemy_ids.length>=5){toast('敌方已满5名，先移除一名再添加。');return;}\n  if(id===state.selected_hero_id){toast('这是你已选定的英雄，请先撤销己方选择。');return;}\n  if(state.excluded_ids.includes(id)){toast('请先从不可选列表恢复该英雄。');return;}\n  state.enemy_ids.push(id);changeContext();\n}\nfunction demo(){\n  if(!catalog)return;\n  const list=['112','169','153'].filter(id=>id!==state.selected_hero_id&&!state.excluded_ids.includes(id));\n  state.enemy_ids=list;changeContext();toast('已载入示例：'+list.map(id=>hero(id).name).join('、'));\n}\nfunction inspect(id){if(!candidateIds.includes(id))return;state.inspected_hero_id=id;state.inspected_lane=id===state.selected_hero_id?state.selected_lane:matchingLanes(id)[0];buildOption=null;detailTab='evidence';persist();renderRanking();loadDetail(id);if(innerWidth<1230)$('detail-panel').scrollIntoView({behavior:'smooth',block:'start'});}\nfunction confirm(id){if(!candidateIds.includes(id)||state.enemy_ids.includes(id)||state.excluded_ids.includes(id)){toast('该英雄当前不可选。');return;}if(state.selected_hero_id!==id){askToken++;askController?.abort();asking=false;}state.selected_hero_id=id;state.selected_lane=state.inspected_lane||matchingLanes(id)[0];state.inspected_hero_id=id;detailTab='builds';persist();renderInput();renderRanking();renderDetail();scheduleAnalysis();toast('已选定'+hero(id).name+'，可继续补齐敌方阵容。');}\nasync function ask(question){\n  const q=question.trim();if(!q||asking)return;\n  const id=state.selected_hero_id;if(!id){toast('请先选定你的英雄。');return;}\n  const ctx=context(),token=++askToken;askController?.abort();askController=new AbortController();\n  const enemy_names=ctx.enemy_ids.map(id=>hero(id).name);\n  const history=state.chats.filter(m=>m.hero_id===id&&m.revision===ctx.revision).slice(-6).map(m=>({role:m.role,content:m.content.slice(0,1500)}));\n  state.chats.push({role:'user',answer_version:2,content:q,hero_id:id,hero_lane:state.selected_lane,revision:ctx.revision,enemy_names});state.chats=state.chats.slice(-30);asking=true;renderDetail();persist();\n  try{const result=await api('ask',{...ctx,hero_id:id,hero_lane:state.selected_lane,question:q,history},askController.signal);if(token!==askToken||result.revision!==state.revision||id!==state.selected_hero_id)return;\n    state.chats.push({role:'assistant',content:result.answer,mode:result.mode,details:result.details,citation_map:result.citation_map,research:result.research,fallback_reason:result.fallback_reason,answer_version:3,sources:result.sources,hero_id:id,hero_lane:state.selected_lane,revision:ctx.revision,enemy_names});if(result.fallback_reason)toast(result.fallback_reason);\n  }catch(e){if(e.name!=='AbortError'&&token===askToken)toast(e.message);}\n  finally{if(token===askToken){asking=false;persist();renderDetail();const box=document.querySelector('.tab-body');if(box&&detailTab==='chat')box.scrollTop=box.scrollHeight;}}\n}\nfunction reset(){if(!catalog)return;invalidateAnalysis();analysisContext=null;rankToken++;guideToken++;askToken++;rankController?.abort();guideController?.abort();askController?.abort();asking=false;state={lanes:[...state.lanes],selected_lane:null,inspected_lane:null,enemy_ids:[],excluded_ids:[],selected_hero_id:null,inspected_hero_id:null,revision:state.revision+1,chats:[]};ranking=null;detail=null;detailTab='evidence';['enemy-search','exclude-search','result-search','manual-search'].forEach(id=>$(id).value='');$('rank-error').hidden=true;$('rank-list').classList.remove('loading');persist();renderInput();renderRanking();renderDetail();renderAnalysis();toast('已开始新的一局。');}\n\ndocument.addEventListener('click',e=>{\n  const b=e.target.closest('button');if(!b||b.disabled||!catalog)return;\n  const d=b.dataset;\n  if(d.lane)toggleLane(d.lane);\n  else if(d.heroLane)chooseHeroLane(d.heroLane);\n  else if(d.addEnemy)addEnemy(d.addEnemy);\n  else if(d.removeEnemy){state.enemy_ids=state.enemy_ids.filter(x=>x!==d.removeEnemy);changeContext();}\n  else if(d.exclude){if(d.exclude===state.selected_hero_id)return;state.excluded_ids.push(d.exclude);changeContext();}\n  else if(d.removeExcluded){state.excluded_ids=state.excluded_ids.filter(x=>x!==d.removeExcluded);changeContext();}\n  else if(d.inspect)inspect(d.inspect);\n  else if(d.confirm)confirm(d.confirm);\n  else if(d.unselect){state.selected_hero_id=null;state.selected_lane=null;askToken++;askController?.abort();asking=false;persist();renderInput();renderRanking();renderDetail();scheduleAnalysis();}\n  else if(d.tab){detailTab=d.tab;renderDetail();}\n  else if(d.build){buildOption=Number(d.build);renderDetail();}\n  else if(d.question)ask(d.question);\n  else if('demo' in d)demo();\n  else if('retryAnalysis' in d)scheduleAnalysis();\n  else if('retryRank' in d)updateRanking();\n  else if('retryGuide' in d)loadDetail(state.inspected_hero_id);\n});\ndocument.addEventListener('submit',e=>{if(e.target.id==='ask-form'){e.preventDefault();ask($('question').value);}});\n$('manual-search').addEventListener('input',renderInput);\n$('enemy-search').addEventListener('input',renderInput);$('exclude-search').addEventListener('input',renderInput);$('result-search').addEventListener('input',renderRanking);\n$('demo').addEventListener('click',demo);$('reset').addEventListener('click',reset);\ndocument.addEventListener('keydown',e=>{if(e.key==='/'&&!['INPUT','TEXTAREA'].includes(document.activeElement.tagName)){e.preventDefault();$('enemy-search').focus();}});\n\nasync function refreshHeroStats(){\n  try{\n    const snapshot=await api('hero-stats');\n    if(snapshot?.heroes && JSON.stringify(snapshot)!==JSON.stringify(catalog.hero_stats)){\n      catalog.hero_stats=snapshot;\n      if(ranking)renderRanking();\n    }\n  }catch{/* Keep the last successful snapshot. */}\n  finally{setTimeout(refreshHeroStats,60_000);}\n}\n\nasync function boot(){\n  try{const [c,h]=await Promise.all([api('catalog'),api('health')]);catalog=c;heroes=new Map(c.heroes.map(h=>[h.hero_id,h]));refreshPool();\n    try{const old=JSON.parse(localStorage.getItem(STORE));if(old&&Array.isArray(old.enemy_ids)&&Array.isArray(old.excluded_ids)){\n      state.lanes=Array.isArray(old.lanes)?c.lanes.filter(l=>old.lanes.includes(l)):['中路'];if(!state.lanes.length)state.lanes=['中路'];refreshPool();\n      state.enemy_ids=[...new Set(old.enemy_ids)].filter(id=>heroes.has(id)).slice(0,5);\n      state.excluded_ids=[...new Set(old.excluded_ids)].filter(id=>heroes.has(id)&&!state.enemy_ids.includes(id));\n      const valid=id=>candidateIds.includes(id)&&!state.enemy_ids.includes(id)&&!state.excluded_ids.includes(id);\n      state.selected_hero_id=valid(old.selected_hero_id)?old.selected_hero_id:null;\n      state.inspected_hero_id=valid(old.inspected_hero_id)?old.inspected_hero_id:state.selected_hero_id;\n      state.selected_lane=matchingLanes(state.selected_hero_id).includes(old.selected_lane)?old.selected_lane:matchingLanes(state.selected_hero_id)[0]||null;\n      state.inspected_lane=matchingLanes(state.inspected_hero_id).includes(old.inspected_lane)?old.inspected_lane:matchingLanes(state.inspected_hero_id)[0]||null;\n      state.revision=Number.isSafeInteger(old.revision)&&old.revision>=0&&old.revision<Number.MAX_SAFE_INTEGER-100?old.revision:0;\n      state.chats=Array.isArray(old.chats)?old.chats.filter(m=>m&&['user','assistant'].includes(m.role)&&typeof m.content==='string'&&m.content.length<=2500&&Array.isArray(m.enemy_names)&&(!m.sources||Array.isArray(m.sources))).slice(-30):[];\n    }}catch{/* Invalid persisted state is ignored. */}\n    $('qa-status').textContent=h.qa_mode==='model'?'AI 问答已启用':'资料问答';$('data-label').textContent=c.metadata.label;$('roster-label').textContent=`五分路 · ${c.heroes.length} 位英雄`;\n    renderInput();renderRanking();renderDetail();updateRanking();if(state.inspected_hero_id)loadDetail(state.inspected_hero_id);\n    refreshHeroStats();\n  }catch(e){$('boot-error').hidden=false;$('boot-error').textContent='初始化失败：'+e.message+' 请刷新页面重试。';}\n}\nboot();\n","type":"text/javascript; charset=utf-8"}};
 class ApiError extends Error {
   constructor(message, status = 400, code = 'INVALID_INPUT') { super(message); this.status = status; this.code = code; }
 }
@@ -44316,7 +45118,7 @@ function createEngine(data) {
     const chosen=selectedLanes(input);
     if(!Array.isArray(chosen)||!chosen.length||chosen.length>lanes.length||new Set(chosen).size!==chosen.length||chosen.some(l=>!lanes.includes(l)))throw new ApiError('请选择1至5个不重复的有效分路。');
     if (!Number.isSafeInteger(input.revision) || input.revision < 0) throw new ApiError('本轮阵容版本无效，请刷新后重试。');
-    for (const [key,max] of [['enemy_ids',5],['excluded_ids',133]]) {
+    for (const [key,max] of [['enemy_ids',5],['excluded_ids',heroes.size]]) {
       if (!Array.isArray(input[key]) || input[key].length > max) throw new ApiError(key === 'enemy_ids' ? '敌方最多选择5名英雄。' : '不可选列表格式有误。');
       if (new Set(input[key]).size !== input[key].length) throw new ApiError('不能重复添加同一名英雄。');
       if (input[key].some(id => typeof id !== 'string' || !heroes.has(id))) throw new ApiError('存在无法识别的英雄，请重新选择。');
@@ -44524,7 +45326,7 @@ function createEngine(data) {
     else answer='现有资料还不足以回答这个问题。可以继续问英雄比较、阵容威胁、出装或打法。';
     return {...meta(input.revision),answer:answer.trim(),mode:'knowledge',sources:evidence.sources,answer_version:2,suggestions:['为什么推荐这个英雄？','针对敌方阵容，我该怎么走位？','面对本局阵容，应该选哪套出装？']};
   }
-  return {validate,recommend,guide,ask,assessment,analysis,retrieval,changes,catalog:()=>({ ...data.metadata,heroes:data.heroes,lanes,lane_hero_ids:data.lane_hero_ids,mid_ids:data.mid_ids,metadata:data.metadata })};
+  return {validate,recommend,guide,ask,assessment,analysis,retrieval,changes,catalog:()=>({ ...data.metadata,heroes:data.heroes,lanes,lane_hero_ids:data.lane_hero_ids,mid_ids:data.mid_ids,metadata:data.metadata,hero_stats:data.hero_stats })};
 }
 
 // Retrieval helpers: the search provider is fixed; no direct arbitrary-URL fetch.
@@ -44532,7 +45334,7 @@ function questionRoute(input,data){
   const q=input.question.trim();
   const unrelated=/天气|股票|基金|彩票|做饭|菜谱|减肥|诊断|写代码|编程|Python|JavaScript|数学题|翻译英文|旅游|机票|恋爱|历史故事|真实历史|美国总统|宇宙|量子/i;
   if(unrelated.test(q))return {scope:'outside',search:false};
-  const game=/王者|英雄|出装|装备|铭文|技能|打野|中路|发育路|对抗路|游走|团战|对线|走位|站位|法术|法防|物防|魔抗|护甲|经济|金币|上分|段位|皮肤|赛季|版本|更新|削弱|加强|排位|匹配|辅助|射手|法师|刺客|兵线|红蓝|buff|峡谷|KPL|战队|赛事|举报|队友|信誉|战令|水晶|点券|钻石|碎片|护卫队|鹰眼|体验服|开局|刷野|反野|发育|支援|惩击|暴君|主宰|连招|伤害|打不动|被秒|续航|帽子|圣杯|面具|辉月|复活甲|怎么买|先买/i;
+  const game=/王者|英雄|出装|装备|铭文|技能|打野|中路|发育路|对抗路|游走|团战|对线|走位|站位|法术|法防|物防|魔抗|护甲|经济|金币|上分|段位|皮肤|赛季|版本|更新|削弱|加强|排位|匹配|辅助|射手|法师|刺客|兵线|红蓝|buff|峡谷|KPL|战队|赛事|举报|队友|信誉|战令|水晶|点券|钻石|碎片|护卫队|鹰眼|体验服|开局|刷野|反野|发育|支援|惩击|暴君|主宰|连招|伤害|打不动|被秒|续航|帽子|圣杯|面具|辉月|复活甲|怎么买|先买|敌方|阵容|前期|后期|打法|节奏/i;
   const named=data.heroes.some(h=>[h.name,...h.aliases].some(n=>q.includes(n)));
   const follow=/^(那|所以|还有|为什么|怎么|该|这|他|她)|更好|合适|推荐/.test(q)&&input.history?.some(m=>m.role==='user'&&(game.test(m.content)||data.heroes.some(h=>m.content.includes(h.name))));
   const local=/为什么推荐|推荐依据|排序|排名|得分|为什么不选|为何不选|这两套.*区别/.test(q);
@@ -44687,9 +45489,10 @@ export async function handleRequest(request, env={}) {
   try {
     if (path.startsWith('/api/v1/')) {
       if (request.headers.get('origin') && request.headers.get('origin')!==url.origin) throw new ApiError('不支持跨站请求。',403,'ORIGIN_NOT_ALLOWED');
-      if (['/api/v1/health','/api/v1/catalog'].includes(path)) {
+      if (['/api/v1/health','/api/v1/catalog','/api/v1/hero-stats'].includes(path)) {
         if(request.method!=='GET') throw new ApiError('请使用GET。',405,'METHOD_NOT_ALLOWED');
         if(path.endsWith('health'))return jsonResponse({status:'ok',qa_mode:configured(env)?'model':'knowledge',hero_count:DATA.heroes.length,mid_count:DATA.mid_ids.length,lane_count:DATA.lanes.length,...DATA.metadata});
+        if(path.endsWith('/hero-stats'))return jsonResponse(DATA.hero_stats ?? null);
         return jsonResponse(engine.catalog());
       }
       if (!['/api/v1/recommend','/api/v1/guide','/api/v1/ask','/api/v1/analysis'].includes(path))throw new ApiError('接口不存在。',404,'NOT_FOUND');

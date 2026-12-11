@@ -22,8 +22,8 @@ test('mixed evidence with net zero score still qualifies',()=>{
 test('no matching evidence produces a distinct empty state without filler candidates',()=>{
   const r=fixture([]).recommend(input({enemy_ids:['4'],hero_id:undefined}));assert.equal(r.state,'no_evidence');assert.deepEqual(r.candidates,[]);assert.equal(r.hidden_count,3);
 });
-test('all 133 enemy profiles retain skill descriptions and traceable official provenance',()=>{
-  assert.equal(data.profiles.length,133);assert.equal(new Set(data.profiles.map(p=>p.hero_id)).size,133);
+test('all 134 enemy profiles retain skill descriptions and traceable official provenance',()=>{
+  assert.equal(data.profiles.length,134);assert.equal(new Set(data.profiles.map(p=>p.hero_id)).size,134);
   for(const p of data.profiles){assert.ok(p.skills.length>=3,p.name);assert.match(p.source.url,/^https:\/\/pvp\.qq\.com\//);assert.match(p.provenance.sha256,/^[a-f0-9]{64}$/);for(const tag of p.tags)for(const evidence of tag.evidence)assert.ok(p.skills.some(s=>s.name===evidence.skill_name&&s.description.includes(evidence.evidence)),p.name);}
 });
 test('screenshot question retrieves unlisted Xiaoqiao with her own guide and exact assessment',()=>{

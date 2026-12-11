@@ -26,7 +26,7 @@
         <div class="input-note"><span aria-hidden="true">ⓘ</span> 可随选人进度补齐敌方。只有已知阵容参与本轮分析。</div>
       </aside>
       <section class="results-column" id="results" aria-label="英雄推荐">
-        <section id="analysis-card" class="panel analysis-panel" aria-label="本局阵容分析" hidden><div class="panel-heading"><h2><span aria-hidden="true">✦</span> 本局分析</h2><span id="analysis-mode" class="small-label">整理中</span></div><div id="draft-change" class="draft-change" hidden></div><div id="analysis-content" aria-live="polite"></div></section>
+        <section id="analysis-card" class="panel analysis-panel" aria-label="本局阵容分析" hidden><div class="panel-heading"><h2><span aria-hidden="true">✦</span> 本局分析</h2><span id="analysis-mode" class="small-label">整理中</span></div><div id="analysis-content" aria-live="polite"></div></section>
         <div class="panel result-panel"><div class="panel-heading"><h2><span class="step">02</span>推荐与风险</h2><span id="result-count" class="count-pill">等待敌方选择</span></div><div class="result-toolbar"><div id="rank-status" role="status" aria-live="polite">等待敌方首个选择</div><label class="result-search"><span aria-hidden="true">⌕</span><input id="result-search" placeholder="搜索结果中的英雄" aria-label="搜索推荐英雄"></label></div><p id="evidence-filter-note" class="evidence-filter-note">仅展示有明确推荐依据或风险的英雄。</p><div id="rank-error" class="inline-error" hidden></div><div id="rank-list"></div></div>
         <details class="method-note"><summary>这份推荐如何产生？ <span>↗</span></summary><p>仅展示“有针对依据、优劣并存、有明确风险”的英雄。没有已确认关系的英雄不会进入结果列表，只有待核关系的也不展示；不代表这些英雄不能选。</p><p>排序先比较上述分组，再按优势 × 2 − 风险 × 3 排序。同档同分显示并列。分数不是胜率，也不包含熟练度。技能分析不改变官方关系排序。</p><p id="data-label"></p></details>
       </section>

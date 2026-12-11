@@ -1918,6 +1918,20 @@
         "中路"
       ],
       "lane_review_status": "project_draft"
+    },
+    {
+      "hero_id": "646",
+      "name": "刀锋宝贝",
+      "slug": "daofengbaobei",
+      "aliases": [],
+      "role": "刺客",
+      "avatar": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/646/646.jpg",
+      "source_url": "https://pvp.qq.com/web201605/herodetail/daofengbaobei.shtml",
+      "is_mid": false,
+      "lanes": [
+        "打野"
+      ],
+      "lane_review_status": "project_draft"
     }
   ],
   "mid_ids": [
@@ -8878,6 +8892,58 @@
       ],
       "urls": [
         "https://pvp.qq.com/web201605/herodetail/yuanliuzhizi_support.shtml"
+      ],
+      "pending": false,
+      "flags": []
+    },
+    {
+      "id": "646>112",
+      "from": "646",
+      "to": "112",
+      "summaries": [
+        "鲁班七号缺少位移，刀锋宝贝的突进能威胁其输出位置。"
+      ],
+      "urls": [
+        "https://pvp.qq.com/web201605/herodetail/daofengbaobei.shtml"
+      ],
+      "pending": false,
+      "flags": []
+    },
+    {
+      "id": "646>125",
+      "from": "646",
+      "to": "125",
+      "summaries": [
+        "元歌身板较脆，刀锋宝贝的爆发可在切入后形成击杀威胁。"
+      ],
+      "urls": [
+        "https://pvp.qq.com/web201605/herodetail/daofengbaobei.shtml"
+      ],
+      "pending": false,
+      "flags": []
+    },
+    {
+      "id": "156>646",
+      "from": "156",
+      "to": "646",
+      "summaries": [
+        "张良的大招能限制刀锋宝贝进场和收割。"
+      ],
+      "urls": [
+        "https://pvp.qq.com/web201605/herodetail/daofengbaobei.shtml"
+      ],
+      "pending": false,
+      "flags": []
+    },
+    {
+      "id": "150>646",
+      "from": "150",
+      "to": "646",
+      "summaries": [
+        "韩信能用大招减伤应对爆发，也能靠位移拉开距离。"
+      ],
+      "urls": [
+        "https://pvp.qq.com/web201605/herodetail/daofengbaobei.shtml"
       ],
       "pending": false,
       "flags": []
@@ -31323,6 +31389,142 @@
         ]
       },
       "review_note": "新分路映射与打法为项目初版，待实战校核；官网出装适用版本未确认。"
+    },
+    {
+      "hero_id": "646",
+      "hero_name": "刀锋宝贝",
+      "lane": "打野",
+      "official_build_options": [
+        {
+          "option": 1,
+          "item_ids": [
+            "1533",
+            "1422",
+            "1137",
+            "1134",
+            "1138",
+            "1127"
+          ],
+          "source_kind": "official",
+          "source_note": "官网英雄基础方案（未确认适用游戏版本）"
+        },
+        {
+          "option": 2,
+          "item_ids": [
+            "1533",
+            "1422",
+            "1137",
+            "11311",
+            "1138",
+            "1127"
+          ],
+          "source_kind": "official",
+          "source_note": "官网英雄基础方案（未确认适用游戏版本）"
+        }
+      ],
+      "adjustments": [],
+      "sources": [
+        {
+          "source_id": "hero_646",
+          "title": "刀锋宝贝官网英雄详情",
+          "url": "https://pvp.qq.com/web201605/herodetail/daofengbaobei.shtml",
+          "source_type": "official"
+        }
+      ],
+      "lane_variants": {
+        "打野": {
+          "positioning": "刺客 · 打野",
+          "build_options": [
+            {
+              "option": 1,
+              "item_ids": [
+                "1533",
+                "1422",
+                "1137",
+                "1134",
+                "1138",
+                "1127"
+              ],
+              "source_kind": "official",
+              "source_note": "官网英雄基础方案（未确认适用游戏版本）"
+            },
+            {
+              "option": 2,
+              "item_ids": [
+                "1533",
+                "1422",
+                "1137",
+                "11311",
+                "1138",
+                "1127"
+              ],
+              "source_kind": "official",
+              "source_note": "官网英雄基础方案（未确认适用游戏版本）"
+            }
+          ],
+          "tactics": {
+            "early_game": [
+              "利用清野积累被动印记，结合队友和兵线位置选择抓人机会。"
+            ],
+            "key_timings": [
+              "留意被动层数和目标血量，规划下一次技能施放。"
+            ],
+            "teamfight": [
+              "等敌方关键控制交出后再进场，优先寻找可安全收割的目标。"
+            ],
+            "risks": [
+              "突进后没有达成收割时，留意敌方反打和退场路线。"
+            ]
+          },
+          "review_note": "官网出装，打法为项目整理，待实战校核。",
+          "review_status": "project_draft"
+        }
+      },
+      "positioning": "刺客 · 打野",
+      "build_options": [
+        {
+          "option": 1,
+          "item_ids": [
+            "1533",
+            "1422",
+            "1137",
+            "1134",
+            "1138",
+            "1127"
+          ],
+          "source_kind": "official",
+          "source_note": "官网英雄基础方案（未确认适用游戏版本）"
+        },
+        {
+          "option": 2,
+          "item_ids": [
+            "1533",
+            "1422",
+            "1137",
+            "11311",
+            "1138",
+            "1127"
+          ],
+          "source_kind": "official",
+          "source_note": "官网英雄基础方案（未确认适用游戏版本）"
+        }
+      ],
+      "tactics": {
+        "early_game": [
+          "利用清野积累被动印记，结合队友和兵线位置选择抓人机会。"
+        ],
+        "key_timings": [
+          "留意被动层数和目标血量，规划下一次技能施放。"
+        ],
+        "teamfight": [
+          "等敌方关键控制交出后再进场，优先寻找可安全收割的目标。"
+        ],
+        "risks": [
+          "突进后没有达成收割时，留意敌方反打和退场路线。"
+        ]
+      },
+      "review_note": "官网出装，打法为项目整理，待实战校核。",
+      "review_status": "project_draft"
     }
   ],
   "items": [
@@ -44101,6 +44303,62 @@
         "tag_method": "keyword_index_v1",
         "review_status": "extracted_not_gameplay_reviewed"
       }
+    },
+    {
+      "hero_id": "646",
+      "name": "刀锋宝贝",
+      "skills": [
+        {
+          "name": "刺杀",
+          "description": "击杀英雄获得两层印记，助攻或击杀野怪、小兵获得一层，叠满三层后下次施放的技能不进入冷却。"
+        },
+        {
+          "name": "半月斩",
+          "description": "对周围敌人造成物理伤害，命中多个目标会增伤，同时获得短暂护盾和逐渐衰减的移速。"
+        },
+        {
+          "name": "掷刀术",
+          "description": "投刀造成物理伤害，对首个命中目标增伤并减速，命中后获得可以叠加的攻速和暴击率。"
+        },
+        {
+          "name": "暗杀术",
+          "description": "突进并标记敌人，重复命中已标记目标时附加已损生命值真实伤害。攻击标记目标可缩短其他技能冷却，目标死亡时可以刷新大招。"
+        }
+      ],
+      "tags": [
+        {
+          "key": "mobility",
+          "label": "位移技能",
+          "evidence": [
+            {
+              "skill_name": "暗杀术",
+              "evidence": "突进并标记敌人，重复命中已标记目标时附加已损生命值真实伤害。攻击标记目标可缩短其他技能冷却，目标死亡时可以刷新大招。"
+            }
+          ]
+        },
+        {
+          "key": "physical",
+          "label": "物理伤害",
+          "evidence": [
+            {
+              "skill_name": "半月斩",
+              "evidence": "对周围敌人造成物理伤害，命中多个目标会增伤，同时获得短暂护盾和逐渐衰减的移速。"
+            }
+          ]
+        }
+      ],
+      "source": {
+        "id": "skills_646",
+        "title": "刀锋宝贝·官网技能资料",
+        "url": "https://pvp.qq.com/web201605/herodetail/daofengbaobei.shtml",
+        "kind": "official_skills",
+        "snapshot_date": "2026-12-06"
+      },
+      "provenance": {
+        "review_status": "extracted_not_gameplay_reviewed",
+        "snapshot_file": "daofengbaobei.html",
+        "sha256": "7e1f4ea9c772f360dce7581b8f8c3dfec0e0059fec46e97d674562b8e22dbf7e"
+      }
     }
   ],
   "lanes": [
@@ -44195,7 +44453,8 @@
       "129",
       "128",
       "126",
-      "107"
+      "107",
+      "646"
     ],
     "中路": [
       "138",

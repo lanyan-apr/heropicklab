@@ -7,7 +7,7 @@ const data=JSON.parse(await readFile(new URL('../data/catalog.json',import.meta.
 const engine=createEngine(data),lanes=data.lanes;
 const ctx=(patch={})=>({lanes:['中路'],enemy_ids:['112','153','169'],excluded_ids:[],revision:1,...patch});
 const req=(path,body)=>new Request('http://localhost/api/v1/'+path,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body)});
-test('all heroes have explicit lanes and original mid pool stays unchanged',()=>{assert.equal(data.heroes.length,133);assert.equal(data.mid_ids.length,30);for(const h of data.heroes)assert.ok(h.lanes.length&&h.lanes.every(l=>lanes.includes(l)));assert.deepEqual([...data.lane_hero_ids['中路']].sort(),[...data.mid_ids].sort());});
+test('all heroes have explicit lanes and original mid pool stays unchanged',()=>{assert.equal(data.heroes.length,134);assert.equal(data.mid_ids.length,30);for(const h of data.heroes)assert.ok(h.lanes.length&&h.lanes.every(l=>lanes.includes(l)));assert.deepEqual([...data.lane_hero_ids['中路']].sort(),[...data.mid_ids].sort());});
 for(let mask=1;mask<32;mask++)test('lane union is deduplicated and scored once: '+mask,()=>{
  const selected=lanes.filter((_,i)=>mask&(1<<i)),r=engine.recommend(ctx({lanes:selected}));
  const union=new Map(selected.flatMap(l=>engine.recommend(ctx({lanes:[l]})).candidates).map(c=>[c.hero_id,c]));

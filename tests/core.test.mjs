@@ -10,7 +10,7 @@ const edge=(from,to,pending=false)=>({id:`${from}>${to}`,from,to,pending,summari
 const fixture=edges=>createEngine({metadata:{data_version:'test'},heroes:['1','2','3','4','5','6'].map(hero_id=>({hero_id,name:'英雄'+hero_id,aliases:[]})),mid_ids:['1','2','3','6'],relations:edges,guides:[],items:[]});
 const request=(path,body,opts={})=>new Request('http://localhost/api/v1/'+path,{method:body===undefined?'GET':'POST',headers:body===undefined?{}:{'content-type':'application/json'},body:body===undefined?undefined:JSON.stringify(body),...opts});
 
-test('data contains exactly the approved 30 candidates and 133 enemies',()=>{assert.equal(data.mid_ids.length,30);assert.equal(data.heroes.length,133);assert.equal(new Set(data.mid_ids).size,30);});
+test('data contains exactly the approved 30 candidates and 134 enemies',()=>{assert.equal(data.mid_ids.length,30);assert.equal(data.heroes.length,134);assert.equal(new Set(data.mid_ids).size,30);});
 test('no enemies yields guidance instead of a fabricated advantage ranking',()=>{const r=engine.recommend(input({enemy_ids:[]}));assert.equal(r.state,'awaiting_enemies');assert.deepEqual(r.candidates,[]);});
 test('groups take precedence over numerical score',()=>{const e=fixture([edge('6','4'),edge('1','4'),edge('5','1'),edge('4','3')]);const r=e.recommend(input({enemy_ids:['4','5']}));assert.deepEqual(r.candidates.map(c=>c.hero_id),['6','1','3']);assert.equal(r.candidates[1].score,-1);});
 test('source duplication counts a directed pair only once',()=>{const e=fixture([edge('1','4'),edge('1','4')]);assert.equal(e.recommend(input({enemy_ids:['4']})).candidates[0].positive_count,1);});
@@ -31,7 +31,7 @@ test('rationale is readable and exposes sources without unsolicited formulas',()
 test('build comparison explains item differences',()=>{const a=engine.ask(input({hero_id:'582',question:'这两套出装有什么区别？'}));assert.match(a.answer,/方案一独有/);assert.match(a.answer,/贤者天书/);});
 test('unknown live conditions are not fabricated',()=>{const a=engine.ask(input({hero_id:'142',question:'现在先买什么装备？'}));assert.match(a.answer,/已有装备、金币/);});
 test('unsupported questions return an honest boundary',()=>{const a=engine.ask(input({hero_id:'142',question:'请预测明天彩票号码'}));assert.match(a.answer,/不足以/);});
-test('API health and catalog work without model credentials',async()=>{const h=await(await worker.fetch(request('health'),{})).json();assert.equal(h.qa_mode,'knowledge');assert.equal(h.mid_count,30);const c=await(await worker.fetch(request('catalog'),{})).json();assert.equal(c.heroes.length,133);});
+test('API health and catalog work without model credentials',async()=>{const h=await(await worker.fetch(request('health'),{})).json();assert.equal(h.qa_mode,'knowledge');assert.equal(h.mid_count,30);const c=await(await worker.fetch(request('catalog'),{})).json();assert.equal(c.heroes.length,134);});
 test('API responds with the submitted revision and fresh ranking',async()=>{const r=await worker.fetch(request('recommend',input({revision:97})),{});assert.equal(r.status,200);assert.equal((await r.json()).revision,97);});
 test('API error contract rejects malformed JSON',async()=>{const r=await worker.fetch(request('recommend',undefined,{method:'POST',headers:{'content-type':'application/json'},body:'{'}),{});assert.equal(r.status,400);assert.equal((await r.json()).error.code,'INVALID_INPUT');});
 test('API rejects oversized UTF-8 payloads',async()=>{const r=await worker.fetch(request('ask',{q:'字'.repeat(15000)}),{});assert.equal(r.status,413);});

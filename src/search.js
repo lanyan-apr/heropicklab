@@ -3,7 +3,7 @@ function questionRoute(input,data){
   const q=input.question.trim();
   const unrelated=/天气|股票|基金|彩票|做饭|菜谱|减肥|诊断|写代码|编程|Python|JavaScript|数学题|翻译英文|旅游|机票|恋爱|历史故事|真实历史|美国总统|宇宙|量子/i;
   if(unrelated.test(q))return {scope:'outside',search:false};
-  const game=/王者|英雄|出装|装备|铭文|技能|打野|中路|发育路|对抗路|游走|团战|对线|走位|站位|法术|法防|物防|魔抗|护甲|经济|金币|上分|段位|皮肤|赛季|版本|更新|削弱|加强|排位|匹配|辅助|射手|法师|刺客|兵线|红蓝|buff|峡谷|KPL|战队|赛事|举报|队友|信誉|战令|水晶|点券|钻石|碎片|护卫队|鹰眼|体验服|开局|刷野|反野|发育|支援|惩击|暴君|主宰|连招|伤害|打不动|被秒|续航|帽子|圣杯|面具|辉月|复活甲|怎么买|先买/i;
+  const game=/王者|英雄|出装|装备|铭文|技能|打野|中路|发育路|对抗路|游走|团战|对线|走位|站位|法术|法防|物防|魔抗|护甲|经济|金币|上分|段位|皮肤|赛季|版本|更新|削弱|加强|排位|匹配|辅助|射手|法师|刺客|兵线|红蓝|buff|峡谷|KPL|战队|赛事|举报|队友|信誉|战令|水晶|点券|钻石|碎片|护卫队|鹰眼|体验服|开局|刷野|反野|发育|支援|惩击|暴君|主宰|连招|伤害|打不动|被秒|续航|帽子|圣杯|面具|辉月|复活甲|怎么买|先买|敌方|阵容|前期|后期|打法|节奏/i;
   const named=data.heroes.some(h=>[h.name,...h.aliases].some(n=>q.includes(n)));
   const follow=/^(那|所以|还有|为什么|怎么|该|这|他|她)|更好|合适|推荐/.test(q)&&input.history?.some(m=>m.role==='user'&&(game.test(m.content)||data.heroes.some(h=>m.content.includes(h.name))));
   const local=/为什么推荐|推荐依据|排序|排名|得分|为什么不选|为何不选|这两套.*区别/.test(q);

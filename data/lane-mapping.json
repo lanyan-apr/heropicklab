@@ -1364,6 +1364,16 @@
       "review_status": "project_draft",
       "basis": "原30名中路范围沿用用户确认；其他分路为项目初版映射，非官网职业字段直接映射。",
       "source_url": "https://pvp.qq.com/web201605/herodetail/xiaoqiao.shtml"
+    },
+    {
+      "hero_id": "646",
+      "name": "刀锋宝贝",
+      "lanes": [
+        "打野"
+      ],
+      "review_status": "project_draft",
+      "basis": "按技能的清野、切入和收割能力归入打野，待实战校核。",
+      "source_url": "https://pvp.qq.com/web201605/herodetail/daofengbaobei.shtml"
     }
   ]
 }

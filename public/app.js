@@ -3,7 +3,7 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const STORE='midlane-lab-session-v1';
 let catalog, heroes=new Map(), candidateIds=[], ranking=null, detail=null, rankController, guideController, askController;
 let rankToken=0,guideToken=0,askToken=0,detailTab='evidence',buildOption=null,asking=false,guideError='';
-let analysisState=null,analysisError='',analysisController,analysisToken=0,analysisTimer,lastRankContext=null,analysisContext=null;
+let analysisState=null,analysisError='',analysisController,analysisToken=0,analysisTimer,analysisContext=null;
 let state={lanes:['中路'],selected_lane:null,inspected_lane:null,enemy_ids:[],excluded_ids:[],selected_hero_id:null,inspected_hero_id:null,revision:0,chats:[]};
 const context=()=>({lanes:[...state.lanes],enemy_ids:[...state.enemy_ids],excluded_ids:[...state.excluded_ids],revision:state.revision});
 const hero=id=>heroes.get(id);
@@ -62,6 +62,13 @@ function renderInput(){
   $('exclude-pool').innerHTML=candidateIds.filter(id=>!state.enemy_ids.includes(id)&&!state.excluded_ids.includes(id)&&id!==state.selected_hero_id).filter(id=>[hero(id).name,hero(id).slug].some(s=>s.toLowerCase().includes(exQuery))).map(id=>`<button data-exclude="${id}">+ ${esc(shortName(hero(id)))}</button>`).join('');
 }
 
+function heroStatsLabel(id){
+  const snapshot=catalog.hero_stats;
+  const stats=snapshot?.heroes[id];
+  if(!stats)return '<span class="rank-reason">暂无胜率数据</span>';
+  return `<span class="rank-reason">${esc(snapshot.scope)}总体胜率 ${(stats.winRate*100).toFixed(2)}% · 登场率 ${(stats.showRate*100).toFixed(2)}% · ${esc(snapshot.date)}</span>`;
+}
+
 function renderRanking(){
   if(!catalog)return;
   const list=$('rank-list');
@@ -73,7 +80,7 @@ function renderRanking(){
   $('result-count').textContent=`${positive} 位有针对依据 · ${ranking.candidates.length-positive} 位风险提示`;
   $('evidence-filter-note').textContent=`仅展示有明确关系的英雄；${ranking.hidden_count||0} 位暂未命中关系，已隐藏。未上榜不代表不能选。`;
   $('rank-status').textContent=`已根据 ${ranking.enemy_count} 名敌方更新`;
-  let group=-1;list.innerHTML=candidates.map(c=>{let heading='';if(c.group!==group){group=c.group;heading=`<div class="group-heading">${esc(c.group_label)}<span>${['有直接针对记录','结合收益与风险选择','未列举不等于没有优势','风险提示，不作为优先推荐'][c.group]}</span></div>`;}return heading+`<button class="rank-row ${state.inspected_hero_id===c.hero_id?'active':''}" data-inspect="${c.hero_id}" aria-label="查看${esc(c.name)}，${esc(c.group_label)}" aria-pressed="${state.inspected_hero_id===c.hero_id}"><span class="rank-number">${String(c.rank).padStart(2,'0')}${c.tied?'<small>并列</small>':''}</span>${portrait(hero(c.hero_id))}<span class="rank-copy"><span class="rank-name-line"><span class="rank-name">${esc(c.name)}</span>${state.selected_hero_id===c.hero_id?'<span class="rank-tag">已选定</span>':`<span class="rank-tag ${c.group===2?'unknown':c.group===3||c.group===1?'risk':''}">${c.positive_count?c.positive_count+' 项针对':c.risk_count?c.risk_count+' 项风险':'待更多依据'}</span>`}</span><span class="lane-tags">${c.lanes.map(esc).join(" · ")}</span><span class="rank-reason">${esc(c.reason)}</span></span><span class="rank-arrow" aria-hidden="true">›</span></button>`;}).join('')||(query?'<div class="empty-state"><h3>结果中没有这位英雄</h3><p>可以清除搜索，或在「我的选择」中查看其他英雄。</p></div>':'<div class="empty-state"><h3>暂未命中明确的推荐或风险关系</h3><p>继续补充敌方阵容，或在「我的选择」中手动查看英雄。我们不会用缺少依据的结果填满列表。</p></div>');
+  let group=-1;list.innerHTML=candidates.map(c=>{let heading='';if(c.group!==group){group=c.group;heading=`<div class="group-heading">${esc(c.group_label)}<span>${['有直接针对记录','结合收益与风险选择','未列举不等于没有优势','风险提示，不作为优先推荐'][c.group]}</span></div>`;}return heading+`<button class="rank-row ${state.inspected_hero_id===c.hero_id?'active':''}" data-inspect="${c.hero_id}" aria-label="查看${esc(c.name)}，${esc(c.group_label)}" aria-pressed="${state.inspected_hero_id===c.hero_id}"><span class="rank-number">${String(c.rank).padStart(2,'0')}${c.tied?'<small>并列</small>':''}</span>${portrait(hero(c.hero_id))}<span class="rank-copy"><span class="rank-name-line"><span class="rank-name">${esc(c.name)}</span>${state.selected_hero_id===c.hero_id?'<span class="rank-tag">已选定</span>':`<span class="rank-tag ${c.group===2?'unknown':c.group===3||c.group===1?'risk':''}">${c.positive_count?c.positive_count+' 项针对':c.risk_count?c.risk_count+' 项风险':'待更多依据'}</span>`}</span><span class="lane-tags">${c.lanes.map(esc).join(" · ")}</span>${heroStatsLabel(c.hero_id)}<span class="rank-reason">${esc(c.reason)}</span></span><span class="rank-arrow" aria-hidden="true">›</span></button>`;}).join('')||(query?'<div class="empty-state"><h3>结果中没有这位英雄</h3><p>可以清除搜索，或在「我的选择」中查看其他英雄。</p></div>':'<div class="empty-state"><h3>暂未命中明确的推荐或风险关系</h3><p>继续补充敌方阵容，或在「我的选择」中手动查看英雄。我们不会用缺少依据的结果填满列表。</p></div>');
 }
 
 function evidenceContent(){
@@ -100,10 +107,10 @@ function renderDetail(){
 async function updateRanking(){
   const token=++rankToken;rankController?.abort();rankController=new AbortController();
   $('rank-error').hidden=true;
-  if(!state.enemy_ids.length){ranking=null;lastRankContext=context();analysisContext=null;$('rank-list').classList.remove('loading');renderRanking();renderAnalysis();return;}
-  const ctx={...context(),...(lastRankContext?{previous_lanes:[...lastRankContext.lanes],previous_enemy_ids:[...lastRankContext.enemy_ids],previous_excluded_ids:[...lastRankContext.excluded_ids]}:{})};$('rank-status').textContent='阵容已变化 · 正在更新';$('rank-list').classList.add('loading');
+  if(!state.enemy_ids.length){ranking=null;analysisContext=null;$('rank-list').classList.remove('loading');renderRanking();renderAnalysis();return;}
+  const ctx=context();$('rank-status').textContent='阵容已变化 · 正在更新';$('rank-list').classList.add('loading');
   if(!ranking)renderRanking();
-  try {const r=await api('recommend',ctx,rankController.signal);if(token!==rankToken||r.revision!==state.revision)return;ranking=r;lastRankContext=context();analysisContext=ctx;renderRanking();scheduleAnalysis(ctx);}
+  try {const r=await api('recommend',ctx,rankController.signal);if(token!==rankToken||r.revision!==state.revision)return;ranking=r;analysisContext=ctx;renderRanking();scheduleAnalysis(ctx);}
   catch(e){if(e.name!=='AbortError'&&token===rankToken){ranking=null;$('rank-list').innerHTML='';$('rank-status').textContent='本轮推荐暂未获取';$('rank-error').hidden=false;$('rank-error').innerHTML=esc(e.message)+'<button data-retry-rank>重试</button>';}}
   finally{if(token===rankToken)$('rank-list').classList.remove('loading');}
 }
@@ -116,9 +123,6 @@ function invalidateAnalysis(){analysisToken++;analysisController?.abort();clearT
 function renderAnalysis(){
   $('analysis-card').hidden=!state.enemy_ids.length;
   if(!state.enemy_ids.length)return;
-  const delta=ranking?.revision===state.revision?ranking.changes:null;
-  $('draft-change').hidden=!delta;
-  if(delta)$('draft-change').innerHTML=`<strong>这轮变化</strong><p>${esc(delta.summary)}</p>${delta.movements?.length?`<details><summary>查看具体变化</summary>${delta.movements.slice(0,8).map(m=>`<p>${esc(m.name)}：第 ${m.before_rank} 位 → 第 ${m.after_rank} 位。${esc(m.reason)}</p>`).join('')}</details>`:''}`;
   $('analysis-mode').textContent=analysisState?(analysisState.mode==='model'?'AI 分析':'资料参考'):analysisError?'暂未完成':'整理中';
   if(analysisError){$('analysis-content').innerHTML=`<p>${esc(analysisError)}</p><button class="secondary-button" data-retry-analysis>重试分析</button>`;return;}
   if(!analysisState){$('analysis-content').innerHTML='<p class="analysis-wait">正在结合敌方技能整理建议…排序已可使用。</p>';return;}
@@ -166,7 +170,7 @@ async function ask(question){
   }catch(e){if(e.name!=='AbortError'&&token===askToken)toast(e.message);}
   finally{if(token===askToken){asking=false;persist();renderDetail();const box=document.querySelector('.tab-body');if(box&&detailTab==='chat')box.scrollTop=box.scrollHeight;}}
 }
-function reset(){if(!catalog)return;invalidateAnalysis();lastRankContext=null;analysisContext=null;rankToken++;guideToken++;askToken++;rankController?.abort();guideController?.abort();askController?.abort();asking=false;state={lanes:[...state.lanes],selected_lane:null,inspected_lane:null,enemy_ids:[],excluded_ids:[],selected_hero_id:null,inspected_hero_id:null,revision:state.revision+1,chats:[]};ranking=null;detail=null;detailTab='evidence';['enemy-search','exclude-search','result-search','manual-search'].forEach(id=>$(id).value='');$('rank-error').hidden=true;$('rank-list').classList.remove('loading');persist();renderInput();renderRanking();renderDetail();renderAnalysis();toast('已开始新的一局。');}
+function reset(){if(!catalog)return;invalidateAnalysis();analysisContext=null;rankToken++;guideToken++;askToken++;rankController?.abort();guideController?.abort();askController?.abort();asking=false;state={lanes:[...state.lanes],selected_lane:null,inspected_lane:null,enemy_ids:[],excluded_ids:[],selected_hero_id:null,inspected_hero_id:null,revision:state.revision+1,chats:[]};ranking=null;detail=null;detailTab='evidence';['enemy-search','exclude-search','result-search','manual-search'].forEach(id=>$(id).value='');$('rank-error').hidden=true;$('rank-list').classList.remove('loading');persist();renderInput();renderRanking();renderDetail();renderAnalysis();toast('已开始新的一局。');}
 
 document.addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b||b.disabled||!catalog)return;
@@ -194,6 +198,17 @@ $('enemy-search').addEventListener('input',renderInput);$('exclude-search').addE
 $('demo').addEventListener('click',demo);$('reset').addEventListener('click',reset);
 document.addEventListener('keydown',e=>{if(e.key==='/'&&!['INPUT','TEXTAREA'].includes(document.activeElement.tagName)){e.preventDefault();$('enemy-search').focus();}});
 
+async function refreshHeroStats(){
+  try{
+    const snapshot=await api('hero-stats');
+    if(snapshot?.heroes && JSON.stringify(snapshot)!==JSON.stringify(catalog.hero_stats)){
+      catalog.hero_stats=snapshot;
+      if(ranking)renderRanking();
+    }
+  }catch{/* Keep the last successful snapshot. */}
+  finally{setTimeout(refreshHeroStats,60_000);}
+}
+
 async function boot(){
   try{const [c,h]=await Promise.all([api('catalog'),api('health')]);catalog=c;heroes=new Map(c.heroes.map(h=>[h.hero_id,h]));refreshPool();
     try{const old=JSON.parse(localStorage.getItem(STORE));if(old&&Array.isArray(old.enemy_ids)&&Array.isArray(old.excluded_ids)){
@@ -210,6 +225,7 @@ async function boot(){
     }}catch{/* Invalid persisted state is ignored. */}
     $('qa-status').textContent=h.qa_mode==='model'?'AI 问答已启用':'资料问答';$('data-label').textContent=c.metadata.label;$('roster-label').textContent=`五分路 · ${c.heroes.length} 位英雄`;
     renderInput();renderRanking();renderDetail();updateRanking();if(state.inspected_hero_id)loadDetail(state.inspected_hero_id);
+    refreshHeroStats();
   }catch(e){$('boot-error').hidden=false;$('boot-error').textContent='初始化失败：'+e.message+' 请刷新页面重试。';}
 }
 boot();

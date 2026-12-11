@@ -6,18 +6,28 @@ import worker from '../worker/index.js';
 const code=await readFile(new URL('../public/app.js',import.meta.url),'utf8');
 const tick=()=>new Promise(resolve=>setImmediate(resolve));
 async function settle(){for(let i=0;i<12;i++)await tick();}
-async function harness({saved=null,delay=null}={}){
+async function harness({saved=null,delay=null,heroStats=null}={}){
   const elements=new Map(),storage=new Map(saved?[['midlane-lab-session-v1',JSON.stringify(saved)]]:[]);
   const get=id=>{if(!elements.has(id))elements.set(id,{id,innerHTML:'',textContent:'',value:'',hidden:true,scrollTop:0,scrollHeight:100,classList:{add(){},remove(){}},addEventListener(){},scrollIntoView(){},focus(){}});return elements.get(id);};
   const ctx=vm.createContext({console,AbortController,HTMLImageElement:class {},innerWidth:1400,
     document:{getElementById:get,addEventListener(){},querySelector:()=>get('tab-body'),activeElement:{tagName:'BODY'}},
     localStorage:{getItem:k=>storage.get(k)||null,setItem:(k,v)=>storage.set(k,v)},setTimeout:()=>1,clearTimeout(){},
-    fetch:async(path,options={})=>{const req=new Request('http://localhost'+path,options);const response=await worker.fetch(req,{});if(delay)await delay(path,options);return response;}
+    fetch:async(path,options={})=>{if(heroStats&&path.endsWith('/hero-stats'))return Response.json(heroStats());const req=new Request('http://localhost'+path,options);const response=await worker.fetch(req,{});if(delay)await delay(path,options);return response;}
   });
   vm.runInContext(code,ctx);await settle();
   return {get,storage,run:s=>vm.runInContext(s,ctx),value:s=>JSON.parse(vm.runInContext(`JSON.stringify(${s})`,ctx))};
 }
 test('frontend initializes an empty draft then renders live rankings',async()=>{const h=await harness();assert.match(h.get('rank-list').innerHTML,/先看看/);h.run("addEnemy('112')");await settle();assert.equal(h.value('state.enemy_ids').length,1);assert.match(h.get('rank-list').innerHTML,/安琪拉/);assert.match(h.get('rank-status').textContent,/1 名敌方/);});
+test('a new hero stats snapshot updates already visible recommendations',async()=>{
+  let date='2026-12-05',winRate=0.49;
+  const h=await harness({heroStats:()=>({scope:'全段位榜',date,heroes:{142:{winRate,showRate:0.35}}})});
+  h.run("addEnemy('112')");
+  await settle();
+  assert.match(h.get('rank-list').innerHTML,/49\.00%/);
+  date='2026-12-06';winRate=0.51;
+  await h.run('refreshHeroStats()');
+  assert.match(h.get('rank-list').innerHTML,/51\.00%.*2026-12-06/);
+});
 test('frontend supports 1–5 enemies and rejects the sixth without mutation',async()=>{const h=await harness();h.run("['112','169','153','142','106'].forEach(addEnemy)");await settle();assert.equal(h.value('state.enemy_ids').length,5);h.run("addEnemy('110')");assert.equal(h.value('state.enemy_ids').length,5);assert.match(h.get('toast').textContent,/已满5名/);h.run("addEnemy('142')");await settle();assert.equal(h.value('state.enemy_ids').length,4);assert.ok(h.value('ranking.candidates').some(c=>c.hero_id==='142'));});
 test('confirmed hero remains selected during enemy edits and cannot be added as enemy',async()=>{const h=await harness();h.run("addEnemy('112');inspect('582')");await settle();h.run("confirm('582')");h.run("addEnemy('169')");await settle();assert.equal(h.value('state.selected_hero_id'),'582');h.run("addEnemy('582')");assert.ok(!h.value('state.enemy_ids').includes('582'));h.run("detailTab='builds';buildOption=2;renderDetail()");assert.match(h.get('detail-content').innerHTML,/贤者天书/);});
 test('late recommendation responses cannot overwrite the newest revision',async()=>{const pending=[];const h=await harness({delay:(path,options)=>path.endsWith('/recommend')?new Promise(resolve=>pending.push({resolve,revision:JSON.parse(options.body).revision})):null});h.run("addEnemy('112')");await settle();h.run("addEnemy('169')");await settle();assert.equal(pending.length,2);pending[1].resolve();await settle();assert.equal(h.value('ranking.enemy_count'),2);pending[0].resolve();await settle();assert.equal(h.value('ranking.enemy_count'),2);assert.equal(h.value('ranking.revision'),h.value('state.revision'));});
@@ -26,7 +36,7 @@ test('answers retain their original context and are marked after roster edits',a
 test('new round clears selection, enemy state, and conversation',async()=>{const h=await harness();h.run("addEnemy('112');inspect('142')");await settle();h.run("confirm('142');reset()");assert.deepEqual(h.value('state.enemy_ids'),[]);assert.equal(h.value('state.selected_hero_id'),null);assert.deepEqual(h.value('state.chats'),[]);assert.match(h.get('rank-list').innerHTML,/先看看/);});
 test('refresh restores valid state and sanitizes invalid IDs',async()=>{const h=await harness({saved:{enemy_ids:['112','112','fake'],excluded_ids:['142'],selected_hero_id:'142',inspected_hero_id:'142',revision:8,chats:[]}});assert.deepEqual(h.value('state.enemy_ids'),['112']);assert.equal(h.value('state.selected_hero_id'),null);assert.equal(h.value('ranking.revision'),8);});
 test('unknown heroes disappear from results but remain in the manual hero directory',async()=>{const h=await harness();h.run("['110','173','172','188','151'].forEach(addEnemy)");await settle();assert.doesNotMatch(h.get('rank-list').innerHTML,/小乔/);assert.match(h.get('manual-pool').innerHTML,/小乔/);h.run("inspect('106')");await settle();h.run("confirm('106')");assert.equal(h.value('state.selected_hero_id'),'106');assert.match(h.get('detail-content').innerHTML,/小乔/);});
-test('change summary is available before model analysis completes',async()=>{const h=await harness();h.run("addEnemy('112')");await settle();h.run("addEnemy('153')");await settle();assert.match(h.get('draft-change').innerHTML,/新增兰陵王/);assert.equal(h.get('analysis-card').hidden,false);});
+test('analysis card is available before model analysis completes',async()=>{const h=await harness();h.run("addEnemy('112')");await settle();h.run("addEnemy('153')");await settle();assert.equal(h.get('analysis-card').hidden,false);});
 test('late analysis responses cannot replace the newest enemy roster',async()=>{const pending=[];const h=await harness({delay:path=>path.endsWith('/analysis')?new Promise(resolve=>pending.push(resolve)):null});h.run("addEnemy('112')");await settle();h.run('loadAnalysis(analysisContext)');await settle();h.run("addEnemy('153')");await settle();h.run('loadAnalysis(analysisContext)');await settle();assert.equal(pending.length,2);pending[1]();await settle();assert.equal(h.value('analysisState.team.total'),2);pending[0]();await settle();assert.equal(h.value('analysisState.team.total'),2);assert.equal(h.value('analysisState.revision'),h.value('state.revision'));});
 test('changing the selected hero invalidates previous analysis without changing the ranking',async()=>{const pending=[];const h=await harness({delay:path=>path.endsWith('/analysis')?new Promise(resolve=>pending.push(resolve)):null});h.run("addEnemy('112');inspect('142')");await settle();h.run("confirm('142');loadAnalysis(analysisContext)");await settle();h.run("inspect('106')");await settle();h.run("confirm('106')");pending[0]();await settle();assert.equal(h.value('analysisState'),null);assert.equal(h.value('state.selected_hero_id'),'106');});
 test('structured short answers render escaped details instead of executable HTML',async()=>{const h=await harness();const html=h.run("answerContent({answer:'结论<script>alert(1)</script>',details:'补充<img src=x>'})");assert.match(html,/展开补充说明/);assert.match(html,/&lt;script&gt;/);assert.doesNotMatch(html,/<script>/);});
