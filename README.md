@@ -14,21 +14,6 @@
 项目已部署云端，打开 [http://47.97.193.16/](http://47.97.193.16/)。点击「试一组阵容」，或搜索并添加敌方英雄，再选择你想玩的分路。想试刀锋宝贝的克制关系，可以把她添加到敌方阵容，同时选择中路和打野，查看张良和韩信的针对依据。
 
 
-## 可选配置
-
-在项目根目录将 [`.env.example`](.env.example) 复制为 `.env.local`，按需填写。启动脚本会自动读取这个本地文件。
-
-| 变量 | 作用 |
-| --- | --- |
-| `LLM_API_URL` | 模型服务的完整 Chat Completions HTTPS 地址 |
-| `LLM_MODEL` | 模型名称 |
-| `LLM_API_KEY` | 服务端模型密钥 |
-| `WEB_SEARCH_ENABLED` | 设为 `false` 可关闭 DeepSeek 联网检索 |
-| `MUMING_API_KEY` | 慕名 API 密钥，用于拉取英雄全段位榜 |
-| `PORT` | 本地监听端口，默认 `4173` |
-
-`.env.local` 已被 Git 忽略。提交代码时，密钥保存在本地配置或部署环境的服务端配置里。
-
 ## 推荐规则与数据来源
 
 | 数据 | 来源与用途 |
@@ -39,11 +24,6 @@
 
 推荐按克制依据与风险分档，再根据 `2 × 优势人数 − 3 × 风险人数` 排序。待复核、存在方向冲突或缺少依据的关系不计分。总体胜率供玩家比较候选，不参与克制评分，也不能用来预测本局胜率。
 
-配置 `MUMING_API_KEY` 后，本地服务启动时会拉取一次榜单，随后每小时拉取一次。打开的页面每分钟检查本地快照，上游发布新数据后才能显示新的榜单日期。拉取失败时继续使用上次成功的快照。也可以手动更新：
-
-```bash
-node --env-file=.env.local scripts/update-hero-stats.mjs
-```
 
 ## 开发与验证
 
@@ -57,15 +37,7 @@ node --env-file=.env.local scripts/update-hero-stats.mjs
 | [`scripts/`](scripts/) | 本地服务、构建与数据更新脚本 |
 | [`tests/`](tests/) | 规则、接口和前端测试 |
 
-修改源码后重新构建，再重启本地服务。构建脚本使用 Bash，Windows 上可在 Git Bash 中执行这些命令。
 
-```bash
-npm run build
-npm test
-npm run validate
-```
-
-普通测试不需要模型或榜单密钥。更多实现细节见[全分路架构](docs/all-lanes-architecture.md)、[接口说明](docs/all-lanes-api.md)和[测试说明](docs/testing.md)。
 
 ## 部署
 
